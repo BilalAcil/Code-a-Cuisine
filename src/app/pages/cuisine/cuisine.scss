@@ -218,6 +218,14 @@
     line-height: 1;
   }
 
+  // Number of likes next to the heart.
+  &__likes {
+    font-family: Mulish, sans-serif;
+    font-size: 1rem; // 16px
+    font-weight: 500;
+    line-height: 1;
+  }
+
   // Heart icon (16 x 14px) with 3px 2px padding.
   &__heart {
     display: flex;

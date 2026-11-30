@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { InfoDialog } from '../../components/info-dialog/info-dialog';
@@ -9,6 +9,9 @@ import { RecipeFormService } from '../../services/recipe-form';
 /** Amount that is preselected for every new ingredient. */
 const DEFAULT_AMOUNT = 100;
 
+/** Duration (ms) of the slide when an ingredient switches between normal and edit mode. */
+const SLIDE_MS = 600;
+
 /** Step 1 of the generator: the user enters the ingredients they have. */
 @Component({
   selector: 'app-generate',
@@ -18,6 +21,8 @@ const DEFAULT_AMOUNT = 100;
 })
 export class Generate {
   protected readonly recipeForm = inject(RecipeFormService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly injector = inject(Injector);
   protected readonly suggestions = INGREDIENT_SUGGESTIONS;
   protected readonly unitOptions = UNIT_OPTIONS;
 
@@ -168,10 +173,50 @@ export class Generate {
    */
   protected startEditing(index: number): void {
     const item = this.recipeForm.ingredients()[index];
-    this.editAmount.set(item.amount);
-    this.editUnit.set(item.unit);
-    this.editUnitOpen.set(false);
-    this.editingIndex.set(index);
+    this.slideNames(() => {
+      this.editAmount.set(item.amount);
+      this.editUnit.set(item.unit);
+      this.editUnitOpen.set(false);
+      this.editingIndex.set(index);
+    });
+  }
+
+  /**
+   * Runs a change that switches an entry between normal and edit mode and lets the names in the
+   * list slide slowly from their old to their new place (instead of jumping to the right or back).
+   * The edit fields fade in. Nothing moves when the user prefers reduced motion.
+   * @param change The change of the edit mode.
+   */
+  private slideNames(change: () => void): void {
+    const names = () => Array.from(this.host.querySelectorAll<HTMLElement>('.ingredient-list__name'));
+    const before = names().map((name) => name.getBoundingClientRect().left);
+    const hadEditRow = this.host.querySelector('.ingredient-list__edit-row') !== null;
+    change();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    afterNextRender(
+      () => {
+        names().forEach((name, position) => {
+          const shift = before[position] - name.getBoundingClientRect().left;
+          if (shift) {
+            name.animate([{ transform: `translateX(${shift}px)` }, { transform: 'none' }], {
+              duration: SLIDE_MS,
+              easing: 'ease-out',
+            });
+          }
+        });
+        const editRow = this.host.querySelector('.ingredient-list__edit-row');
+        if (editRow && !hadEditRow) {
+          editRow.animate(
+            [
+              { opacity: 0, transform: 'translateX(-16px)' },
+              { opacity: 1, transform: 'none' },
+            ],
+            { duration: SLIDE_MS, easing: 'ease-out' },
+          );
+        }
+      },
+      { injector: this.injector },
+    );
   }
 
   /** Opens or closes the unit list of the edited entry. */
@@ -208,8 +253,10 @@ export class Generate {
 
   /** Leaves edit mode without saving. */
   protected cancelEdit(): void {
-    this.editingIndex.set(null);
-    this.editUnitOpen.set(false);
+    this.slideNames(() => {
+      this.editingIndex.set(null);
+      this.editUnitOpen.set(false);
+    });
   }
 
   /**
@@ -231,7 +278,8 @@ export class Generate {
    * @param index Position of the ingredient in the list.
    */
   protected removeIngredient(index: number): void {
-    this.cancelEdit();
+    this.editingIndex.set(null); // no slide here: the rows move because one is removed
+    this.editUnitOpen.set(false);
     this.recipeForm.removeIngredient(index);
   }
 }
