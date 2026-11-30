@@ -17,7 +17,11 @@
         [class.generate__card--open]="showSuggestions() || unitOpen()"
         aria-label="Add ingredient"
       >
-        <form class="ingredient-form" (ngSubmit)="addIngredient()">
+        <form
+          class="ingredient-form"
+          [class.ingredient-form--filled]="name().trim().length > 0"
+          (ngSubmit)="addIngredient()"
+        >
           <div class="ingredient-form__field ingredient-form__field--name">
             <label for="ingredient-name">Ingredient</label>
             <span class="ingredient-form__ghost" aria-hidden="true"

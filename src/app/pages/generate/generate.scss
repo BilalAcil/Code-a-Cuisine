@@ -120,6 +120,21 @@
     align-items: flex-start;
     gap: 1.5rem;
 
+    // As soon as an ingredient name is typed, the fields (name, amount and unit) get the solid color.
+    &__ghost,
+    &__amount input,
+    &__unit {
+      transition: background-color 300ms ease-out;
+    }
+
+    &--filled {
+      .ingredient-form__ghost,
+      .ingredient-form__amount input,
+      .ingredient-form__unit {
+        background-color: #faf0e6;
+      }
+    }
+
     &__field {
       min-width: 185px;
       display: flex;

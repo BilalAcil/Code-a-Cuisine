@@ -86,7 +86,7 @@
                   name="time"
                   [value]="option.value"
                   [checked]="recipeForm.timeCategory() === option.value"
-                  (change)="recipeForm.timeCategory.set(option.value)"
+                  (click)="toggleOption(recipeForm.timeCategory, option.value)"
                 />
                 {{ option.label }}
               </label>
@@ -109,7 +109,7 @@
                 name="cuisine"
                 [value]="option.value"
                 [checked]="recipeForm.cuisine() === option.value"
-                (change)="recipeForm.cuisine.set(option.value)"
+                (click)="toggleOption(recipeForm.cuisine, option.value)"
               />
               {{ option.label }}
             </label>
@@ -130,7 +130,7 @@
                 name="diet"
                 [value]="option.value"
                 [checked]="recipeForm.diet() === option.value"
-                (change)="recipeForm.diet.set(option.value)"
+                (click)="toggleOption(recipeForm.diet, option.value)"
               />
               {{ option.label }}
             </label>

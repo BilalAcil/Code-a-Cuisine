@@ -281,6 +281,11 @@
       background-color: #e7ece7;
     }
 
+    // While the button is pressed.
+    &:active:not(:disabled) {
+      background-color: #c4d0c4;
+    }
+
     &:disabled {
       cursor: not-allowed;
       opacity: 0.4;
