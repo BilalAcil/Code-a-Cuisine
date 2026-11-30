@@ -314,6 +314,26 @@
       border: 0;
       background: none;
       color: #10310b;
+      transition: background-color 300ms ease-out;
+
+      &:hover:not(:disabled) {
+        background-color: #faf0e6;
+      }
+
+      // While the button is pressed, the plus is replaced by the green one.
+      .ingredient-form__add-pressed {
+        display: none;
+      }
+
+      &:active:not(:disabled) {
+        svg {
+          display: none;
+        }
+
+        .ingredient-form__add-pressed {
+          display: block;
+        }
+      }
 
       &:disabled {
         cursor: not-allowed;
@@ -468,6 +488,27 @@
       .ingredient-list__check {
         width: 14px;
         height: 10px;
+      }
+
+      // The save button (check) is light on hover; while it is pressed, the icon turns green
+      // (the green picture is shown instead of the normal one).
+      &--save:hover:not(:disabled) {
+        background-color: #faf0e6;
+      }
+
+      .ingredient-list__check--pressed {
+        display: none;
+      }
+
+      &--save:active:not(:disabled) {
+        .ingredient-list__check {
+          display: none;
+        }
+
+        .ingredient-list__check--pressed {
+          display: block;
+          filter: none; // the picture is already green, no white filter like on pen and bin
+        }
       }
     }
   }
