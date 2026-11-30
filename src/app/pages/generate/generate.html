@@ -61,6 +61,7 @@
                 max="100000"
                 inputmode="decimal"
                 [(ngModel)]="amount"
+                [class.ingredient-form__amount-input--idle]="name().trim().length === 0"
                 (keydown)="blockInvalidKeys($event)"
               />
               <button

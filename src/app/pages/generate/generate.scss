@@ -237,6 +237,12 @@
         padding: 0 5px 2px; // 5px sides like the unit button; 2px at the bottom centers the digits vertically
         font-size: 1.125rem; // 18px
         text-align: center;
+        transition: color 300ms ease-out;
+
+        // As long as no ingredient name is typed, the number is shown light (like a placeholder).
+        &.ingredient-form__amount-input--idle {
+          color: #10310b4d;
+        }
 
         // Hide the up/down arrows; numbers are typed in.
         appearance: textfield;
@@ -439,11 +445,23 @@
       left: -4px; // 4px inset from the row edge
       padding: 0;
       border: 0;
+      border-radius: 2px;
       background: none;
+      transition: background-color 300ms ease-out;
+
+      &:hover:not(:disabled) {
+        background-color: #39603966;
+      }
 
       img {
         width: 12.5px;
         height: 13.5px;
+        transition: filter 300ms ease-out;
+      }
+
+      // While the button is pressed, the icon turns white.
+      &:active:not(:disabled) img {
+        filter: brightness(0) invert(1);
       }
 
       // The check icon has its own size (14 x 10px).
