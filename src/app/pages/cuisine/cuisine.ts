@@ -1,9 +1,26 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
-/** Header pictures of the cuisines. Cuisines without a picture show the plain heading. */
-const HEADER_IMAGES: Record<string, string> = {
-  italian: 'images/header-cuisine-italian.webp',
+/**
+ * Header picture of a cuisine. All sizes are in px for a banner that is 1142px wide: the height of the
+ * whole picture and where the colored band lies in it (the decorations stick out above and below it,
+ * so the pictures have different heights).
+ */
+interface Header {
+  image: string;
+  height: number;
+  bandTop: number;
+  bandBottom: number;
+}
+
+/** Header pictures of the cuisines. */
+const HEADERS: Record<string, Header> = {
+  italian: { image: 'images/header-cuisine-italian.webp', height: 143.5, bandTop: 32.5, bandBottom: 110.5 },
+  german: { image: 'images/header-cuisine-german.webp', height: 150.9, bandTop: 30.5, bandBottom: 109.2 },
+  japanese: { image: 'images/header-cuisine-japanese.webp', height: 155.9, bandTop: 33.5, bandBottom: 112.2 },
+  gourmet: { image: 'images/header-cuisine-gourmet.webp', height: 164.9, bandTop: 55.5, bandBottom: 134.1 },
+  indian: { image: 'images/header-cuisine-indian.webp', height: 131.9, bandTop: 23.7, bandBottom: 101.9 },
+  fusion: { image: 'images/header-cuisine-fusion.webp', height: 131.9, bandTop: 21.5, bandBottom: 100.2 },
 };
 
 /** Page with the recipes of one cuisine (for example "Italian cuisine"), opened from the cookbook. */
@@ -20,8 +37,30 @@ export class Cuisine {
   /** Heading of the page, for example "Italian cuisine". */
   protected readonly title = `${this.slug.charAt(0).toUpperCase()}${this.slug.slice(1)} cuisine`;
 
-  /** CSS value of the header picture, or "none" when the cuisine has no picture yet. */
-  protected readonly headerImage = HEADER_IMAGES[this.slug] ? `url('${HEADER_IMAGES[this.slug]}')` : 'none';
+  /** The header picture of this cuisine, if there is one. */
+  private readonly header = HEADERS[this.slug];
+
+  /** CSS value of the header picture, or "none" when the cuisine has no picture. */
+  protected readonly headerImage = this.header ? `url('${this.header.image}')` : 'none';
+
+  /** The sizes of the header picture as CSS variables, so the colored band is at the same place for every cuisine. */
+  protected readonly headerSizes = this.header
+    ? {
+        '--header-height': `${this.header.height}px`,
+        '--band-top': `${this.header.bandTop}px`,
+        '--band-bottom': `${this.header.bandBottom}px`,
+      }
+    : {};
+
+  /** The recipes on the open page. Sample data for now; they will come from Supabase. */
+  protected readonly recipes = Array.from({ length: 15 }, (_, index) => {
+    const sample = [
+      { title: 'Pasta with spinach and cherry tomatoes', minutes: 20, tags: ['Vegetarian', 'Quick'], likes: 66 },
+      { title: 'Creamy garlic shrimp pasta', minutes: 22, tags: ['Quick'], likes: 32 },
+      { title: 'Funghi salami pizza', minutes: 16, tags: ['Quick'], likes: 42 },
+    ][index % 3];
+    return { id: index + 1, number: index + 1, ...sample };
+  });
 
   /** Number of pages. Sample data for now. */
   protected readonly totalPages = 8;

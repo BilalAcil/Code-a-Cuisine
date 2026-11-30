@@ -15,11 +15,43 @@
 
   <main class="cuisine__main">
     <section class="cuisine__dishes" aria-labelledby="cuisine-title">
-      <header class="cuisine__banner" [style.background-image]="headerImage">
+      <header class="cuisine__banner" [style.background-image]="headerImage" [style]="headerSizes">
         <h1 class="cuisine__title" id="cuisine-title">{{ title }}</h1>
       </header>
 
-      <div class="cuisine__list"></div>
+      <div class="cuisine__list">
+        @for (recipe of recipes; track recipe.id) {
+          <a
+            class="cuisine__recipe"
+            [routerLink]="['/recipe', recipe.id]"
+            [queryParams]="{ from: 'cookbook' }"
+            [attr.aria-label]="recipe.title"
+          >
+            <div class="cuisine__recipe-left">
+              <p class="cuisine__time">
+                <img src="images/icon-clock-card.png" alt="" width="16" height="16" />
+                Cooking time: {{ recipe.minutes }}min
+              </p>
+
+              <div class="cuisine__line">
+                <span class="cuisine__number-badge">{{ recipe.number }}.</span>
+                <h2 class="cuisine__name">{{ recipe.title }}</h2>
+              </div>
+            </div>
+            <div class="cuisine__recipe-right">
+              @for (tag of recipe.tags; track tag) {
+                <span class="cuisine__tag">{{ tag }}</span>
+              }
+              <span class="cuisine__tag">
+                <span class="cuisine__heart">
+                  <img src="images/icon-heart.png" alt="Likes" width="16" height="14" />
+                </span>
+                {{ recipe.likes }}
+              </span>
+            </div>
+          </a>
+        }
+      </div>
 
       <nav class="cuisine__pages" aria-label="Pages">
         <button class="cuisine__arrow" type="button" aria-label="Previous page" (click)="goTo(currentPage() - 1)">
