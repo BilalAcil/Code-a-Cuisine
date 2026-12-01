@@ -20,6 +20,7 @@
   &__header {
     max-width: 1440px;
     margin-inline: auto;
+    padding-left: calc(4.25rem - clamp(1.5rem, 4.45vw, 4rem)); // the logo sits 4.25rem from the left, like on all pages
   }
 
   &__header a {

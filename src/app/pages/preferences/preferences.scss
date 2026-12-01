@@ -25,7 +25,8 @@
     max-width: 1440px; // the logo stays inside the 1440px content width, like on the start page
     height: 200px;
     margin-inline: auto;
-    padding-top: 2.5rem; // no side padding: the logo sits where it sits on the Generate page
+    padding-top: 2.5rem;
+    padding-left: calc(4.25rem - clamp(1.5rem, 4.45vw, 4rem)); // the logo sits 4.25rem from the left, like on all pages
   }
 
   &__header a {
