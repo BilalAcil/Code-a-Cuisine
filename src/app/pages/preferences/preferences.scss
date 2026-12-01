@@ -1,8 +1,8 @@
-// On widescreens the page is limited to 1440px in width and height and sits in the middle of the
-// window, like the start page. The area around it is white as well.
+// On widescreens the page is limited to 1440px in width and height and sits at the top of the
+// window. The area around it is white as well.
 :host {
   display: flex;
-  align-items: center;
+  align-items: flex-start; // the page sits at the top of the window, not in the middle
   min-height: 100svh;
   background-color: #fff;
 }

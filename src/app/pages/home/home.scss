@@ -5,11 +5,12 @@ $bp-mobile: 768px;
 // Overlap between stacked plates, as a share of the plate size.
 $plate-overlap: 0.35;
 
-// The page behind the hero is green as well and the hero sits in the vertical middle, so the start
-// page also looks good on very tall screens. The host clips the plates at the window edges.
+// The page behind the hero is green as well and the hero sits at the top, at most 1440px high. On very
+// tall screens the plates are cut off at the bottom edge of the hero (and the host clips them at the
+// window edges).
 :host {
   display: flex;
-  align-items: center;
+  align-items: flex-start; // the page sits at the top of the window, not in the middle
   min-height: 100svh;
   overflow: hidden;
   background-color: var(--color-green);
