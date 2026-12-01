@@ -19,11 +19,12 @@ $plate-overlap: 0.35;
   width: 100%;
   --hero-height: min(max(100svh, 640px), 1440px); // window height, at least 640px and at most 1440px
   // Plates are always 480px (only narrower on small desktop windows). The column of 5 plates runs
-  // down as far as it needs to; the host clips it at the edge of the window.
+  // down as far as it needs to; the hero clips it at its top and bottom edge.
   --plate-size: min(480px, 38vw);
 
   position: relative;
   height: var(--hero-height);
+  overflow: hidden; // on tall screens the plates are cut off at the edge of the hero (1440px high)
   background-color: var(--color-green);
   color: var(--color-cream);
 

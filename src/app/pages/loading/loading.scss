@@ -6,12 +6,24 @@
 //   4. wooden spoon falls into the bowl and stays there (76% - 86%)
 $duration: 8s;
 
+// On widescreens the page is limited to 1440px in width and height and sits in the middle of the
+// window, like the start page. The area around it is green as well.
+:host {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  background-color: var(--color-green);
+}
+
 .loading {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100svh;
+  width: 100%;
+  max-width: 1440px;
+  min-height: min(100svh, 1440px);
+  margin-inline: auto;
   background-color: var(--color-green);
   color: var(--color-cream);
 
