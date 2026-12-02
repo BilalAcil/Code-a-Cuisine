@@ -46,5 +46,10 @@ export const routes: Routes = [
     title: 'Cookbook | Code à Cuisine',
     loadComponent: () => import('./pages/cookbook/cookbook').then((m) => m.Cookbook),
   },
+  {
+    path: 'imprint',
+    title: 'Impressum | Code à Cuisine',
+    loadComponent: () => import('./pages/imprint/imprint').then((m) => m.Imprint),
+  },
   { path: '**', redirectTo: '' },
 ];

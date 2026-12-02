@@ -51,6 +51,23 @@ $plate-overlap: 0.35;
     display: inline-block;
   }
 
+  // Link to the imprint at the bottom left of the hero, in small print (14px).
+  &__imprint {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 4.25rem; // same as the left padding of .hero__inner
+    z-index: 1;
+    color: var(--color-cream);
+    font-size: 0.875rem; // 14px
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
   // The intro sits 240px (15rem) from the top of the hero, independent of the header height.
   &__intro {
     position: absolute;

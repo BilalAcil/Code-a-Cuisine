@@ -1,0 +1,77 @@
+// Like the other light pages: logo and back link on top, white page.
+:host {
+  display: block;
+  background-color: #fff;
+}
+
+.imprint {
+  max-width: 1440px;
+  min-height: 100svh;
+  margin-inline: auto;
+  color: #10310b;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2.5rem 4.25rem 0;
+  }
+
+  &__header a {
+    display: inline-block;
+  }
+
+  &__header &__back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1e5515;
+    font-size: 0.875rem; // 14px
+    font-weight: 500;
+    line-height: 10px;
+    text-decoration: none;
+
+    img {
+      width: 20px;
+      height: auto;
+    }
+  }
+
+  &__main {
+    max-width: 800px;
+    margin: 4rem auto 0;
+    padding: 0 1.5rem 5rem;
+  }
+
+  &__title {
+    margin: 0 0 2.5rem;
+    color: #1e5515;
+    font-size: 2.5rem; // 40px
+    font-weight: 700;
+    line-height: 1.04;
+  }
+
+  &__section {
+    margin-bottom: 2rem;
+
+    h2 {
+      margin: 0 0 0.5rem;
+      color: #1e5515;
+      font-size: 1.5rem; // 24px
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.125rem; // 18px
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    a {
+      color: #1e5515;
+    }
+  }
+}

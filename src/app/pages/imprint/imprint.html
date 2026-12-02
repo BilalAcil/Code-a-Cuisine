@@ -1,0 +1,89 @@
+<div class="imprint">
+  <header class="imprint__header">
+    <a routerLink="/" aria-label="Code à Cuisine, home">
+      <img src="images/logo-green.png" alt="Code à Cuisine" width="142" height="48" />
+    </a>
+    <a class="imprint__back" routerLink="/">
+      <img src="images/icon-arrow.png" alt="" width="20" height="14" />
+      Back
+    </a>
+  </header>
+
+  <main class="imprint__main">
+    <h1 class="imprint__title">Impressum</h1>
+
+    <section class="imprint__section">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        {{ info.name }}<br />
+        {{ info.street }}<br />
+        {{ info.city }}<br />
+        {{ info.country }}
+      </p>
+    </section>
+
+    <section class="imprint__section">
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a [href]="'mailto:' + info.email">{{ info.email }}</a><br />
+        Telefon: {{ info.phone }}
+      </p>
+    </section>
+
+    <section class="imprint__section">
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>{{ info.name }}, Anschrift wie oben.</p>
+    </section>
+
+    <section class="imprint__section">
+      <h2>Über dieses Projekt</h2>
+      <p>
+        Code à Cuisine ist ein nicht kommerzielles Lernprojekt, das im Rahmen der Weiterbildung an der
+        Developer Akademie entstanden ist. Die Rezepte werden von einer künstlichen Intelligenz erzeugt und
+        können Fehler enthalten. Bitte prüfe Zutaten, Mengen und Allergene selbst, bevor du ein Rezept kochst.
+        Die Nährwertangaben sind Schätzungen.
+      </p>
+    </section>
+
+    <section class="imprint__section">
+      <h2>Haftung für Inhalte</h2>
+      <p>
+        Als Diensteanbieter bin ich nach den allgemeinen Gesetzen für eigene Inhalte auf diesen Seiten
+        verantwortlich. Ich bin jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen
+        zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+        Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen
+        Gesetzen bleiben unberührt. Eine Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten
+        Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen werden diese Inhalte
+        umgehend entfernt.
+      </p>
+    </section>
+
+    <section class="imprint__section">
+      <h2>Haftung für Links</h2>
+      <p>
+        Diese Website enthält keine Links zu externen Seiten, auf deren Inhalte ich Einfluss habe. Für die
+        Inhalte verlinkter Seiten ist stets der jeweilige Anbieter verantwortlich.
+      </p>
+    </section>
+
+    <section class="imprint__section">
+      <h2>Urheberrecht</h2>
+      <p>
+        Die durch den Betreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen
+        Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Die Vervielfältigung, Bearbeitung,
+        Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der
+        schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+      </p>
+    </section>
+
+    <section class="imprint__section">
+      <h2>Datenschutz</h2>
+      <p>
+        Beim Erzeugen eines Rezepts werden die eingegebenen Zutaten, deine Auswahl und die IP-Adresse
+        verarbeitet, um die Tagesgrenze für Anfragen einzuhalten und Missbrauch zu verhindern. Die erzeugten
+        Rezepte werden anonym in der Rezeptbibliothek gespeichert. Es werden keine Namen oder Konten
+        gespeichert. Bei Fragen zum Datenschutz erreichst du mich unter der oben genannten E-Mail-Adresse.
+      </p>
+    </section>
+  </main>
+</div>
