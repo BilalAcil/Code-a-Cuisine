@@ -51,11 +51,12 @@ $plate-overlap: 0.35;
     display: inline-block;
   }
 
-  // Link to the imprint at the bottom left of the hero, in small print (14px).
+  // Link to the imprint at the bottom left of the content (inside the 1440px area, in line with the
+  // logo and the title), in small print (14px).
   &__imprint {
     position: absolute;
     bottom: 1.5rem;
-    left: 4.25rem; // same as the left padding of .hero__inner
+    left: 4.25rem; // same as the left padding of .hero__inner, so it is in line with the logo
     z-index: 1;
     color: var(--color-cream);
     font-size: 0.875rem; // 14px
