@@ -1,0 +1,4 @@
+// Breakpoints shared by all pages (from the design): the widescreen layout starts at 1440px,
+// the phone layout goes up to 768px.
+$bp-wide: 1440px;
+$bp-mobile: 768px;

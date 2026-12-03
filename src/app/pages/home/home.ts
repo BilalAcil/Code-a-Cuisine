@@ -12,7 +12,7 @@ import { RecipeResults } from '../../services/recipe-results';
   selector: 'app-home',
   imports: [RouterLink],
   templateUrl: './home.html',
-  styleUrl: './home.scss',
+  styleUrls: ['./home.scss', './home.mobile.scss'],
 })
 export class Home {
   constructor() {
