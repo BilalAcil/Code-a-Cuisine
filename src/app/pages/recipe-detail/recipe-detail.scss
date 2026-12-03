@@ -4,7 +4,12 @@
 // directive sets the class "scrollbar-visible" (mouse over the area or scrolling).
 @mixin scroll-area {
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: hidden; // scrolls only when the directive finds that the content needs it
+
+  &.scrollbar-needed {
+    overflow-y: auto;
+  }
+
   background:
     linear-gradient(#fefbf8 30%, rgb(254 251 248 / 0%)) 0 0 / 100% 40px no-repeat local,
     radial-gradient(farthest-side at 50% 0, rgb(16 49 11 / 25%), rgb(16 49 11 / 0%)) 0 0 / 100% 14px no-repeat scroll;
