@@ -64,8 +64,10 @@ $plate-overlap: 0.35;
     line-height: 1.2;
     text-decoration: none;
 
-    &:hover {
-      text-decoration: underline;
+    @media (min-width: #{$bp-mobile + 1}) {
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 
@@ -107,11 +109,14 @@ $plate-overlap: 0.35;
     text-decoration: none;
     transition: width 300ms ease-out, background-color 300ms ease-out;
 
-    &:hover {
-      width: 186px;
-      background-color: #fae0c6;
-      font-weight: 700;
-      line-height: 1;
+    // No hover effects on the phone.
+    @media (min-width: #{$bp-mobile + 1}) {
+      &:hover {
+        width: 186px;
+        background-color: #fae0c6;
+        font-weight: 700;
+        line-height: 1;
+      }
     }
   }
 
@@ -144,18 +149,20 @@ $plate-overlap: 0.35;
     text-decoration: none;
     transition: background-color 300ms ease-out;
 
-    &:hover {
-      background-color: #fae0c633;
-    }
+    @media (min-width: #{$bp-mobile + 1}) {
+      &:hover {
+        background-color: #fae0c633;
+      }
 
-    // The arrow disappears for a moment and then fades back in, on hover and when the pointer leaves.
-    // Two identical animations with different names let the browser restart it on every change.
-    .arrow-blink-odd {
-      animation: arrow-reappear-odd 800ms ease-out;
-    }
+      // The arrow disappears for a moment and then fades back in, on hover and when the pointer leaves.
+      // Two identical animations with different names let the browser restart it on every change.
+      .arrow-blink-odd {
+        animation: arrow-reappear-odd 800ms ease-out;
+      }
 
-    .arrow-blink-even {
-      animation: arrow-reappear-even 800ms ease-out;
+      .arrow-blink-even {
+        animation: arrow-reappear-even 800ms ease-out;
+      }
     }
   }
 
@@ -191,15 +198,45 @@ $plate-overlap: 0.35;
 // Mobile: plates sit on the right edge and are cropped by it.
 @media (max-width: $bp-mobile) {
   .hero {
-    --plate-size: min(76vw, calc(var(--hero-height) * 0.4));
+    --plate-size: 296px; // plates are 296 x 296px on the phone
 
     &__inner {
-      padding: 1.5rem 1.5rem 2.5rem;
+      padding: 12px 1.5rem 2.5rem 16px; // logo: 12px from the top, 16px from the left
     }
 
+    // Logo on the phone: 96 x 32px.
+    &__header img {
+      width: 96px;
+      height: 32px;
+    }
+
+    // The three plates fill a column that is 812px high, starting 23px from the top: the first plate
+    // sits at the top, the last one ends at the bottom of the column (and is cut off by the screen),
+    // and the plates overlap evenly in between.
     &__plates {
-      top: -30px;
+      top: 23px;
       right: calc(var(--plate-size) * -0.55);
+      height: 812px;
+    }
+
+    &__plate {
+      flex: none;
+    }
+
+    // The second and third plate lie turned and are flipped vertically. The second one is turned a
+    // further 45 degrees to the right: because the flip mirrors the rotation, that is -135 degrees here.
+    &__plate--2 {
+      transform: scaleY(-1) rotate(-135deg);
+    }
+
+    // The third plate is turned 45 degrees to the left and then 10 degrees to the right from the
+    // -90 degrees (the flip mirrors the rotation, so this is -55 degrees here).
+    &__plate--3 {
+      transform: scaleY(-1) rotate(-55deg);
+    }
+
+    &__plate + &__plate {
+      margin-top: calc((812px - 3 * var(--plate-size)) / 2);
     }
 
     // Mobile keeps three plates for now.
@@ -208,17 +245,88 @@ $plate-overlap: 0.35;
       display: none;
     }
 
-    &__intro,
-    &__cookbook {
+    &__intro {
       max-width: 62%;
     }
 
-    &__intro {
-      left: 1.5rem; // same as the left padding of .hero__inner on mobile
+    // Imprint link: at the bottom left, below the cookbook block.
+    &__imprint {
+      bottom: 10px;
+      left: 16px;
     }
 
+    // "Hungry for inspiration?" and "Go to cookbook" on the phone: 200 x 120px box, 16px from the left,
+    // the text and the link 16px apart. In the design (812px high) it is 654px from the top, that is 38px
+    // from the bottom; it stays 38px from the bottom on every phone height, so there is room for the
+    // imprint link below it.
+    &__cookbook {
+      position: absolute;
+      bottom: 38px;
+      left: 16px;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 16px;
+      width: 200px;
+      height: 120px;
+    }
+
+    // The text and the link are indented by 16px, so they start in the same column.
+    &__cookbook-text {
+      width: 164px;
+      height: 52px;
+      font-size: 1.5rem; // 24px
+      font-weight: 500;
+      line-height: 120%;
+    }
+
+    &__cookbook-link {
+      justify-content: flex-start;
+      gap: 10px; // between the text and the arrow
+      width: 200px;
+      height: 52px;
+      padding: 4px 16px;
+      font-size: 1.125rem; // 18px
+      line-height: 1;
+
+      svg {
+        width: 20px;
+        height: auto;
+      }
+    }
+
+    &__intro {
+      top: 96px;
+      left: 16px; // in line with the logo
+    }
+
+    // "AI-Powered recipe generator": 200 x 60px, two lines of 30px (Figma's "100%" is the font's own line height).
+    &__eyebrow {
+      width: 200px;
+      height: 60px;
+      font-size: 1.5rem; // 24px
+      font-weight: 600;
+      line-height: normal;
+      margin-bottom: 8px; // distance to the title
+    }
+
+    // "Get started" on the phone: 120 x 50px.
+    &__button {
+      width: 120px;
+      height: 50px;
+      padding: 4px 16px;
+      font-size: 1rem; // 16px
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    // "Code à Cuisine" on the phone: 222 x 144px, two lines, 40px above the button.
     &__title {
-      margin-bottom: 2rem;
+      width: 222px;
+      height: 144px;
+      margin-bottom: 40px;
+      font-size: 4rem; // 64px
+      line-height: 70px;
     }
   }
 }
