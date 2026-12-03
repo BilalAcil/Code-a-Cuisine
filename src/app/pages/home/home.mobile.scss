@@ -25,29 +25,24 @@
       height: 812px;
     }
 
-    &__plate {
+    &__plate-picture {
       flex: none;
     }
 
-    // The second and third plate lie turned and are flipped vertically. The second one is turned a
-    // further 45 degrees to the right: because the flip mirrors the rotation, that is -135 degrees here.
-    &__plate--2 {
-      transform: scaleY(-1) rotate(-135deg);
+    // The plates have their shadow from the style (-6px 2px 4px, 25% black). The pictures for the phone are
+    // already turned (the second one 45 degrees to the right, the third one 35 degrees to the left from
+    // the -90 degrees the design starts with) and flipped vertically, and have no shadow of their own.
+    &__plate {
+      filter: drop-shadow(-6px 2px 2px rgb(0 0 0 / 25%));
     }
 
-    // The third plate is turned 45 degrees to the left and then 10 degrees to the right from the
-    // -90 degrees (the flip mirrors the rotation, so this is -55 degrees here).
-    &__plate--3 {
-      transform: scaleY(-1) rotate(-55deg);
-    }
-
-    &__plate + &__plate {
+    &__plate-picture + &__plate-picture {
       margin-top: calc((812px - 3 * var(--plate-size)) / 2);
     }
 
     // Mobile keeps three plates for now.
-    &__plate--4,
-    &__plate--5 {
+    &__plate-picture--4,
+    &__plate-picture--5 {
       display: none;
     }
 

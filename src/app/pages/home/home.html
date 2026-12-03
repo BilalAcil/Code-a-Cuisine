@@ -32,13 +32,19 @@
 
     <div class="hero__plates" aria-hidden="true">
       @for (plate of plates; track plate) {
-        <img
-          [class]="'hero__plate hero__plate--' + plate"
-          [src]="'images/plate-' + plate + '.webp'"
-          alt=""
-          width="480"
-          height="480"
-        />
+        <picture [class]="'hero__plate-picture hero__plate-picture--' + plate">
+          @if (plate <= 3) {
+            <!-- On the phone the first three plates are shown without the baked-in shadow and turned. -->
+            <source media="(max-width: 768px)" [srcset]="'images/plate-' + plate + '-mobile.webp'" />
+          }
+          <img
+            [class]="'hero__plate hero__plate--' + plate"
+            [src]="'images/plate-' + plate + '.webp'"
+            alt=""
+            width="480"
+            height="480"
+          />
+        </picture>
       }
     </div>
 

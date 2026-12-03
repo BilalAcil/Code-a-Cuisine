@@ -181,6 +181,11 @@ $plate-overlap: 0.35;
     height: auto;
     aspect-ratio: 1; // the shadow is part of the image file
 
+  }
+
+  &__plate-picture {
+    display: block;
+
     // Every plate after the first one overlaps the plate above it.
     &+& {
       margin-top: calc(var(--plate-size) * -#{$plate-overlap});
