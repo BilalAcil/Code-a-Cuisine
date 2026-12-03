@@ -25,4 +25,15 @@
       <span class="loading__dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
     </p>
   </main>
+
+  @if (error(); as problem) {
+    <app-info-dialog
+      [open]="true"
+      [heading]="problem.heading"
+      [message]="problem.message"
+      [actionLabel]="problem.actionLabel"
+      [actionLink]="problem.actionLink"
+      (closed)="goBack()"
+    />
+  }
 </div>

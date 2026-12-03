@@ -488,6 +488,16 @@
     line-height: 64px;
   }
 
+  // Message while the recipe loads, or when it cannot be shown.
+  &__status {
+    margin: 4rem 0;
+    color: #1e5515;
+    font-size: 1.5rem; // 24px
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+  }
+
   // Cookbook box and "Generate new recipe" below it, 64px apart.
   &__bottom {
     display: flex;

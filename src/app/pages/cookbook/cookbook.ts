@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NewRecipeLink } from '../../components/new-recipe-link/new-recipe-link';
 import { DragScroll } from '../../directives/drag-scroll';
+import { RecipeListItem } from '../../models/recipe.models';
+import { RecipeStore } from '../../services/recipe-store';
 
 /** Number of cards in the "Most liked recipes" row. */
 const MAX_MOST_LIKED = 5;
@@ -27,12 +29,25 @@ export class Cookbook {
   /** The cuisine categories shown below the introduction. */
   protected readonly cuisines = CUISINES;
 
-  /** The most liked recipes, at most 5. Sample data for now; they will come from Supabase. */
-  protected readonly mostLiked = [
-    { id: 1, title: 'Pasta with spinach and cherry tomatoes', minutes: 20, likes: 66 },
-    { id: 2, title: 'Low Carb Vegan No-Bake Paleo Bars', minutes: 35, likes: 57 },
-    { id: 3, title: 'Schnitzel with fries', minutes: 45, likes: 51 },
-    { id: 4, title: 'Pasta with spinach and cherry tomatoes', minutes: 20, likes: 49 },
-    { id: 5, title: 'Low Carb Vegan No-Bake Paleo Bars', minutes: 35, likes: 44 },
-  ].slice(0, MAX_MOST_LIKED);
+  private readonly store = inject(RecipeStore);
+
+  /** The most liked recipes, at most 5, loaded from the database. */
+  protected readonly mostLiked = signal<RecipeListItem[]>([]);
+
+  /** Whether the most liked recipes are still loading, loaded, or could not be loaded. */
+  protected readonly status = signal<'loading' | 'ready' | 'error'>('loading');
+
+  constructor() {
+    void this.loadMostLiked();
+  }
+
+  /** Loads the most liked recipes for the row at the top. */
+  private async loadMostLiked(): Promise<void> {
+    try {
+      this.mostLiked.set(await this.store.getMostLiked(MAX_MOST_LIKED));
+      this.status.set('ready');
+    } catch {
+      this.status.set('error');
+    }
+  }
 }

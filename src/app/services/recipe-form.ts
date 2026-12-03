@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { Cuisine, Diet, IngredientInput, TimeCategory, Unit } from '../models/recipe.models';
+import { Cuisine, Diet, GenerateRequest, IngredientInput, TimeCategory, Unit } from '../models/recipe.models';
 
 /** Rough weight in grams of one unit of each ingredient unit (ml counts like g, a piece as 50 g). */
 const GRAMS_PER_UNIT: Record<Unit, number> = {
@@ -48,6 +48,21 @@ export class RecipeFormService {
 
   /** Chosen diet, or null while nothing is chosen. */
   readonly diet = signal<Diet | null>(null);
+
+  /**
+   * Builds the request for the n8n workflow from the current input. The workflow needs a time category
+   * and a cuisine, so when the user chose none, "medium" and "fusion" (a mix of styles) are used.
+   */
+  toRequest(): GenerateRequest {
+    return {
+      ingredients: this.ingredients(),
+      portions: this.portions(),
+      timeCategory: this.timeCategory() ?? 'medium',
+      cuisine: this.cuisine() ?? 'fusion',
+      diet: this.diet() ?? 'none',
+      helpers: this.helpers(),
+    };
+  }
 
   /** Clears everything the user entered, so the next recipe starts from the beginning. */
   reset(): void {

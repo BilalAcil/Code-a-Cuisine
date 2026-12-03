@@ -20,7 +20,7 @@
       </header>
 
       <div class="cuisine__list">
-        @for (recipe of recipes; track recipe.id) {
+        @for (recipe of recipes(); track recipe.id) {
           <a
             class="cuisine__recipe"
             [routerLink]="['/recipe', recipe.id]"
@@ -50,9 +50,24 @@
               </span>
             </div>
           </a>
+        } @empty {
+          <p class="cuisine__empty" role="status">
+            @switch (status()) {
+              @case ('error') {
+                The recipes cannot be loaded right now. Please try again later.
+              }
+              @case ('loading') {
+                Loading recipes...
+              }
+              @default {
+                There are no recipes in this cuisine yet. Generate one and it will show up here!
+              }
+            }
+          </p>
         }
       </div>
 
+      @if (totalPages() > 1) {
       <nav class="cuisine__pages" aria-label="Pages">
         <button class="cuisine__arrow" type="button" aria-label="Previous page" (click)="goTo(currentPage() - 1)">
           <img src="images/icon-page-prev.png" alt="" width="10" height="10" />
@@ -81,6 +96,7 @@
           <img src="images/icon-page-next.png" alt="" width="10" height="10" />
         </button>
       </nav>
+      }
     </section>
   </main>
 </div>

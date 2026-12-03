@@ -43,6 +43,8 @@ export interface RecipeIngredient extends IngredientInput {
 /** A single cooking step. */
 export interface RecipeStep {
   order: number;
+  /** Short title of the step (2 to 4 words), for example "Cook the pasta". */
+  title: string;
   text: string;
   durationMinutes: number;
   /** Helper number (1 to helpers) responsible for this step. */
@@ -86,6 +88,23 @@ export interface Recipe {
   nutrition: Nutrition;
   /** ISO 8601 timestamp. */
   createdAt: string;
+}
+
+/** A recipe as stored in the database, with its number of likes (hearts). */
+export interface StoredRecipe {
+  recipe: Recipe;
+  likes: number;
+}
+
+/** One line of a recipe list (cookbook): the columns of the `recipes` table that lists need. */
+export interface RecipeListItem {
+  id: string;
+  title: string;
+  cuisine: Cuisine;
+  diet: Diet;
+  timeCategory: TimeCategory;
+  totalMinutes: number;
+  likes: number;
 }
 
 /** Quota information returned with every response. */

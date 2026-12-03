@@ -122,6 +122,15 @@
     }
   }
 
+  // Message in the row while the recipes load or when there are none.
+  &__empty {
+    margin: 0;
+    color: #1e5515;
+    font-size: 1.125rem; // 18px
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
   // Small recipe card, 370 x 124px: text on the left, likes on the right. A click opens the recipe (detail page, back link "Cookbook").
   &__card {
     display: flex;

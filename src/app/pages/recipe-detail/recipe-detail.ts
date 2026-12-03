@@ -3,15 +3,10 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NewRecipeLink } from '../../components/new-recipe-link/new-recipe-link';
 import { AutoHideScrollbar } from '../../directives/auto-hide-scrollbar';
 import { DIET_OPTIONS, TIME_OPTIONS } from '../../data/preference-options';
-import { RecipeFormService } from '../../services/recipe-form';
-
-/** One cooking step: number, title, the chef who does it and the instruction text. */
-interface Step {
-  number: number;
-  title: string;
-  chef: number;
-  text: string;
-}
+import { Recipe, RecipeStep } from '../../models/recipe.models';
+import { RecipeResults } from '../../services/recipe-results';
+import { RecipeStore } from '../../services/recipe-store';
+import { formatRecipeAmount } from '../../utils/format';
 
 /** A chef label: name, icon (with its width in px) and background color. */
 interface Chef {
@@ -30,7 +25,8 @@ const CHEFS: Chef[] = [
 ];
 
 /**
- * Detail page of one recipe. The back link leads to the page the user came from:
+ * Detail page of one recipe. The recipe comes from the last generation (results page) or, for
+ * recipes of the cookbook, from the database. The back link leads to the page the user came from:
  * the recipe results (default for recipes just generated) or the cookbook.
  */
 @Component({
@@ -41,66 +37,23 @@ const CHEFS: Chef[] = [
 })
 export class RecipeDetail {
   private readonly route = inject(ActivatedRoute);
+  private readonly results = inject(RecipeResults);
+  private readonly store = inject(RecipeStore);
 
-  private readonly recipeForm = inject(RecipeFormService);
+  /** The recipe that is shown, or null while it is loading or when it does not exist. */
+  protected readonly recipe = signal<Recipe | null>(null);
 
-  /** Number of likes. Sample data for now. */
-  protected readonly likes = 66;
+  /** What the page shows instead of the recipe: loading, missing (unknown id) or error (database not reachable). */
+  protected readonly status = signal<'loading' | 'ready' | 'missing' | 'error'>('loading');
 
-  /** Chosen cooking time and diet as tags. The cuisine and "No preferences" are not shown. */
-  protected readonly tags = computed(() => {
-    const time = TIME_OPTIONS.find((option) => option.value === this.recipeForm.timeCategory())?.label;
-    const diet = this.recipeForm.diet() === 'none'
-      ? undefined
-      : DIET_OPTIONS.find((option) => option.value === this.recipeForm.diet())?.label;
-    return [diet, time].filter((label): label is string => !!label);
-  });
+  /** Number of hearts of the recipe. */
+  protected readonly likes = signal(0);
 
-  /** Nutrition values per portion. Sample data for now. */
-  protected readonly nutrition = [
-    { name: 'Energy', amount: '630 kcal' },
-    { name: 'Protein', amount: '18g' },
-    { name: 'Fat', amount: '24g' },
-    { name: 'Carbs', amount: '58g' },
-  ];
+  /** Whether this browser hearted the recipe. */
+  protected readonly liked = signal(false);
 
-  /** Ingredients the user has. Sample data for now. */
-  protected readonly yourIngredients = [
-    { amount: '80g', name: 'Pasta noodles' },
-    { amount: '100g', name: 'Baby spinach' },
-    { amount: '150g', name: 'Cherry tomatoes' },
-    { amount: '1 piece', name: 'Egg' },
-    { amount: '2 pieces', name: 'Garlic cloves' },
-    { amount: '1 piece', name: 'Red onion' },
-    { amount: '50g', name: 'Pine nuts' },
-  ];
-
-  /** Extra ingredients the user has to add. Sample data for now. */
-  protected readonly extraIngredients = [
-    { amount: '40g', name: 'Parmesan cheese' },
-    { amount: '30ml', name: 'Olive oil' },
-    { amount: '1 tsp', name: 'Chili flakes' },
-    { amount: '1 pinch', name: 'Salt' },
-    { amount: '1 pinch', name: 'Black pepper' },
-    { amount: '', name: 'Herbs (dry basil, oregano, garlic)' },
-  ];
-
-  /** Cooking steps. Sample data for now. */
-  private readonly steps: Step[] = [
-    { number: 1, title: 'Cook the pasta', chef: 1, text: 'Cook your noodles in boiling, salted water, until the pasta is al dente. Drain the pasta and reserve some of the pasta water.' },
-    { number: 2, title: 'Make the sauce', chef: 2, text: 'While the pasta is cooking, heat olive oil in a pan over medium heat. Add the garlic, and sauté until it starts to turn golden. Add the tomatoes, oregano, salt, and pepper, and cook for 3-4 minutes.' },
-    { number: 3, title: 'Finish the pasta', chef: 1, text: 'Add the noodles to the sauce, then add pasta water until the sauce is the right consistency. Simmer for 1 minute, then add the spinach, basil, chili flakes, and parmesan.' },
-    { number: 4, title: 'Make the sauce', chef: 2, text: 'Lower the heat to low, stir until mixed, and remove from the heat. Season to taste, top with parmesan cheese, and enjoy.' },
-    { number: 5, title: 'Serve the pasta', chef: 1, text: 'Divide the pasta between two plates, pour the remaining sauce on top, and sprinkle with fresh basil. Serve right away while it is still warm.' },
-  ];
-
-  /** The steps in rows of two (step 1 and 2, step 3 and 4, and so on). */
-  protected readonly stepRows = Array.from({ length: Math.ceil(this.steps.length / 2) }, (_, row) =>
-    this.steps.slice(row * 2, row * 2 + 2),
-  );
-
-  /** The chefs who cook this recipe: as many as the user chose on the preferences page. */
-  protected readonly chefs = computed(() => CHEFS.slice(0, this.recipeForm.helpers()));
+  /** True while a heart is being saved, so a double click does not count twice. */
+  private saving = false;
 
   /** Where the user came from, taken from the query parameter `from` ("results" or "cookbook"). */
   private readonly origin = this.route.snapshot.queryParamMap.get('from');
@@ -112,16 +65,107 @@ export class RecipeDetail {
       : { link: '/results', label: 'Recipe results' },
   );
 
-  /** Returns the chef label of the chef who does the given step. */
-  protected chefOf(step: Step): Chef {
-    return CHEFS[step.chef - 1];
+  /** Diet and time of the recipe as tags. "No preferences" is not shown. */
+  protected readonly tags = computed(() => {
+    const recipe = this.recipe();
+    if (!recipe) return [];
+    const time = TIME_OPTIONS.find((option) => option.value === recipe.timeCategory)?.label;
+    const diet = recipe.diet === 'none' ? undefined : DIET_OPTIONS.find((option) => option.value === recipe.diet)?.label;
+    return [diet, time].filter((label): label is string => !!label);
+  });
+
+  /** Nutrition values per portion. */
+  protected readonly nutrition = computed(() => {
+    const values = this.recipe()?.nutrition.perPortion;
+    if (!values) return [];
+    return [
+      { name: 'Energy', amount: `${values.calories} kcal` },
+      { name: 'Protein', amount: `${values.proteinG}g` },
+      { name: 'Fat', amount: `${values.fatG}g` },
+      { name: 'Carbs', amount: `${values.carbsG}g` },
+    ];
+  });
+
+  /** Ingredients the user had. */
+  protected readonly yourIngredients = computed(() => this.ingredientLines(false));
+
+  /** Extra ingredients the user has to add. */
+  protected readonly extraIngredients = computed(() => this.ingredientLines(true));
+
+  /** The chefs who cook this recipe: one label per helper. */
+  protected readonly chefs = computed(() => CHEFS.slice(0, this.recipe()?.helpers ?? 1));
+
+  /** The steps in rows of two (step 1 and 2, step 3 and 4, and so on). */
+  protected readonly stepRows = computed(() => {
+    const steps = this.recipe()?.steps ?? [];
+    return Array.from({ length: Math.ceil(steps.length / 2) }, (_, row) => steps.slice(row * 2, row * 2 + 2));
+  });
+
+  constructor() {
+    void this.load(this.route.snapshot.paramMap.get('id') ?? '');
   }
 
-  /** Whether the user gave this recipe a heart. Only local for now; later it is saved in Supabase. */
-  protected readonly liked = signal(false);
+  /** Returns the chef label of the chef who does the given step. */
+  protected chefOf(step: RecipeStep): Chef {
+    return CHEFS[Math.min(Math.max(step.helper, 1), CHEFS.length) - 1];
+  }
 
-  /** Gives the recipe a heart or takes it back. */
-  protected toggleLike(): void {
-    this.liked.update((value) => !value);
+  /**
+   * The title of a step. Older recipes have no title, so the first words of the text are used instead.
+   * @param step The step.
+   */
+  protected titleOf(step: RecipeStep): string {
+    if (step.title?.trim()) return step.title.trim();
+    return step.text.split(/\s+/).slice(0, 3).join(' ').replace(/[.,;:]+$/, '');
+  }
+
+  /** Gives the recipe a heart or takes it back (and saves it in the database). */
+  protected async toggleLike(): Promise<void> {
+    const recipe = this.recipe();
+    if (!recipe || this.saving) return;
+    this.saving = true;
+    const liked = !this.liked();
+    this.liked.set(liked);
+    this.likes.update((count) => Math.max(count + (liked ? 1 : -1), 0));
+    this.store.rememberLiked(recipe.id, liked);
+    try {
+      this.likes.set(await this.store.changeLikes(recipe.id, liked ? 1 : -1));
+    } catch {
+      // Saving failed: go back to the state before the click.
+      this.liked.set(!liked);
+      this.likes.update((count) => Math.max(count + (liked ? -1 : 1), 0));
+      this.store.rememberLiked(recipe.id, !liked);
+    } finally {
+      this.saving = false;
+    }
+  }
+
+  /** Loads the recipe: first from the last generation, otherwise from the database. */
+  private async load(id: string): Promise<void> {
+    const current = this.results.find(id);
+    if (current) {
+      this.recipe.set(current);
+      this.status.set('ready');
+    }
+    try {
+      const stored = await this.store.getRecipe(id);
+      if (stored) {
+        this.recipe.set(stored.recipe);
+        this.likes.set(stored.likes);
+        this.liked.set(this.store.isLiked(id));
+        this.status.set('ready');
+      } else if (!current) {
+        this.status.set('missing');
+      }
+    } catch {
+      if (!current) this.status.set('error');
+    }
+  }
+
+  /** The ingredient lines (amount and name) of the recipe, for the extra ingredients or the others. */
+  private ingredientLines(missing: boolean): { amount: string; name: string }[] {
+    return (this.recipe()?.ingredients ?? [])
+      .filter((item) => item.missing === missing)
+      .map((item) => ({ amount: formatRecipeAmount(item), name: item.name }));
   }
 }

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { ingredientsGuard } from './guards/ingredients.guard';
+import { resultsGuard } from './guards/results.guard';
 
 /** Application routes. Pages are lazy-loaded to keep the initial bundle small. */
 export const routes: Routes = [
@@ -28,6 +29,7 @@ export const routes: Routes = [
   {
     path: 'results',
     title: 'Your recipes | Code à Cuisine',
+    canActivate: [resultsGuard],
     loadComponent: () => import('./pages/results/results').then((m) => m.Results),
   },
   {

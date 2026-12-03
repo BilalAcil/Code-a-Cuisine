@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ArrowBlink } from '../../directives/arrow-blink';
 import { CUISINE_OPTIONS, DIET_OPTIONS, TIME_OPTIONS } from '../../data/preference-options';
 import { RecipeFormService } from '../../services/recipe-form';
+import { RecipeResults } from '../../services/recipe-results';
 
 /** Page with the three generated recipes. */
 @Component({
@@ -14,12 +15,17 @@ import { RecipeFormService } from '../../services/recipe-form';
 export class Results {
   private readonly recipeForm = inject(RecipeFormService);
 
-  /** The three recipe cards. Sample data for now; the recipes will come from the n8n workflow. */
-  protected readonly cards = [
-    { label: 'Recipe 1', title: 'Pasta with spinach and cherry tomatoes', minutes: 20 },
-    { label: 'Recipe 2', title: 'Creamy garlic shrimp pasta', minutes: 22 },
-    { label: 'Recipe 3', title: 'Pasta alla Trapanese (Sicilian Tomato Pesto)', minutes: 20 },
-  ];
+  private readonly results = inject(RecipeResults);
+
+  /** The three recipe cards, taken from the recipes the n8n workflow created. */
+  protected readonly cards = computed(() =>
+    this.results.recipes().map((recipe, index) => ({
+      id: recipe.id,
+      label: `Recipe ${index + 1}`,
+      title: recipe.title,
+      minutes: recipe.totalMinutes,
+    })),
+  );
 
   /**
    * Labels of the chosen cooking style, time and diet, shown as pills below the introduction.

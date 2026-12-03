@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RecipeFormService } from '../../services/recipe-form';
+import { RecipeResults } from '../../services/recipe-results';
 
 /**
  * Landing page with the hero section. Links to the generator and the cookbook.
@@ -16,6 +17,7 @@ import { RecipeFormService } from '../../services/recipe-form';
 export class Home {
   constructor() {
     inject(RecipeFormService).reset();
+    inject(RecipeResults).clear();
   }
 
   /** Plate images shown in the hero column. Plates 4 and 5 only appear on widescreen. */

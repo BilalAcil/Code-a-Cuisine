@@ -10,14 +10,15 @@
   </header>
 
   <main class="recipe-detail__main">
+    @if (recipe(); as recipe) {
     <article class="recipe-detail__recipe">
       <header class="recipe-detail__intro">
         <div class="recipe-detail__intro-left">
           <p class="recipe-detail__time">
             <img src="images/icon-clock-green.png" alt="" width="20" height="20" />
-            Cooking time: 20min
+            Cooking time: {{ recipe.totalMinutes }}min
           </p>
-          <h1 class="recipe-detail__title">Pasta with spinach and cherry tomatoes</h1>
+          <h1 class="recipe-detail__title">{{ recipe.title }}</h1>
           <div class="recipe-detail__persons">
             <p>Cooking person: {{ chefs().length }}</p>
             <ul class="recipe-detail__chefs">
@@ -40,14 +41,14 @@
               <span class="recipe-detail__heart">
                 <img src="images/icon-heart.png" alt="Likes" width="16" height="14" />
               </span>
-              <span class="recipe-detail__likes">{{ likes }}</span>
+              <span class="recipe-detail__likes">{{ likes() }}</span>
             </li>
           </ul>
 
           <p class="recipe-detail__nutrition-title">Nutritional information</p>
 
           <dl class="recipe-detail__nutrition">
-            @for (value of nutrition; track value.name) {
+            @for (value of nutrition(); track value.name) {
               <div class="recipe-detail__nutrient">
                 <dt>{{ value.name }}</dt>
                 <dd>{{ value.amount }}</dd>
@@ -73,7 +74,7 @@
             <div class="recipe-detail__list">
               <h3 class="recipe-detail__list-title">Your ingredients</h3>
               <ul class="recipe-detail__items">
-                @for (item of yourIngredients; track item.name) {
+                @for (item of yourIngredients(); track $index) {
                   <li class="recipe-detail__item">
                     <span>{{ item.amount }}</span>
                     <span>{{ item.name }}</span>
@@ -85,7 +86,7 @@
             <div class="recipe-detail__list">
               <h3 class="recipe-detail__list-title">Extra ingredients</h3>
               <ul class="recipe-detail__items">
-                @for (item of extraIngredients; track item.name) {
+                @for (item of extraIngredients(); track $index) {
                   <li class="recipe-detail__item">
                     <span>{{ item.amount }}</span>
                     <span>{{ item.name }}</span>
@@ -109,13 +110,13 @@
           role="region"
           aria-label="Cooking steps"
         >
-          @for (row of stepRows; track $index) {
+          @for (row of stepRows(); track $index) {
             <div class="recipe-detail__steps-row">
-              @for (step of row; track step.number) {
+              @for (step of row; track step.order) {
                 <div class="recipe-detail__step">
                   <div class="recipe-detail__step-head">
-                    <span class="recipe-detail__step-number">{{ step.number }}.</span>
-                    <h3 class="recipe-detail__step-title">{{ step.title }}</h3>
+                    <span class="recipe-detail__step-number">{{ step.order }}.</span>
+                    <h3 class="recipe-detail__step-title">{{ titleOf(step) }}</h3>
                     <p class="recipe-detail__chef" [style.background-color]="chefOf(step).color">
                       <img [src]="chefOf(step).icon" alt="" [style.width.px]="chefOf(step).iconWidth" height="22" />
                       {{ chefOf(step).name }}
@@ -149,6 +150,21 @@
         </div>
       </div>
     </article>
+    } @else {
+      <p class="recipe-detail__status" role="status">
+        @switch (status()) {
+          @case ('missing') {
+            This recipe could not be found. It may have been removed.
+          }
+          @case ('error') {
+            The recipe cannot be loaded right now. Please try again later.
+          }
+          @default {
+            Loading the recipe...
+          }
+        }
+      </p>
+    }
 
     <div class="recipe-detail__bottom">
       <section class="recipe-detail__cta" aria-label="Cookbook">

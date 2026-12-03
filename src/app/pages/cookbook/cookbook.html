@@ -25,7 +25,7 @@
         </div>
 
         <div class="cookbook__most-liked-list" appDragScroll>
-          @for (recipe of mostLiked; track recipe.id) {
+          @for (recipe of mostLiked(); track recipe.id) {
             <a
               class="cookbook__card"
               [routerLink]="['/recipe', recipe.id]"
@@ -34,7 +34,7 @@
               <div class="cookbook__card-top">
                 <div class="cookbook__card-left">
                   <img src="images/icon-clock-card.png" alt="" width="16" height="16" />
-                  <p>Cooking time: {{ recipe.minutes }}min</p>
+                  <p>Cooking time: {{ recipe.totalMinutes }}min</p>
                 </div>
                 <h3 class="cookbook__card-title">{{ recipe.title }}</h3>
               </div>
@@ -46,6 +46,20 @@
                 {{ recipe.likes }}
               </div>
             </a>
+          } @empty {
+            <p class="cookbook__empty" role="status">
+              @switch (status()) {
+                @case ('error') {
+                  The recipes cannot be loaded right now.
+                }
+                @case ('loading') {
+                  Loading recipes...
+                }
+                @default {
+                  No recipes yet. Be the first and generate one!
+                }
+              }
+            </p>
           }
         </div>
       </section>

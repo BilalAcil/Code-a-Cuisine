@@ -1,5 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CUISINE_OPTIONS, DIET_OPTIONS, TIME_OPTIONS } from '../../data/preference-options';
+import { Cuisine as CuisineKey, RecipeListItem } from '../../models/recipe.models';
+import { RecipeStore } from '../../services/recipe-store';
 
 /**
  * Header picture of a cuisine. All sizes are in px for a banner that is 1142px wide: the height of the
@@ -22,6 +25,9 @@ const HEADERS: Record<string, Header> = {
   indian: { image: 'images/header-cuisine-indian.webp', height: 131.9, bandTop: 23.7, bandBottom: 101.9 },
   fusion: { image: 'images/header-cuisine-fusion.webp', height: 131.9, bandTop: 21.5, bandBottom: 100.2 },
 };
+
+/** Number of recipes on one page of the list. */
+const PAGE_SIZE = 15;
 
 /** Page with the recipes of one cuisine (for example "Italian cuisine"), opened from the cookbook. */
 @Component({
@@ -52,36 +58,84 @@ export class Cuisine {
       }
     : {};
 
-  /** The recipes on the open page. Sample data for now; they will come from Supabase. */
-  protected readonly recipes = Array.from({ length: 15 }, (_, index) => {
-    const sample = [
-      { title: 'Pasta with spinach and cherry tomatoes', minutes: 20, tags: ['Vegetarian', 'Quick'], likes: 66 },
-      { title: 'Creamy garlic shrimp pasta', minutes: 22, tags: ['Quick'], likes: 32 },
-      { title: 'Funghi salami pizza', minutes: 16, tags: ['Quick'], likes: 42 },
-    ][index % 3];
-    return { id: index + 1, number: index + 1, ...sample };
-  });
+  private readonly store = inject(RecipeStore);
 
-  /** Number of pages. Sample data for now. */
-  protected readonly totalPages = 8;
+  /** The cuisine of the page, or undefined when the address names a cuisine that does not exist. */
+  private readonly cuisineKey: CuisineKey | undefined = CUISINE_OPTIONS.find((option) => option.value === this.slug)?.value;
+
+  /** The recipes of the open page, as the database sent them. */
+  private readonly items = signal<RecipeListItem[]>([]);
+
+  /** Number of all recipes of the cuisine. */
+  private readonly total = signal(0);
+
+  /** The page whose recipes are shown in the list (it changes when the new page has arrived). */
+  private readonly shownPage = signal(1);
+
+  /** Whether the recipes are loading, loaded, or could not be loaded. */
+  protected readonly status = signal<'loading' | 'ready' | 'error'>('loading');
 
   /** The page that is open. */
   protected readonly currentPage = signal(1);
 
+  /** Number of pages (at least 1). */
+  protected readonly totalPages = computed(() => Math.max(1, Math.ceil(this.total() / PAGE_SIZE)));
+
+  /** The recipes of the open page, ready to show: number in the list, cooking time, tags and hearts. */
+  protected readonly recipes = computed(() =>
+    this.items().map((item, index) => {
+      const diet = item.diet === 'none' ? undefined : DIET_OPTIONS.find((option) => option.value === item.diet)?.label;
+      const time = TIME_OPTIONS.find((option) => option.value === item.timeCategory)?.label;
+      return {
+        id: item.id,
+        number: (this.shownPage() - 1) * PAGE_SIZE + index + 1,
+        title: item.title,
+        minutes: item.totalMinutes,
+        tags: [diet, time].filter((tag): tag is string => !!tag),
+        likes: item.likes,
+      };
+    }),
+  );
+
   /**
-   * Page numbers shown below the list: always five entries, with "..." for the pages in between,
+   * Page numbers shown below the list: up to five entries, with "..." for the pages in between,
    * for example 1 2 3 ... 8 at the start and 1 ... 5 ... 8 in the middle.
    */
   protected readonly pages = computed<(number | '...')[]>(() => {
     const current = this.currentPage();
-    const total = this.totalPages;
+    const total = this.totalPages();
+    if (total <= 5) return Array.from({ length: total }, (_, index) => index + 1);
     if (current <= 3) return [1, 2, 3, '...', total];
     if (current >= total - 2) return [1, '...', total - 2, total - 1, total];
     return [1, '...', current, '...', total];
   });
 
+  constructor() {
+    void this.load(1);
+  }
+
   /** Opens the given page. */
   protected goTo(page: number): void {
-    this.currentPage.set(Math.min(this.totalPages, Math.max(1, page)));
+    const target = Math.min(this.totalPages(), Math.max(1, page));
+    if (target === this.currentPage()) return;
+    this.currentPage.set(target);
+    void this.load(target);
+  }
+
+  /** Loads the recipes of a page from the database. */
+  private async load(page: number): Promise<void> {
+    if (!this.cuisineKey) {
+      this.status.set('ready');
+      return;
+    }
+    try {
+      const result = await this.store.getByCuisine(this.cuisineKey, page, PAGE_SIZE);
+      this.items.set(result.items);
+      this.total.set(result.total);
+      this.shownPage.set(page);
+      this.status.set('ready');
+    } catch {
+      this.status.set('error');
+    }
   }
 }

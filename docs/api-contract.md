@@ -80,6 +80,7 @@ HTTP 200
   "steps": [
     {
       "order": 1,
+      "title": "Dice the tomatoes",
       "text": "Dice the tomatoes.",
       "durationMinutes": 3,
       "helper": 1,
@@ -100,6 +101,7 @@ Recipe rules (enforced in the AI prompt and re-checked in n8n):
 - Exactly 3 recipes that differ in preparation method or flavor profile.
 - Each recipe uses at least 70% of the user's ingredients.
 - At most 3 ingredients with `missing: true`, and only basic pantry items.
+- Every step has a short `title` (2 to 4 words) and a `text` of one to three sentences.
 - `steps` are chronological. `helper` is `1..helpers`; every helper gets at least one step.
 - `parallelGroup` is a shared label (e.g. `"A"`) for steps that run at the same time, otherwise `null`.
 - `isWaiting` marks passive time (oven, simmering) that other steps can overlap.
@@ -133,12 +135,21 @@ Every error uses the same shape. HTTP status is shown in the table.
 | `AI_ERROR` | 502 | Gemini failed or returned an invalid recipe structure |
 | `INTERNAL_ERROR` | 500 | Anything else; also triggers the n8n error email |
 
-## Supabase tables (planned)
+## Supabase tables
 
-- `recipes`: one row per generated recipe. Columns for filtering (`cuisine`, `total_minutes`,
-  `created_at`) plus the full Recipe object in a `data jsonb` column.
+The schema is in [`supabase/schema.sql`](../supabase/schema.sql). Run it once in the Supabase SQL editor.
+
+- `recipes`: one row per generated recipe. Columns for lists and filtering (`title`, `cuisine`, `diet`,
+  `time_category`, `total_minutes`, `likes`, `created_at`) plus the full Recipe object in a `data jsonb` column.
 - `quota_usage`: `(ip text, usage_date date, count int)` with primary key `(ip, usage_date)`.
   System-wide usage is the sum of `count` for the date.
 
 Row Level Security: anonymous users may only `select` from `recipes`. `quota_usage` is not
 exposed to the anon key. Inserts happen exclusively from n8n using the service key.
+
+The only write the app can do with the anon key is the function `change_likes(recipe_id uuid, delta int)`
+(`delta` is `1` or `-1`). It adds or takes back one heart and keeps the counter at 0 or higher:
+
+```ts
+await supabase.rpc('change_likes', { recipe_id: id, delta: 1 });
+```

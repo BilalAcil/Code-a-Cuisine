@@ -1,0 +1,83 @@
+{
+  "name": "Code a Cuisine - Error notification",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "error-trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const e = $input.first().json;\nconst lines = [\n  'The workflow \"' + (e.workflow?.name ?? 'unknown') + '\" failed.',\n  '',\n  'Time: ' + new Date().toISOString(),\n  'Failed node: ' + (e.execution?.lastNodeExecuted ?? 'unknown'),\n  'Error: ' + (e.execution?.error?.message ?? 'unknown'),\n  'Execution: ' + (e.execution?.url ?? 'unknown'),\n];\nreturn [{ json: { subject: 'Code a Cuisine: workflow error', text: lines.join('\\n') } }];\n"
+      },
+      "name": "Build email text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "build-email-text"
+    },
+    {
+      "parameters": {
+        "fromEmail": "YOUR_SENDER@example.com",
+        "toEmail": "YOUR_EMAIL@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {}
+      },
+      "name": "Send error email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "id": "send-error-email",
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP for error emails"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Build email text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build email text": {
+      "main": [
+        [
+          {
+            "node": "Send error email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}
