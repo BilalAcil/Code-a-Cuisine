@@ -17,7 +17,7 @@ const MAX_HELPERS = 3;
   selector: 'app-preferences',
   imports: [RouterLink, InfoDialog],
   templateUrl: './preferences.html',
-  styleUrl: './preferences.scss',
+  styleUrls: ['./preferences.scss', './preferences.mobile.scss'],
 })
 export class Preferences {
   /** Diets, cooking styles and time categories offered to the user. */

@@ -1,0 +1,132 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after preferences.scss, so these rules win.
+@media (max-width: $bp-mobile) {
+  .preferences {
+    padding: 0 0 2.5rem;
+
+    // Logo, then 16px below it only the back arrow (the text is hidden on the phone).
+    &__header {
+      gap: 16px;
+      height: auto;
+      padding: 12px 0 0 16px;
+
+      img {
+        width: 96px;
+        height: 32px;
+      }
+    }
+
+    &__header &__back {
+      font-size: 0;
+      gap: 0;
+
+      img {
+        width: 20px;
+        height: auto;
+      }
+    }
+
+    &__main {
+      width: 340px;
+      max-width: 100%;
+      margin: 40px auto 0;
+      align-items: stretch;
+    }
+
+    &__title {
+      font-size: 1.5rem; // 24px
+      line-height: normal;
+      text-align: left;
+    }
+
+    &__counters {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      margin-top: 24px;
+    }
+
+    &__counter {
+      gap: 8px;
+    }
+
+    &__counter p {
+      font-size: 1rem; // 16px
+    }
+
+    &__control {
+      width: 180px;
+    }
+
+    // Text 16px, the number keeps its size.
+    &__value {
+      gap: 8px;
+      font-size: 1rem;
+    }
+
+    &__number {
+      font-size: 1.25rem;
+    }
+
+    &__card {
+      width: 340px;
+      height: 544px;
+      min-height: 0;
+      margin-top: 32px;
+      padding: 32px 0;
+      align-items: center;
+      gap: 40px;
+      border-radius: 20px;
+    }
+
+    // The sections grow with their content inside the card.
+    &__time,
+    &__cuisine,
+    &__diet,
+    &__options {
+      width: 100%;
+      height: auto;
+    }
+
+    &__time {
+      width: 310px;
+      max-width: none;
+    }
+
+    &__cuisine,
+    &__diet {
+      width: 300px;
+      max-width: none;
+    }
+
+    &__generate {
+      align-self: center;
+      height: 52px;
+      margin-top: 40px;
+      padding: 4px 16px;
+      font-size: 1rem; // 16px
+    }
+
+    // ---- no hover effects on the phone ----
+    &__step:hover:not(:disabled) {
+      background-color: transparent;
+    }
+
+    &__pill:hover {
+      background-color: #faf0e6;
+    }
+
+    &__pill:has(input:checked):hover {
+      background-color: #39603933;
+    }
+
+    &__generate:hover {
+      background-color: #396039;
+      color: #faf0e6;
+      font-weight: 600;
+    }
+  }
+}
