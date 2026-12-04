@@ -1,0 +1,155 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after generate.scss, so these rules win.
+// No hover effects on the phone: the desktop hover rules are switched off again at the end.
+@media (max-width: $bp-mobile) {
+  .generate {
+    padding: 12px 0 2.5rem;
+
+    &__header {
+      padding-left: 16px;
+
+      img {
+        width: 96px;
+        height: 32px;
+      }
+    }
+
+    &__main {
+      width: 340px;
+      max-width: 100%;
+      margin: 48px auto 0;
+      align-items: stretch;
+    }
+
+    &__title {
+      padding-left: 6px;
+      font-size: 2rem; // 32px
+      font-weight: 600;
+      line-height: normal;
+      text-align: left;
+    }
+
+    &__subtitle {
+      width: 326px; // 328px in the design; 2px less so the line breaks like in the design
+      max-width: 100%;
+      margin: 20px 0 0 6px;
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
+      text-align: left;
+    }
+
+    &__cards {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      width: 100%;
+      min-height: 0;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    &__card {
+      flex: none;
+      width: 100%;
+      max-width: none;
+      border-radius: 20px;
+
+      &--input {
+        height: 210px;
+        padding: 25px 20px;
+
+        &.generate__card--open {
+          height: auto;
+          min-height: 210px;
+          max-height: none;
+        }
+      }
+
+      &--list {
+        min-height: 130px;
+        padding: 24px 16px;
+      }
+    }
+
+    &__actions {
+      justify-content: center;
+      width: 100%;
+      margin-top: 40px;
+    }
+
+    &__next {
+      height: 50px;
+      padding: 4px 16px;
+      font-size: 1rem; // 16px
+      font-weight: 600;
+    }
+
+    // Headings 18px, all other texts 16px.
+    &__card-title,
+    .ingredient-form label {
+      font-size: 1.125rem; // 18px
+    }
+
+    .ingredient-form__amount input,
+    .ingredient-list__input {
+      font-size: 1rem;
+    }
+
+    .ingredient-form {
+      flex-direction: column;
+      gap: 16px;
+
+      &__field,
+      &__field--name {
+        width: 100%;
+        min-width: 0;
+        flex: none;
+        gap: 16px;
+      }
+
+      // 12px between the label and the input, no space between the input and the suggestions.
+      &__field--name {
+        row-gap: 0;
+
+        label {
+          margin-bottom: 12px;
+        }
+      }
+
+      &__suggestions {
+        margin-top: 0;
+      }
+    }
+
+    .ingredient-list {
+      max-width: none;
+      font-size: 1rem; // 16px
+    }
+
+    // ---- no hover effects on the phone ----
+    &__next:hover {
+      background-color: #396039;
+      color: #faf0e6;
+      font-weight: 600;
+    }
+
+    .ingredient-form__suggestions button:hover,
+    .ingredient-form__suggestions--units button:hover {
+      background: none;
+    }
+
+    .ingredient-form__add:hover:not(:disabled) {
+      background-color: transparent;
+    }
+
+    .ingredient-list__item:hover {
+      background-color: transparent;
+    }
+
+    .ingredient-list__action:hover:not(:disabled),
+    .ingredient-list__action--save:hover:not(:disabled) {
+      background-color: transparent;
+    }
+  }
+}

@@ -17,7 +17,7 @@ const SLIDE_MS = 600;
   selector: 'app-generate',
   imports: [RouterLink, FormsModule, InfoDialog],
   templateUrl: './generate.html',
-  styleUrl: './generate.scss',
+  styleUrls: ['./generate.scss', './generate.mobile.scss'],
 })
 export class Generate {
   protected readonly recipeForm = inject(RecipeFormService);
