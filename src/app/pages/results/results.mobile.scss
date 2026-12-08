@@ -1,0 +1,145 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after results.scss, so these rules win.
+// No hover effects on the phone.
+@media (max-width: $bp-mobile) {
+  .results {
+
+    // Logo on the same position as on the other phone pages.
+    &__header {
+      padding: 12px 16px 0;
+
+      img {
+        width: 96px;
+        height: 32px;
+      }
+    }
+
+    &__main {
+      width: 340px;
+      max-width: 100%;
+      padding-bottom: 2.5rem;
+    }
+
+    // Order on the phone: title, picture, text, chosen preferences.
+    &__intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      height: auto;
+      margin-top: 40px;
+    }
+
+    &__intro-text {
+      display: contents;
+    }
+
+    &__title {
+      font-size: 2rem; // 32px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__title-wide {
+      display: none;
+    }
+
+    &__title-narrow {
+      display: inline;
+    }
+
+    &__visual {
+      order: 1;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 574 / 222;
+    }
+
+    &__lead {
+      order: 2;
+      font-size: 1.125rem; // 18px
+      font-weight: 500;
+      line-height: normal;
+
+      br {
+        display: none;
+      }
+    }
+
+    &__choices {
+      order: 3;
+    }
+
+    &__choice {
+      font-size: 1.125rem; // 18px
+      font-weight: 500;
+      line-height: normal;
+    }
+
+    // The three cards are stacked.
+    &__cards {
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      margin-top: 48px;
+      gap: 16px;
+    }
+
+    &__card {
+      width: 100%;
+      height: auto;
+
+      &:hover {
+        background-color: #dbe0db;
+      }
+    }
+
+    &__label {
+      font-size: 1.5rem; // 24px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__recipe-title {
+      height: auto;
+      font-size: 1.5rem; // 24px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__time {
+      font-size: 1.125rem; // 18px
+      font-weight: 500;
+      line-height: normal;
+    }
+
+    &__view {
+      width: 68px;
+      height: 52px;
+      margin-top: 32px;
+      font-size: 1rem; // 16px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__view:hover {
+      background-color: #faf0e6;
+      font-weight: 600;
+    }
+
+    &__actions {
+      justify-content: center;
+      width: 100%;
+      margin-top: 40px;
+    }
+
+    &__again {
+      width: auto;
+      font-size: 1.125rem; // 18px
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+}

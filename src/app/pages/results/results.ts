@@ -10,7 +10,7 @@ import { RecipeResults } from '../../services/recipe-results';
   selector: 'app-results',
   imports: [RouterLink, ArrowBlink],
   templateUrl: './results.html',
-  styleUrl: './results.scss',
+  styleUrls: ['./results.scss', './results.mobile.scss'],
 })
 export class Results {
   private readonly recipeForm = inject(RecipeFormService);
