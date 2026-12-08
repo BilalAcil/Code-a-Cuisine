@@ -1,0 +1,49 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after info-dialog.scss, so these rules win.
+// No hover effects on the phone.
+@media (max-width: $bp-mobile) {
+  .info-dialog {
+    width: 340px;
+    max-width: calc(100vw - 1rem);
+    height: 314px;
+
+    &__box {
+      align-items: flex-start;
+      padding: 16px 24px 24px;
+    }
+
+    &__content {
+      justify-content: flex-start;
+      width: 100%;
+      height: auto;
+    }
+
+    // "Ups!" gets its own line (the template puts a line break behind it).
+    &__title {
+      font-size: 1.75rem; // 28px
+      line-height: normal;
+      white-space: pre-line;
+    }
+
+    &__text {
+      font-family: 'Mulish', sans-serif;
+      font-size: 1rem; // 16px
+      font-weight: 400;
+      line-height: normal;
+    }
+
+    &__link {
+      width: auto;
+      max-width: 100%;
+      padding: 16px 12px;
+      font-size: 1.125rem; // 18px
+      font-weight: 500;
+      white-space: nowrap;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+}

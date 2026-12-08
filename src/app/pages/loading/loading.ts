@@ -25,7 +25,7 @@ interface ErrorMessage {
   selector: 'app-loading',
   imports: [RouterLink, InfoDialog],
   templateUrl: './loading.html',
-  styleUrl: './loading.scss',
+  styleUrls: ['./loading.scss', './loading.mobile.scss'],
 })
 export class Loading {
   private readonly router = inject(Router);

@@ -11,7 +11,8 @@
         <button class="info-dialog__close" type="button" aria-label="Close" (click)="close()">
           <img src="images/icon-close.png" alt="" width="14" height="14" />
         </button>
-        <h2 class="info-dialog__title" id="info-dialog-title">{{ heading() }}</h2>
+        <h2 class="info-dialog__title" id="info-dialog-title">{{ heading().replace('Ups! ', 'Ups!
+') }}</h2>
       </div>
 
       <p class="info-dialog__text">{{ message() }}</p>

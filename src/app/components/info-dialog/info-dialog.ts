@@ -13,7 +13,7 @@ import { ArrowBlink } from '../../directives/arrow-blink';
   selector: 'app-info-dialog',
   imports: [RouterLink, ArrowBlink],
   templateUrl: './info-dialog.html',
-  styleUrl: './info-dialog.scss',
+  styleUrls: ['./info-dialog.scss', './info-dialog.mobile.scss'],
 })
 export class InfoDialog {
   /** Whether the pop-up is shown. */
