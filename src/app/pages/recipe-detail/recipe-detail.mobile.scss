@@ -1,0 +1,85 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after recipe-detail.scss, so these rules win.
+@media (max-width: $bp-mobile) {
+  .recipe-detail {
+
+    // Logo, then 16px below it only the back arrow (like on the preferences page).
+    &__header {
+      gap: 16px;
+      padding: 12px 0 0 16px;
+
+      >a:first-child img {
+        width: 96px;
+        height: 32px;
+      }
+    }
+
+    &__header &__back {
+      gap: 0;
+      font-size: 0; // the text stays for screen readers, only the arrow is visible
+    }
+
+    &__main {
+      width: 360px;
+      max-width: 100%;
+      margin: 40px auto 0;
+    }
+
+    &__recipe {
+      width: 360px;
+      max-width: 100%;
+      padding: 12px 8px;
+      border-width: 3px;
+    }
+
+    // The intro block is stacked on the phone: time, title and chefs, then tags and nutrition.
+    &__intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      width: 100%;
+      height: auto;
+      padding: 16px;
+    }
+
+    &__intro-left,
+    &__intro-right {
+      width: 100%;
+      height: auto;
+      gap: 16px;
+    }
+
+    &__time {
+      font-size: 1.125rem; // 18px
+    }
+
+    &__title {
+      font-size: 1.5rem; // 24px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    // No "Cooking person: n" text on the phone, only the chef labels.
+    &__persons p {
+      display: none;
+    }
+
+    // Four chef labels do not fit into one line.
+    &__chefs {
+      flex-wrap: wrap;
+      height: 68px;
+      align-items: flex-start; // the labels keep their own height
+      align-content: flex-start;
+    }
+
+    // Order on the phone: nutrition first, the tags below it.
+    &__tags {
+      order: 1;
+    }
+
+    &__nutrition-title {
+      margin: 16px 8px 0;
+    }
+  }
+}

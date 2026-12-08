@@ -33,7 +33,7 @@ const CHEFS: Chef[] = [
   selector: 'app-recipe-detail',
   imports: [RouterLink, AutoHideScrollbar, NewRecipeLink],
   templateUrl: './recipe-detail.html',
-  styleUrl: './recipe-detail.scss',
+  styleUrls: ['./recipe-detail.scss', './recipe-detail.mobile.scss'],
 })
 export class RecipeDetail {
   private readonly route = inject(ActivatedRoute);

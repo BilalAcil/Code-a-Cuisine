@@ -88,3 +88,10 @@ a {
     opacity: 1;
   }
 }
+
+/* Phone: the back arrow of every page sits 4px further to the right. */
+@media (max-width: 768px) {
+  a[class$='__back'] {
+    margin-left: 4px;
+  }
+}
