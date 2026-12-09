@@ -40,14 +40,15 @@
       gap: 0;
       width: 100%;
       height: auto;
-      padding: 16px;
+      padding: 24px;
+      margin-bottom: 40px;
     }
 
     &__intro-left,
     &__intro-right {
       width: 100%;
       height: auto;
-      gap: 16px;
+      gap: 8px;
     }
 
     &__time {
@@ -76,10 +77,60 @@
     // Order on the phone: nutrition first, the tags below it.
     &__tags {
       order: 1;
+      margin-top: 16px;
+      gap: 8px;
     }
 
     &__nutrition-title {
-      margin: 16px 8px 0;
+      margin: 16px 8px 4px 0;
+    }
+
+    // The banners of the phone are 320 x 88px. The title is part of the picture, so the heading text is
+    // only kept for screen readers.
+    &__ingredients,
+    &__directions {
+      width: 320px;
+      height: 88px;
+      background-position: center;
+      background-size: contain;
+    }
+
+    &__ingredients {
+      background-image: url('/images/banner-ingredients-mobile.webp');
+    }
+
+    &__directions {
+      background-image: url('/images/banner-directions-mobile.webp');
+    }
+
+    &__heading {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    // Nutrition: the name (Energy, ...) and the value (630 kcal, ...) have the same font.
+    &__nutrient dt,
+    &__nutrient dd {
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    // Nutrition values stand left-aligned next to each other.
+    &__nutrition {
+      justify-content: flex-start;
+      gap: 24px;
+      margin: 0;
+      text-align: left;
+    }
+
+    // The number of likes is dark green (the heart is a green picture, see the template).
+    &__likes {
+      color: #396039;
     }
   }
 }
