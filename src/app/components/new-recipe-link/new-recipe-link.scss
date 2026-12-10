@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 :host {
   display: block;
 }
@@ -23,5 +25,12 @@
   img {
     width: 24px;
     height: auto;
+  }
+}
+
+// Phone: smaller text.
+@media (max-width: $bp-mobile) {
+  .new-recipe-link {
+    font-size: 1.125rem; // 18px
   }
 }
