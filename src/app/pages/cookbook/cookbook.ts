@@ -23,7 +23,7 @@ const CUISINES = [
   selector: 'app-cookbook',
   imports: [RouterLink, DragScroll, NewRecipeLink],
   templateUrl: './cookbook.html',
-  styleUrl: './cookbook.scss',
+  styleUrls: ['./cookbook.scss', './cookbook.mobile.scss'],
 })
 export class Cookbook {
   /** The cuisine categories shown below the introduction. */
