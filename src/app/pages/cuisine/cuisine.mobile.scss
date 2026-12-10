@@ -20,14 +20,100 @@
       font-size: 0; // the text stays for screen readers, only the arrow is visible
     }
 
+    // The area around banner and list, as wide as the banner.
+    &__dishes {
+      width: 340px;
+    }
+
     // Banner with the phone picture (340px wide); the band sizes come from the page as variables.
     &__banner {
+      width: 340px;
       height: var(--header-height-m);
-      margin: calc(32.5px - var(--band-top-m)) 0 calc(32px - var(--header-height-m) + var(--band-bottom-m));
+      margin: calc(32.5px - var(--band-top-m)) auto calc(32px - var(--header-height-m) + var(--band-bottom-m));
       background-image: var(--header-image-m, none);
     }
 
+    &__list {
+      gap: 32px;
+      max-height: none; // the recipes are taller now, so the list must grow with them
+      margin: 40px auto 0;
+    }
+
+    // Every recipe: the text on top, below it the tags and likes.
+    &__recipe {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      height: auto;
+      padding: 6px 10px;
+    }
+
+    &__recipe:hover {
+      background-color: transparent;
+    }
+
+    // Every second recipe has a light background (after the hover rule, so it keeps it).
+    &__recipe:nth-child(even) {
+      background-color: #faf0e6b2;
+    }
+
+    &__recipe-left,
+    &__recipe-right {
+      width: auto;
+      height: auto;
+    }
+
+    &__recipe-right {
+      justify-content: flex-start;
+      margin-top: 16px;
+    }
+
+    // The number circle sits left of the cooking time, the name is below the time.
+    &__recipe-left {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 8px;
+      align-items: center;
+    }
+
+    &__line {
+      display: contents;
+    }
+
+    &__number-badge {
+      grid-area: 1 / 1;
+    }
+
+    &__time {
+      grid-area: 1 / 2;
+    }
+
+    &__time img {
+      margin-left: 0;
+    }
+
+    &__name {
+      grid-area: 2 / 1 / 2 / -1; // starts at the left edge, below the number circle
+      margin: 0;
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
+      white-space: normal; // long names wrap to the next line
+    }
+
+    &__pages {
+      margin: 40px auto 0;
+    }
+
+    // The number of likes is dark green (the heart is a green picture, see the template).
+    &__likes {
+      color: #396039;
+    }
+
     &__title {
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
       top: var(--band-top-m);
       height: calc(var(--band-bottom-m) - var(--band-top-m));
     }
@@ -40,6 +126,9 @@
     &__generate--bottom {
       display: flex;
       margin: 40px auto 0;
+      padding: 4px 16px;
+      font-size: 1rem; // 16px
+      line-height: normal;
     }
   }
 }
