@@ -66,7 +66,7 @@
           <h2 class="recipe-detail__heading" id="ingredients-title">Ingredients</h2>
         </section>
 
-        <div class="recipe-detail__lists-row">
+        <div class="recipe-detail__lists-row" id="ingredient-lists" [class.recipe-detail__lists-row--closed]="!ingredientsOpen()">
           <div
             class="recipe-detail__lists"
             appAutoHideScrollbar
@@ -99,6 +99,24 @@
             </div>
           </div>
         </div>
+
+        <button
+          class="recipe-detail__toggle"
+          type="button"
+          aria-controls="ingredient-lists"
+          [attr.aria-expanded]="ingredientsOpen()"
+          (click)="toggleIngredients()"
+        >
+          {{ ingredientsOpen() ? 'Hide' : 'Show' }} ingredients
+          <img
+            class="recipe-detail__toggle-arrow"
+            [class.recipe-detail__toggle-arrow--down]="!ingredientsOpen()"
+            src="images/icon-arrow-drop.png"
+            alt=""
+            width="16"
+            height="9"
+          />
+        </button>
       </div>
 
       <div class="recipe-detail__directions-block">
@@ -108,6 +126,8 @@
 
         <div
           class="recipe-detail__steps"
+          id="direction-steps"
+          [class.recipe-detail__steps--closed]="!directionsOpen()"
           appAutoHideScrollbar
           tabindex="0"
           role="region"
@@ -132,6 +152,24 @@
             </div>
           }
         </div>
+
+        <button
+          class="recipe-detail__toggle"
+          type="button"
+          aria-controls="direction-steps"
+          [attr.aria-expanded]="directionsOpen()"
+          (click)="toggleDirections()"
+        >
+          {{ directionsOpen() ? 'Hide' : 'Show' }} directions
+          <img
+            class="recipe-detail__toggle-arrow"
+            [class.recipe-detail__toggle-arrow--down]="!directionsOpen()"
+            src="images/icon-arrow-drop.png"
+            alt=""
+            width="16"
+            height="9"
+          />
+        </button>
 
         <div class="recipe-detail__like">
           <p class="recipe-detail__like-title">Just finished this meal?</p>

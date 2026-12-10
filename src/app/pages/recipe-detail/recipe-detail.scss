@@ -121,6 +121,11 @@
     width: 100%;
   }
 
+  // Button that opens and closes the ingredient lists. Only the phone shows it (recipe-detail.mobile.scss).
+  &__toggle {
+    display: none;
+  }
+
   // Ingredients of the recipe.
   &__ingredients {
     width: 1146px;

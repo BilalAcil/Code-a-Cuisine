@@ -49,6 +49,12 @@ export class RecipeDetail {
   /** Number of hearts of the recipe. */
   protected readonly likes = signal(0);
 
+  /** Whether the ingredient lists are open. Only the phone has the button that closes them. */
+  protected readonly ingredientsOpen = signal(true);
+
+  /** Whether the cooking steps are open. Only the phone has the button that closes them. */
+  protected readonly directionsOpen = signal(true);
+
   /** Whether this browser hearted the recipe. */
   protected readonly liked = signal(false);
 
@@ -103,6 +109,16 @@ export class RecipeDetail {
 
   constructor() {
     void this.load(this.route.snapshot.paramMap.get('id') ?? '');
+  }
+
+  /** Opens or closes the ingredient lists (phone). */
+  protected toggleIngredients(): void {
+    this.ingredientsOpen.update((open) => !open);
+  }
+
+  /** Opens or closes the cooking steps (phone). */
+  protected toggleDirections(): void {
+    this.directionsOpen.update((open) => !open);
   }
 
   /** Returns the chef label of the chef who does the given step. */

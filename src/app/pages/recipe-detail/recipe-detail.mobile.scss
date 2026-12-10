@@ -24,6 +24,8 @@
       width: 360px;
       max-width: 100%;
       margin: 40px auto 0;
+      gap: 40px;
+      padding-bottom: 2.5rem;
     }
 
     &__recipe {
@@ -72,6 +74,8 @@
       height: 68px;
       align-items: flex-start; // the labels keep their own height
       align-content: flex-start;
+      gap: 10px;
+      margin-top: 8px;
     }
 
     // Order on the phone: nutrition first, the tags below it.
@@ -131,6 +135,204 @@
     // The number of likes is dark green (the heart is a green picture, see the template).
     &__likes {
       color: #396039;
+    }
+
+    // "Your ingredients" and "Extra ingredients" stand below each other (side by side they did not
+    // fit into the card, the second list was cut off).
+    &__lists {
+      flex-direction: column;
+      gap: 24px;
+      width: 312px;
+      max-width: 100%;
+      height: auto;
+      margin: 33px 0 24px;
+      overflow: visible;
+    }
+
+    &__list {
+      width: 100%;
+    }
+
+    &__list-title {
+      margin: 0 0 16px;
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__item {
+      font-size: 1rem; // 16px
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    // Closed: the lists are hidden, only the button stays.
+    &__lists-row--closed {
+      display: none;
+    }
+
+    // "Hide ingredients" / "Show ingredients" with an arrow. The border is there all the time
+    // (transparent), so the button does not move on hover.
+    &__toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 176px;
+      height: 34px;
+      margin-bottom: 40px;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      background: none;
+      color: #396039;
+      font-family: inherit;
+      font-size: 1rem; // 16px
+      font-weight: 500;
+      line-height: 20px;
+      white-space: nowrap;
+      transition: border-color 300ms ease-out;
+
+      &:hover {
+        border-color: #39603980;
+      }
+    }
+
+    // The picture points up ("Hide"); closed it points down ("Show").
+    &__toggle-arrow {
+      transition: transform 200ms ease-out;
+
+      &--down {
+        transform: rotate(180deg);
+      }
+    }
+
+    &__ingredients-block,
+    &__directions-block {
+      max-width: 100%;
+    }
+
+    &__step-title {
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    // Number circle, title and chef label start at the top. The first line of the title (and the
+    // chef label) is centered next to the circle, also when the title needs two lines.
+    &__step-head {
+      align-items: flex-start;
+    }
+
+    &__step-text {
+      margin: 16px 0 0;
+    }
+
+    &__step-number {
+      line-height: normal;
+    }
+
+    &__step-title {
+      margin-top: calc((32px - 1lh) / 2);
+    }
+
+    // The chef label sits at the right edge of the step.
+    &__step-head &__chef {
+      flex: none; // the label keeps its size, a long title wraps instead
+      margin: 3px 0 0 auto; // 3px: the label (26px) is centered next to the 32px circle
+      white-space: nowrap;
+    }
+
+    // The steps stand below each other (one per row) instead of two next to each other.
+    &__steps-row {
+      flex-direction: column;
+      width: 320px;
+      gap: 32px;
+    }
+
+    &__step {
+      flex: none;
+      width: 100%;
+    }
+
+    // No inner scrollbar on the phone: the steps are as tall as their content and the page scrolls on.
+    &__steps,
+    &__steps.scrollbar-needed {
+      height: auto;
+      overflow: visible;
+    }
+
+    &__steps {
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    // Closed: the steps are hidden, only the button stays.
+    &__steps--closed {
+      display: none;
+    }
+
+    // Title and text stand below each other on the left, the heart is on the right.
+    &__like {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      column-gap: 0;
+      width: 320px;
+      max-width: 100%;
+      row-gap: 4px;
+      margin: 0 0 20px;
+      font-family: inherit; // Quicksand (the desktop uses Mulish here)
+    }
+
+    &__like-title {
+      grid-column: 1;
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__like-text {
+      grid-column: 1;
+      font-size: 1rem; // 16px
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    &__like-button {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-left: 0;
+    }
+
+    &__cta {
+      gap: 16px;
+      height: auto;
+      padding: 20px;
+    }
+
+    &__cta-text {
+      font-size: 1rem; // 16px
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    &__cta-button {
+      padding: 4px 16px;
+      font-size: 1rem; // 16px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__cta-button:hover {
+      background-color: #396039;
+      color: #faf0e6;
+      font-weight: 600;
+    }
+
+    // No "Generate new recipe" link under the cookbook box on the phone.
+    &__actions {
+      display: none;
     }
   }
 }
