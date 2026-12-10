@@ -63,6 +63,11 @@
     }
   }
 
+  // Second copy of the button, only visible on the phone (see cuisine.mobile.scss).
+  &__generate--bottom {
+    display: none;
+  }
+
   &__main {
     display: flex;
     flex-direction: column;
@@ -87,7 +92,7 @@
     height: var(--header-height, 143.5px);
     margin: calc(32.5px - var(--band-top, 32.5px)) 0
       calc(32px - var(--header-height, 143.5px) + var(--band-bottom, 110.5px));
-    background: center / 100% 100% no-repeat;
+    background: var(--header-image, none) center / 100% 100% no-repeat;
   }
 
   // The heading fills exactly the colored band and is centered in it.

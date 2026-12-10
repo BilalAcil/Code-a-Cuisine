@@ -15,7 +15,7 @@
 
   <main class="cuisine__main">
     <section class="cuisine__dishes" aria-labelledby="cuisine-title">
-      <header class="cuisine__banner" [style.background-image]="headerImage" [style]="headerSizes">
+      <header class="cuisine__banner" [style]="headerStyle">
         <h1 class="cuisine__title" id="cuisine-title">{{ title }}</h1>
       </header>
 
@@ -98,5 +98,8 @@
       </nav>
       }
     </section>
+
+    <!-- Same link as in the bar at the top; shown instead of it at the bottom on the phone. -->
+    <a class="cuisine__generate cuisine__generate--bottom" routerLink="/generate">Generate a recipe</a>
   </main>
 </div>

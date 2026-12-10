@@ -4,26 +4,74 @@ import { CUISINE_OPTIONS, DIET_OPTIONS, TIME_OPTIONS } from '../../data/preferen
 import { Cuisine as CuisineKey, RecipeListItem } from '../../models/recipe.models';
 import { RecipeStore } from '../../services/recipe-store';
 
-/**
- * Header picture of a cuisine. All sizes are in px for a banner that is 1142px wide: the height of the
- * whole picture and where the colored band lies in it (the decorations stick out above and below it,
- * so the pictures have different heights).
- */
-interface Header {
-  image: string;
+/** Sizes of a header picture in px: the height of the whole picture and where the colored band lies in it. */
+interface HeaderSizes {
   height: number;
   bandTop: number;
   bandBottom: number;
 }
 
+/**
+ * Header picture of a cuisine, with the picture for the phone. The decorations stick out above and
+ * below the colored band, so the pictures have different heights. The sizes are in px for a banner that
+ * is 1142px wide (desktop), and 340px wide on the phone (mobile).
+ */
+interface Header extends HeaderSizes {
+  image: string;
+  mobileImage: string;
+  mobile: HeaderSizes;
+}
+
 /** Header pictures of the cuisines. */
 const HEADERS: Record<string, Header> = {
-  italian: { image: 'images/header-cuisine-italian.webp', height: 143.5, bandTop: 32.5, bandBottom: 110.5 },
-  german: { image: 'images/header-cuisine-german.webp', height: 150.9, bandTop: 30.5, bandBottom: 109.2 },
-  japanese: { image: 'images/header-cuisine-japanese.webp', height: 155.9, bandTop: 33.5, bandBottom: 112.2 },
-  gourmet: { image: 'images/header-cuisine-gourmet.webp', height: 164.9, bandTop: 55.5, bandBottom: 134.1 },
-  indian: { image: 'images/header-cuisine-indian.webp', height: 131.9, bandTop: 23.7, bandBottom: 101.9 },
-  fusion: { image: 'images/header-cuisine-fusion.webp', height: 131.9, bandTop: 21.5, bandBottom: 100.2 },
+  italian: {
+    image: 'images/header-cuisine-italian.webp',
+    height: 143.5,
+    bandTop: 32.5,
+    bandBottom: 110.5,
+    mobileImage: 'images/header-cuisine-italian-mobile.webp',
+    mobile: { height: 94, bandTop: 18.75, bandBottom: 73.25 },
+  },
+  german: {
+    image: 'images/header-cuisine-german.webp',
+    height: 150.9,
+    bandTop: 30.5,
+    bandBottom: 109.2,
+    mobileImage: 'images/header-cuisine-german-mobile.webp',
+    mobile: { height: 91, bandTop: 18.75, bandBottom: 72.25 },
+  },
+  japanese: {
+    image: 'images/header-cuisine-japanese.webp',
+    height: 155.9,
+    bandTop: 33.5,
+    bandBottom: 112.2,
+    mobileImage: 'images/header-cuisine-japanese-mobile.webp',
+    mobile: { height: 90, bandTop: 18.5, bandBottom: 71.5 },
+  },
+  gourmet: {
+    image: 'images/header-cuisine-gourmet.webp',
+    height: 164.9,
+    bandTop: 55.5,
+    bandBottom: 134.1,
+    mobileImage: 'images/header-cuisine-gourmet-mobile.webp',
+    mobile: { height: 90, bandTop: 18.5, bandBottom: 71.5 },
+  },
+  indian: {
+    image: 'images/header-cuisine-indian.webp',
+    height: 131.9,
+    bandTop: 23.7,
+    bandBottom: 101.9,
+    mobileImage: 'images/header-cuisine-indian-mobile.webp',
+    mobile: { height: 91, bandTop: 18, bandBottom: 71.75 },
+  },
+  fusion: {
+    image: 'images/header-cuisine-fusion.webp',
+    height: 131.9,
+    bandTop: 21.5,
+    bandBottom: 100.2,
+    mobileImage: 'images/header-cuisine-fusion-mobile.webp',
+    mobile: { height: 91, bandTop: 18.75, bandBottom: 72.25 },
+  },
 };
 
 /** Number of recipes on one page of the list. */
@@ -34,7 +82,7 @@ const PAGE_SIZE = 15;
   selector: 'app-cuisine',
   imports: [RouterLink],
   templateUrl: './cuisine.html',
-  styleUrl: './cuisine.scss',
+  styleUrls: ['./cuisine.scss', './cuisine.mobile.scss'],
 })
 export class Cuisine {
   /** The cuisine from the route, for example "italian". */
@@ -46,15 +94,20 @@ export class Cuisine {
   /** The header picture of this cuisine, if there is one. */
   private readonly header = HEADERS[this.slug];
 
-  /** CSS value of the header picture, or "none" when the cuisine has no picture. */
-  protected readonly headerImage = this.header ? `url('${this.header.image}')` : 'none';
-
-  /** The sizes of the header picture as CSS variables, so the colored band is at the same place for every cuisine. */
-  protected readonly headerSizes = this.header
+  /**
+   * The header pictures and their sizes as CSS variables, so the colored band is at the same place for every
+   * cuisine. The variables ending with "-m" are for the phone (see cuisine.mobile.scss).
+   */
+  protected readonly headerStyle = this.header
     ? {
+        '--header-image': `url('${this.header.image}')`,
         '--header-height': `${this.header.height}px`,
         '--band-top': `${this.header.bandTop}px`,
         '--band-bottom': `${this.header.bandBottom}px`,
+        '--header-image-m': `url('${this.header.mobileImage}')`,
+        '--header-height-m': `${this.header.mobile.height}px`,
+        '--band-top-m': `${this.header.mobile.bandTop}px`,
+        '--band-bottom-m': `${this.header.mobile.bandBottom}px`,
       }
     : {};
 

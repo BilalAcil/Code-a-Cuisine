@@ -1,0 +1,45 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after cuisine.scss, so these rules win.
+@media (max-width: $bp-mobile) {
+  .cuisine {
+
+    // Logo, then 16px below it only the back arrow.
+    &__header {
+      gap: 16px;
+      padding: 12px 0 0 16px;
+
+      >a:first-child img {
+        width: 96px;
+        height: 32px;
+      }
+    }
+
+    &__bar &__back {
+      gap: 0;
+      font-size: 0; // the text stays for screen readers, only the arrow is visible
+    }
+
+    // Banner with the phone picture (340px wide); the band sizes come from the page as variables.
+    &__banner {
+      height: var(--header-height-m);
+      margin: calc(32.5px - var(--band-top-m)) 0 calc(32px - var(--header-height-m) + var(--band-bottom-m));
+      background-image: var(--header-image-m, none);
+    }
+
+    &__title {
+      top: var(--band-top-m);
+      height: calc(var(--band-bottom-m) - var(--band-top-m));
+    }
+
+    // The button moves from the top to the bottom of the page.
+    &__bar &__generate {
+      display: none;
+    }
+
+    &__generate--bottom {
+      display: flex;
+      margin: 40px auto 0;
+    }
+  }
+}
