@@ -8,14 +8,41 @@ import { RecipeStore } from '../../services/recipe-store';
 /** Number of cards in the "Most liked recipes" row. */
 const MAX_MOST_LIKED = 5;
 
-/** The cuisine categories with their emoji, the emoji's hover effect and the picture, in the order they are shown. */
-const CUISINES = [
+/**
+ * The cuisine categories with their emoji, the emoji's hover effect and the picture, in the order they are shown.
+ * Where the phone design shows another section of the photo, there is a separate picture for the phone.
+ */
+const CUISINES: { name: string; emoji: string; image: string; mobileImage?: string; effect: string }[] = [
   { name: 'Italian', emoji: '🤌', image: 'images/cuisine-italian.webp', effect: 'tilt-right' },
   { name: 'German', emoji: '🥨', image: 'images/cuisine-german.webp', effect: 'flip' },
-  { name: 'Japanese', emoji: '🥢', image: 'images/cuisine-japanese.webp', effect: 'tilt-left' },
-  { name: 'Gourmet', emoji: '✨', image: 'images/cuisine-gourmet.webp', effect: 'shine' },
-  { name: 'Indian', emoji: '🍛', image: 'images/cuisine-indian.webp', effect: 'flip' },
-  { name: 'Fusion', emoji: '🍢', image: 'images/cuisine-fusion.webp', effect: 'hop' },
+  {
+    name: 'Japanese',
+    emoji: '🥢',
+    image: 'images/cuisine-japanese.webp',
+    mobileImage: 'images/cuisine-japanese-mobile.webp',
+    effect: 'tilt-left',
+  },
+  {
+    name: 'Gourmet',
+    emoji: '✨',
+    image: 'images/cuisine-gourmet.webp',
+    mobileImage: 'images/cuisine-gourmet-mobile.webp',
+    effect: 'shine',
+  },
+  {
+    name: 'Indian',
+    emoji: '🍛',
+    image: 'images/cuisine-indian.webp',
+    mobileImage: 'images/cuisine-indian-mobile.webp',
+    effect: 'flip',
+  },
+  {
+    name: 'Fusion',
+    emoji: '🍢',
+    image: 'images/cuisine-fusion.webp',
+    mobileImage: 'images/cuisine-fusion-mobile.webp',
+    effect: 'hop',
+  },
 ];
 
 /** Recipe library (cookbook): public recipes with an introduction, the most liked recipes and categories. */

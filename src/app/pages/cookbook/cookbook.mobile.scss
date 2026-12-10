@@ -20,6 +20,10 @@
       font-size: 0; // the text stays for screen readers, only the arrow is visible
     }
 
+    &__main {
+      padding-bottom: 2.5rem;
+    }
+
     // Introduction and most liked recipes are stacked.
     &__top {
       flex-direction: column;
@@ -75,10 +79,43 @@
 
     // The likes pill is as big as its content.
     &__card-right {
-      gap: 4px;
+      gap: 0;
       width: auto;
       height: auto;
-      padding: 2px 4px;
+      padding: 2px 6px;
+    }
+
+    &__cuisines {
+      gap: 24px 0;
+      width: 320px;
+      margin-top: 40px;
+    }
+
+    &__cuisine {
+      width: 320px;
+      height: auto;
+    }
+
+    // The picture is cropped at the bottom: centered sideways, top edge stays.
+    &__cuisine-frame,
+    &__cuisine-image {
+      width: 320px;
+      height: 260px;
+    }
+
+    &__cuisine-image {
+      object-position: center top;
+    }
+
+    &__actions {
+      width: auto;
+      margin-top: 40px;
+    }
+
+    // Heart next to "Most liked recipes".
+    &__most-liked-head img {
+      width: 22px;
+      height: 20px;
     }
 
     // No hover effects on the phone.
@@ -86,8 +123,9 @@
       background-color: #dbe0dbb2;
     }
 
+    &__cuisine-title,
     &__cuisine:hover &__cuisine-title {
-      margin-left: 16px;
+      margin: 0 0 0 8px;
     }
 
     &__cuisine:hover &__cuisine-image {

@@ -67,7 +67,9 @@
 
     <section class="cookbook__cuisines" aria-label="Cuisine categories">
       @for (cuisine of cuisines; track cuisine.name) {
-        <a class="cookbook__cuisine" [routerLink]="['/cookbook', cuisine.name.toLowerCase()]">
+        <a
+          class="cookbook__cuisine cookbook__cuisine--{{ cuisine.name.toLowerCase() }}"
+          [routerLink]="['/cookbook', cuisine.name.toLowerCase()]">
           <h2 class="cookbook__cuisine-title">
             {{ cuisine.name }} cuisine
             <span
@@ -77,13 +79,18 @@
             >
           </h2>
           <div class="cookbook__cuisine-frame">
-            <img
-              class="cookbook__cuisine-image"
-              [src]="cuisine.image"
-              [alt]="cuisine.name + ' cuisine'"
-              width="400"
-              height="400"
-            />
+            <picture>
+              @if (cuisine.mobileImage) {
+                <source [srcset]="cuisine.mobileImage" media="(max-width: 768px)" />
+              }
+              <img
+                class="cookbook__cuisine-image"
+                [src]="cuisine.image"
+                [alt]="cuisine.name + ' cuisine'"
+                width="400"
+                height="400"
+              />
+            </picture>
           </div>
         </a>
       }
