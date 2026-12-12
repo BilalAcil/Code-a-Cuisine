@@ -16,9 +16,9 @@ $plate-overlap: 0.35;
 .hero {
   width: 100%;
   --hero-height: min(max(100svh, 640px), 1440px); // window height, at least 640px and at most 1440px
-  // Plates are always 480px (only narrower on small desktop windows). The column of 5 plates runs
+  // Plates are always 480px, they do not get smaller on smaller windows. The column of 5 plates runs
   // down as far as it needs to; the host clips it at the edges of the window.
-  --plate-size: min(480px, 38vw);
+  --plate-size: 480px;
 
   position: relative;
   height: var(--hero-height);
@@ -168,7 +168,10 @@ $plate-overlap: 0.35;
   &__plates {
     position: absolute;
     top: calc(var(--plate-size) * -0.0625); // -30px at 480px
-    right: 3%;
+    // 43.2px (3% of 1440px) on windows from 1440px up. Below that the distance gets smaller in proportion to the window
+    // width (50vw is how fast the title shrinks) and goes below 0: the plates move out at the right edge and keep
+    // their distance to the title.
+    right: min(43.2px, calc(50vw - 676.8px));
     z-index: 0;
     display: flex;
     flex-direction: column;
@@ -208,12 +211,21 @@ $plate-overlap: 0.35;
   }
 }
 
+// Lower than 1024px the three plates are centered in the window: they are cut off at the top and at the
+// bottom by the same amount, so the middle plate is always in the middle of the screen. The three plates
+// are 2.3 plate sizes high together (1104px at 480px).
+@media (max-height: 1023px) {
+  .hero__plates {
+    top: calc((var(--hero-height) - var(--plate-size) * 2.3) / 2);
+  }
+}
+
 // On windows 1440px high (the highest the hero gets) all five plates are shown. The plates get smaller
 // (5 plates are 3.5375 plate sizes high, shifted up by 0.0625), so the fifth plate is cut off at the bottom just as much as the
 // first one at the top.
 @media (min-height: 1440px) {
   .hero {
-    --plate-size: min(480px, 38vw, calc(var(--hero-height) / 3.475));
+    --plate-size: min(480px, calc(var(--hero-height) / 3.475));
   }
 }
 
