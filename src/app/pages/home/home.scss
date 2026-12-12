@@ -22,6 +22,7 @@ $plate-overlap: 0.35;
 
   position: relative;
   height: var(--hero-height);
+  overflow: hidden; // on windows higher than 1440px the plates end at the bottom of the hero, 1440px
   background-color: var(--color-green);
   color: var(--color-cream);
 
@@ -195,6 +196,24 @@ $plate-overlap: 0.35;
   a:focus-visible {
     outline: 3px solid var(--color-cream);
     outline-offset: 4px;
+  }
+}
+
+// On windows up to 1024px high (design: 1440 x 1024px) only the first three plates are shown, cut off at the
+// top and at the bottom. Plates 4 and 5 only appear on higher windows, where there is room for them.
+@media (max-height: 1024px) {
+  .hero__plate-picture--4,
+  .hero__plate-picture--5 {
+    display: none;
+  }
+}
+
+// On windows 1440px high (the highest the hero gets) all five plates are shown. The plates get smaller
+// (5 plates are 3.5375 plate sizes high, shifted up by 0.0625), so the fifth plate is cut off at the bottom just as much as the
+// first one at the top.
+@media (min-height: 1440px) {
+  .hero {
+    --plate-size: min(480px, 38vw, calc(var(--hero-height) / 3.475));
   }
 }
 
