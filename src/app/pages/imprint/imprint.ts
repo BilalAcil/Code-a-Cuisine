@@ -7,7 +7,7 @@ import { LEGAL_INFO } from '../../data/legal-info';
   selector: 'app-imprint',
   imports: [RouterLink],
   templateUrl: './imprint.html',
-  styleUrl: './imprint.scss',
+  styleUrls: ['./imprint.scss', './imprint.mobile.scss'],
 })
 export class Imprint {
   /** Name, address and contact details of the person responsible. */

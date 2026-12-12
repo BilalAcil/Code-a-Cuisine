@@ -1,0 +1,28 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after imprint.scss, so these rules win.
+@media (max-width: $bp-mobile) {
+  .imprint {
+
+    // Logo, then 16px below it only the back arrow.
+    &__header {
+      gap: 16px;
+      padding: 12px 0 0 16px;
+
+      >a:first-child img {
+        width: 96px;
+        height: 32px;
+      }
+    }
+
+    &__header &__back {
+      gap: 0;
+      font-size: 0; // the text stays for screen readers, only the arrow is visible
+    }
+
+    &__main {
+      margin: 2.5rem auto 0;
+      padding: 0 1rem 2.5rem;
+    }
+  }
+}
