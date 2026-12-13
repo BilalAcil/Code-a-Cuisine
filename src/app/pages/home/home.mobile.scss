@@ -5,7 +5,7 @@
 @media (max-width: $bp-home-phone) {
   .hero {
     &__inner {
-      padding: 12px 1.5rem 2.5rem 16px; // logo: 12px from the top, 16px from the left
+      padding: 1rem 1rem 2.5rem;
     }
 
     // Logo on the phone: 96 x 32px.
@@ -50,7 +50,7 @@
     }
 
     &__intro {
-      max-width: 62%;
+      max-width: 64%;
     }
 
     // Imprint link: at the bottom left, below the cookbook block.
@@ -59,26 +59,24 @@
       left: 16px;
     }
 
-    // "Hungry for inspiration?" and "Go to cookbook" on the phone: 200 x 120px box, 16px from the left,
-    // the text and the link 16px apart. In the design (812px high) it is 654px from the top, that is 38px
-    // from the bottom; it stays 38px from the bottom on every phone height, so there is room for the
-    // imprint link below it.
+    // "Hungry for inspiration?" and "Go to cookbook" on the phone: 16px from the left, the text and the link
+    // 16px apart, 8rem (128px) from the bottom, so there is room for the imprint link below it.
     &__cookbook {
       position: absolute;
-      bottom: 38px;
+      bottom: 8rem;
       left: 16px;
       flex-direction: column;
       flex-wrap: nowrap;
-      align-items: center;
+      align-items: flex-start;
       gap: 16px;
-      width: 200px;
-      height: 120px;
+      width: auto; // as wide as the text, so that it stays on one line
+      min-width: 200px;
     }
 
-    // The text and the link are indented by 16px, so they start in the same column.
+    // The text and the link are indented by 16px, so they start in the same column. The text is on one line.
     &__cookbook-text {
-      width: 164px;
-      height: 52px;
+      padding-left: 16px;
+      white-space: nowrap;
       font-size: 1.5rem; // 24px
       font-weight: 500;
       line-height: 120%;
@@ -100,23 +98,23 @@
     }
 
     &__intro {
-      top: 96px;
+      top: 15rem;
       left: 16px; // in line with the logo
     }
 
     // "AI-Powered recipe generator": 200 x 60px, two lines of 30px (Figma's "100%" is the font's own line height).
+    // From here on the texts and the button shrink in proportion to the window width (vw = width / 100). The
+    // values are the ones of the 700px wide window: 24px = 3.4286vw, 64px = 9.1429vw, and so on.
     &__eyebrow {
-      width: 200px;
-      height: 60px;
-      font-size: 1.5rem; // 24px
+      font-size: 3.4286vw; // 24px at 700px
       font-weight: 600;
       line-height: normal;
-      margin-bottom: 8px; // distance to the title
+      margin-bottom: 1.1429vw; // distance to the title, 8px at 700px
     }
 
     // "Get started" on the phone: 120 x 50px.
     &__button {
-      width: 120px;
+      width: 120px; // fixed size, it does not shrink with the window
       height: 50px;
       padding: 4px 16px;
       font-size: 1rem; // 16px
@@ -126,11 +124,10 @@
 
     // "Code à Cuisine" on the phone: 222 x 144px, two lines, 40px above the button.
     &__title {
-      width: 222px;
-      height: 144px;
-      margin-bottom: 40px;
-      font-size: 4rem; // 64px
-      line-height: 70px;
+      width: 64vw; // two lines on the phone, one line on wider windows
+      margin-bottom: 5.7143vw; // 40px at 700px
+      font-size: 9.1429vw; // 64px at 700px
+      line-height: 10vw; // 70px at 700px
     }
   }
 }
