@@ -38,6 +38,7 @@
               aria-autocomplete="both"
               aria-controls="ingredient-suggestions"
               [(ngModel)]="name"
+              (input)="removeDigits($event)"
               (focus)="focused.set(true)"
               (blur)="focused.set(false)"
               (keydown.tab)="acceptCompletion($event)"
@@ -226,6 +227,14 @@
       </div>
     }
   </main>
+
+  <app-info-dialog
+    [open]="numbersHint()"
+    heading="Ups! No numbers..."
+    message="Ingredient names can only contain letters. Please enter the amount in the field next to it."
+    actionLabel="Got it"
+    (closed)="numbersHint.set(false)"
+  />
 
   <app-info-dialog
     [open]="unitConflictName() !== null"

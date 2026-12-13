@@ -9,6 +9,9 @@ import { RecipeFormService } from '../../services/recipe-form';
 /** Amount that is preselected for every new ingredient. */
 const DEFAULT_AMOUNT = 100;
 
+/** An ingredient name needs at least this many characters before it can be added. */
+const MIN_NAME_LENGTH = 3;
+
 /** Duration (ms) of the slide when an ingredient switches between normal and edit mode. */
 const SLIDE_MS = 600;
 
@@ -30,11 +33,11 @@ export class Generate {
   protected readonly amount = signal<number | null>(DEFAULT_AMOUNT);
   protected readonly unit = signal<Unit>('g');
 
-  /** True when the current input is a valid ingredient (name 1-60 chars, amount 0-100000). */
+  /** True when the current input is a valid ingredient (name 3-60 chars, amount 0-100000). */
   protected readonly canAdd = computed(() => {
     const amount = this.amount();
     const name = this.name().trim();
-    return name.length > 0 && name.length <= 60 && amount !== null && amount > 0 && amount <= 100000;
+    return name.length >= MIN_NAME_LENGTH && name.length <= 60 && amount !== null && amount > 0 && amount <= 100000;
   });
 
   /** True while the unit list is open. */
@@ -47,6 +50,9 @@ export class Generate {
 
   /** Name of the ingredient for which the "different units" pop-up is shown, or null. */
   protected readonly unitConflictName = signal<string | null>(null);
+
+  /** True while the pop-up "no numbers in the name" is shown. */
+  protected readonly numbersHint = signal(false);
 
   /** True while the ingredient input has focus. */
   protected readonly focused = signal(false);
@@ -105,6 +111,20 @@ export class Generate {
   protected selectUnit(unit: Unit): void {
     this.unit.set(unit);
     this.unitOpen.set(false);
+  }
+
+  /**
+   * Removes digits from the ingredient name as soon as they are typed or pasted and shows the pop-up that
+   * explains that names cannot contain numbers.
+   * @param event The input event of the name field.
+   */
+  protected removeDigits(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (!/\d/.test(input.value)) return;
+    const cleaned = input.value.replace(/\d/g, '');
+    input.value = cleaned;
+    this.name.set(cleaned);
+    this.numbersHint.set(true);
   }
 
   /**
