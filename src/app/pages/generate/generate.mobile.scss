@@ -1,8 +1,8 @@
 @use '../../styles/breakpoints' as *;
 
-// Phone layout (up to 768px). Loaded after generate.scss, so these rules win.
+// Phone layout (up to 700px, like the start page). Loaded after generate.scss, so these rules win.
 // No hover effects on the phone: the desktop hover rules are switched off again at the end.
-@media (max-width: $bp-mobile) {
+@media (max-width: $bp-home-phone) {
   .generate {
     padding: 12px 0 2.5rem;
 

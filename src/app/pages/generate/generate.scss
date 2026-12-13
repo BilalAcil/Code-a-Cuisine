@@ -27,6 +27,13 @@
     display: inline-block;
   }
 
+  // Up to 800px the logo sits 2.25rem (36px) from the left, like on the start page.
+  @media (max-width: 800px) {
+    &__header {
+      padding-left: calc(2.25rem - clamp(1.5rem, 4.45vw, 4rem));
+    }
+  }
+
   &__main {
     display: flex;
     flex-direction: column;
