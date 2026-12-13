@@ -60,10 +60,10 @@
     }
 
     // "Hungry for inspiration?" and "Go to cookbook" on the phone: 16px from the left, the text and the link
-    // 16px apart, 8rem (128px) from the bottom, so there is room for the imprint link below it.
+    // 16px apart, at most 8rem (128px) from the bottom, so there is room for the imprint link below it.
     &__cookbook {
       position: absolute;
-      bottom: 8rem;
+      bottom: clamp(2.5rem, 18.2857vw, 8rem); // 8rem (128px) at 700px, gets smaller with the window width, at least 2.5rem
       left: 16px;
       flex-direction: column;
       flex-wrap: nowrap;
@@ -98,7 +98,7 @@
     }
 
     &__intro {
-      top: 15rem;
+      top: clamp(6rem, 34.2857vw, 15rem); // 15rem (240px) at 700px, gets smaller with the window width, at least 6rem
       left: 16px; // in line with the logo
     }
 
@@ -129,5 +129,68 @@
       font-size: 9.1429vw; // 64px at 700px
       line-height: 10vw; // 70px at 700px
     }
+  }
+}
+
+// Up to 600px the heading texts do not shrink any more: the size of the phone design, on two lines each.
+@media (max-width: 600px) {
+  .hero {
+    &__eyebrow {
+      width: 200px;
+      font-size: 1.5rem; // 24px
+      margin-bottom: 8px;
+    }
+
+    &__title {
+      width: 222px;
+      margin-bottom: 40px;
+      font-size: 4rem; // 64px
+      line-height: 70px;
+    }
+  }
+}
+
+// Up to 500px the cookbook text is on two lines, like in the phone design (164px wide).
+@media (max-width: 500px) {
+  .hero__cookbook-text {
+    width: 164px;
+    padding-left: 0;
+    white-space: normal;
+  }
+
+  .hero__cookbook {
+    align-items: center;
+    width: 200px;
+  }
+}
+
+// Up to 450px the heading texts shrink in proportion to the window width again (the values are the ones of the
+// 450px wide window: 24px = 5.3333vw, 64px = 14.2222vw, and so on), still on two lines each.
+@media (max-width: 450px) {
+  .hero {
+    &__eyebrow {
+      width: 44.4444vw; // 200px at 450px
+      font-size: 5.3333vw; // 24px at 450px
+      margin-bottom: 1.7778vw; // 8px at 450px
+    }
+
+    &__title {
+      width: 49.3333vw; // 222px at 450px
+      margin-bottom: 8.8889vw; // 40px at 450px
+      font-size: 14.2222vw; // 64px at 450px
+      line-height: 15.5556vw; // 70px at 450px
+    }
+  }
+}
+
+// Up to 350px the cookbook text and the link start at the same left edge: the block is aligned to the left and
+// the link has no padding at the sides.
+@media (max-width: 350px) {
+  .hero__cookbook {
+    align-items: flex-start;
+  }
+
+  .hero__cookbook-link {
+    padding: 4px 0;
   }
 }
