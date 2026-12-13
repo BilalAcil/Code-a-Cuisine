@@ -80,16 +80,23 @@
   }
 
   // Up to 1000px the cards are stacked: both in the middle and the list as wide as the input card.
-  // (From 701px; the phone layout below has its own sizes. The higher selector wins over the list card rule further down.)
-  @media (min-width: #{$bp-home-phone + 1}) and (max-width: 1000px) {
+  // (The longer selectors win over the card rules further down in the file.)
+  @media (max-width: 1000px) {
     &__cards {
       justify-content: center;
+    }
+
+    // Both cards can get narrower than 578px when the window is narrow (the fields inside shrink with them).
+    &__cards &__card--input,
+    &__cards &__card--list {
+      min-width: 0;
     }
 
     &__cards &__card--list {
       flex-basis: 578px;
       max-width: 578px;
       padding: 24px 40px;
+      min-height: 130px; // empty list: lower than the 210px on the desktop
     }
 
     // The list uses the whole width of the card, so the name takes the rest of the row (the column is 1fr).
@@ -104,6 +111,45 @@
     // The button is in the middle, under the stacked cards.
     &__main &__actions {
       justify-content: center;
+    }
+  }
+
+  // Up to 600px the name field and the serving size are stacked (like on the phone), the card gets taller.
+  @media (max-width: 600px) {
+    // Title and subtitle start at the left edge.
+    &__main {
+      align-items: flex-start;
+    }
+
+    &__main &__subtitle {
+      text-align: start;
+    }
+
+    // (the longer selectors win over the card and field rules further down)
+    &__cards &__card--input .ingredient-form {
+      flex-direction: column;
+      gap: 16px;
+
+      &__field,
+      &__field--name {
+        width: 100%;
+        flex: none;
+      }
+
+      // Only label and input; the suggestions come in an extra row only when they are shown.
+      &__field--name {
+        grid-template-rows: auto auto;
+      }
+    }
+
+    &__cards &__card--input {
+      height: 210px;
+
+      &.generate__card--open {
+        height: auto;
+        min-height: 210px;
+        max-height: none;
+      }
     }
   }
 
@@ -391,6 +437,7 @@
       justify-content: center;
       padding: 6px; // 24px icon + 2 x 6px = 36px, same height as the inputs
       border: 0;
+      border-radius: 5px; // the corners of the light square that appears on hover
       background: none;
       color: #10310b;
       transition: background-color 300ms ease-out;
@@ -593,6 +640,13 @@
           filter: none; // the picture is already green, no white filter like on pen and bin
         }
       }
+    }
+  }
+
+  // Line break in the subtitle before "Pop it in", only up to 770px (above, the text is on one line).
+  @media (min-width: 771px) {
+    &__subtitle-break {
+      display: none;
     }
   }
 

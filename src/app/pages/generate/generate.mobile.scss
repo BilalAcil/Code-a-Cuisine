@@ -1,177 +1,30 @@
 @use '../../styles/breakpoints' as *;
 
-// Phone layout (up to 700px, like the start page). Loaded after generate.scss, so these rules win.
-// No hover effects on the phone: the desktop hover rules are switched off again at the end.
-@media (max-width: $bp-home-phone) {
+// Up to 500px only the logo changes: it is smaller (96 x 32px) and 12px from the top and 16px from the
+// left. Everything else keeps the layout of the larger windows. Loaded after generate.scss, so these rules win.
+@media (max-width: $bp-generate-phone) {
+  // 16px at the left and right edge (the logo is 16px from the left because of that).
   .generate {
-    padding: 12px 0 2.5rem;
-
-    // The logo is 16px from the top (like on the start page); the margin keeps the rest of the page in place.
-    &__header {
-      padding: 4px 0 0 16px;
-      margin-bottom: -4px;
-
-      img {
-        width: 96px;
-        height: 32px;
-      }
-    }
-
-    &__main {
-      width: 340px;
-      max-width: 100%;
-      margin: 48px 18px 0;
-      align-items: stretch;
-    }
-
-    &__title {
-      padding-left: 6px;
-      font-size: 2rem; // 32px
-      font-weight: 600;
-      line-height: normal;
-      text-align: left;
-    }
-
-    &__subtitle {
-      width: 326px; // 328px in the design; 2px less so the line breaks like in the design
-      max-width: 100%;
-      margin: 20px 0 0 6px;
-      font-size: 1.125rem; // 18px
-      font-weight: 600;
-      line-height: normal;
-      text-align: left;
-    }
-
-    &__cards {
-      flex-direction: column;
-      flex-wrap: nowrap;
-      width: 100%;
-      min-height: 0;
-      gap: 24px;
-      margin-top: 40px;
-    }
-
-    &__card {
-      flex: none;
-      width: 100%;
-      max-width: none;
-      border-radius: 20px;
-
-      &--input {
-        height: 210px;
-        padding: 25px 20px;
-
-        &.generate__card--open {
-          height: auto;
-          min-height: 210px;
-          max-height: none;
-        }
-      }
-
-      &--list {
-        min-height: 130px;
-        padding: 24px 16px;
-      }
-    }
-
-    &__actions {
-      justify-content: center;
-      width: 100%;
-      margin-top: 40px;
-    }
-
-    &__next {
-      height: 50px;
-      padding: 4px 16px;
-      font-size: 1rem; // 16px
-      font-weight: 600;
-    }
-
-    // Headings 18px, all other texts 16px.
-    &__card-title,
-    .ingredient-form label {
-      font-size: 1.125rem; // 18px
-    }
-
-    .ingredient-form__amount input,
-    .ingredient-list__input {
-      font-size: 1rem;
-    }
-
-    .ingredient-form {
-      flex-direction: column;
-      gap: 16px;
-
-      &__field,
-      &__field--name {
-        width: 100%;
-        min-width: 0;
-        flex: none;
-        gap: 16px;
-      }
-
-      // 12px between the label and the input, no space between the input and the suggestions.
-      &__field--name {
-        row-gap: 0;
-
-        label {
-          margin-bottom: 12px;
-        }
-      }
-
-      &__suggestions {
-        margin-top: 0;
-      }
-    }
-
-    .ingredient-list {
-      max-width: none;
-      font-size: 1rem; // 16px
-    }
-
-    // ---- no hover effects on the phone ----
-    &__next:hover {
-      background-color: #396039;
-      color: #faf0e6;
-      font-weight: 600;
-    }
-
-    .ingredient-form__suggestions button:hover,
-    .ingredient-form__suggestions--units button:hover {
-      background: none;
-    }
-
-    .ingredient-form__add:hover:not(:disabled) {
-      background-color: transparent;
-    }
-
-    .ingredient-list__item:hover {
-      background-color: transparent;
-    }
-
-    .ingredient-list__action:hover:not(:disabled),
-    .ingredient-list__action--save:hover:not(:disabled) {
-      background-color: transparent;
-    }
+    padding-left: 16px;
+    padding-right: 16px;
   }
-}
 
-// Up to 500px the logo is 12px from the top, like on the start page.
-@media (max-width: 500px) {
   .generate__header {
-    padding-top: 0;
-    margin-bottom: 0;
-  }
-}
+    margin: -28px 0 0; // the page has 40px padding at the top, so this puts the logo 12px from the top
+    padding-left: 0;
 
-// Up to 400px the main area is a bit closer to the logo and to the edges.
-@media (max-width: 400px) {
+    img {
+      width: 96px;
+      height: 32px;
+    }
+  }
+
   .generate__main {
-    width: min(340px, calc(100% - 24px)); // never wider than the window minus the two side margins
-    margin: 40px 12px 0;
+    margin-top: 2.5rem;
   }
 
-  .generate__subtitle {
-    margin: 24px 0 0 6px;
+  // Both cards have the same padding (the selector with the cards container wins over the tablet rules).
+  .generate__cards .generate__card {
+    padding: 25px 20px;
   }
 }
