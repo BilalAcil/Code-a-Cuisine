@@ -194,3 +194,17 @@
     padding: 4px 0;
   }
 }
+
+// Up to 600px the intro moves up faster when the window gets narrower, at least 6rem from the top.
+@media (max-width: 600px) {
+  .hero__intro {
+    top: clamp(6rem, 22vw, 15rem);
+  }
+}
+
+// Up to 500px the logo is closer to the top edge (12px, like in the phone design).
+@media (max-width: 500px) {
+  .hero__inner {
+    padding: 12px 1rem 2.5rem;
+  }
+}
