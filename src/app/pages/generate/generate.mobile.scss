@@ -6,8 +6,10 @@
   .generate {
     padding: 12px 0 2.5rem;
 
+    // The logo is 16px from the top (like on the start page); the margin keeps the rest of the page in place.
     &__header {
-      padding-left: 16px;
+      padding: 4px 0 0 16px;
+      margin-bottom: -4px;
 
       img {
         width: 96px;
@@ -151,5 +153,25 @@
     .ingredient-list__action--save:hover:not(:disabled) {
       background-color: transparent;
     }
+  }
+}
+
+// Up to 500px the logo is 12px from the top, like on the start page.
+@media (max-width: 500px) {
+  .generate__header {
+    padding-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+// Up to 400px the main area is a bit closer to the logo and to the edges.
+@media (max-width: 400px) {
+  .generate__main {
+    width: min(340px, calc(100% - 24px)); // never wider than the window minus the two side margins
+    margin: 40px 12px 0;
+  }
+
+  .generate__subtitle {
+    margin: 24px 0 0 6px;
   }
 }

@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 // On widescreens the page is limited to 1440px in width and height and sits at the top of the
 // window. The area around it is white as well.
 :host {
@@ -61,6 +63,48 @@
     width: 1112px;
     max-width: 100%;
     margin-top: 4rem;
+  }
+
+  // From 1001px the two cards stay next to each other and get narrower with the window (their sizes above are
+  // the largest sizes). Below that they stack, as before.
+  @media (min-width: 1001px) {
+    &__cards {
+      flex-wrap: nowrap;
+    }
+
+    // min-width 0 lets the cards get narrower than their content wants (the fields inside shrink with them).
+    &__card--input,
+    &__card--list {
+      min-width: 0;
+    }
+  }
+
+  // Up to 1000px the cards are stacked: both in the middle and the list as wide as the input card.
+  // (From 701px; the phone layout below has its own sizes. The higher selector wins over the list card rule further down.)
+  @media (min-width: #{$bp-home-phone + 1}) and (max-width: 1000px) {
+    &__cards {
+      justify-content: center;
+    }
+
+    &__cards &__card--list {
+      flex-basis: 578px;
+      max-width: 578px;
+      padding: 24px 40px;
+    }
+
+    // The list uses the whole width of the card, so the name takes the rest of the row (the column is 1fr).
+    &__cards &__card--list .ingredient-list {
+      max-width: none;
+    }
+
+    &__cards &__card--list .ingredient-list__amount {
+      padding-left: 6px;
+    }
+
+    // The button is in the middle, under the stacked cards.
+    &__main &__actions {
+      justify-content: center;
+    }
   }
 
   // Same width as the cards; the button sits at the right edge, 56px (3.5rem) below the cards.
@@ -486,8 +530,12 @@
       padding-left: 80px;
     }
 
+    // A long name stays on one line and ends with "..." (min-width 0 lets the grid column get narrower than the text).
     &__name {
-      overflow-wrap: anywhere;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     &__action {
