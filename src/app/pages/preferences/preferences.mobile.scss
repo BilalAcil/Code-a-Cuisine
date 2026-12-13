@@ -1,31 +1,9 @@
 @use '../../styles/breakpoints' as *;
 
-// Phone layout (up to 768px). Loaded after preferences.scss, so these rules win.
-@media (max-width: $bp-mobile) {
+// Phone layout (up to 400px). Loaded after preferences.scss, so these rules win.
+@media (max-width: $bp-preferences-phone) {
   .preferences {
     padding: 0 0 2.5rem;
-
-    // Logo, then 16px below it only the back arrow (the text is hidden on the phone).
-    &__header {
-      gap: 16px;
-      height: auto;
-      padding: 12px 0 0 16px;
-
-      img {
-        width: 96px;
-        height: 32px;
-      }
-    }
-
-    &__header &__back {
-      font-size: 0;
-      gap: 0;
-
-      img {
-        width: 20px;
-        height: auto;
-      }
-    }
 
     &__main {
       width: 340px;
@@ -102,14 +80,6 @@
       max-width: none;
     }
 
-    &__generate {
-      align-self: center;
-      height: 52px;
-      margin-top: 40px;
-      padding: 4px 16px;
-      font-size: 1rem; // 16px
-    }
-
     // ---- no hover effects on the phone ----
     &__step:hover:not(:disabled) {
       background-color: transparent;
@@ -122,11 +92,64 @@
     &__pill:has(input:checked):hover {
       background-color: #39603933;
     }
+  }
+}
+
+// Up to 500px the logo area, the back arrow and the "Generate a recipe" button already have the phone design
+// (the rest of the phone layout starts at 400px).
+@media (max-width: 500px) {
+  .preferences {
+    // Logo, then 16px below it only the back arrow (the text is hidden on the phone). The page has 24px side
+    // padding here, so the logo area is moved 8px to the left to be 16px from the edge.
+    &__header {
+      gap: 16px;
+      height: auto;
+      margin-left: -8px;
+      padding: 12px 0 0;
+
+      img {
+        width: 96px;
+        height: 32px;
+      }
+    }
+
+    &__header &__back {
+      font-size: 0;
+      gap: 0;
+
+      img {
+        width: 20px;
+        height: auto;
+      }
+    }
+
+    &__generate {
+      align-self: center;
+      height: 52px;
+      margin-top: 40px;
+      padding: 4px 16px;
+      font-size: 1rem; // 16px
+    }
 
     &__generate:hover {
       background-color: #396039;
       color: #faf0e6;
       font-weight: 600;
     }
+  }
+}
+
+// Up to 400px the page has no side padding any more, so the logo area has its own 16px at the left.
+@media (max-width: $bp-preferences-phone) {
+  .preferences__header {
+    margin-left: 0;
+    padding-left: 16px;
+  }
+}
+
+// From 500px down to 401px the content starts 40px below the logo area (like on the phone).
+@media (min-width: #{$bp-preferences-phone + 1}) and (max-width: 500px) {
+  .preferences__main {
+    margin-top: 40px;
   }
 }

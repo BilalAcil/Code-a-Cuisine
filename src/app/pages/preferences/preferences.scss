@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 // On widescreens the page is limited to 1440px in width and height and sits at the top of the
 // window. The area around it is white as well.
 :host {
@@ -31,6 +33,13 @@
 
   &__header a {
     display: inline-block;
+  }
+
+  // Up to 800px the logo sits 2.25rem (36px) from the left, like on the start page.
+  @media (max-width: 800px) {
+    &__header {
+      padding-left: calc(2.25rem - clamp(1.5rem, 4.45vw, 4rem));
+    }
   }
 
   // Back link: arrow (20px wide) + text, no underline.
@@ -69,11 +78,81 @@
     margin-top: 56px;
   }
 
+  // From 715px down to 601px the two blocks sit at the left and right edge (no fixed gap).
+  @media (min-width: 601px) and (max-width: 715px) {
+    &__counters {
+      justify-content: space-between;
+      gap: 0;
+    }
+  }
+
+  // From 600px down to 401px the counters are closer to the title (2.5rem = 40px instead of 56px).
+  @media (min-width: #{$bp-preferences-phone + 1}) and (max-width: 600px) {
+    &__counters {
+      height: auto; // as tall as the questions need (they can have 3 lines)
+      margin-top: 2.5rem;
+    }
+  }
+
+  // From 550px down to 401px the two blocks are spread evenly with space around them (no fixed gap).
+  @media (min-width: #{$bp-preferences-phone + 1}) and (max-width: 550px) {
+    &__counters {
+      justify-content: space-around;
+      gap: 0;
+    }
+  }
+
   // Question on top, control (minus, value, plus) below: 20px + 22px gap + 28px = 70px.
   &__counter {
     display: flex;
     flex-direction: column;
     gap: 22px;
+  }
+
+  // From 600px down to 401px the questions have a line break after "How many" and the text is centered.
+  // (On the phone, up to 400px, they stay as they were.)
+  &__question-break {
+    display: none;
+  }
+
+  @media (min-width: #{$bp-preferences-phone + 1}) and (max-width: 600px) {
+    &__question-break {
+      display: inline;
+    }
+
+    &__counter p {
+      text-align: center;
+    }
+  }
+
+  // From 450px down to 401px the title and the questions start at the left edge; every question is on one line.
+  @media (min-width: #{$bp-preferences-phone + 1}) and (max-width: 450px) {
+    &__main &__title {
+      align-self: flex-start;
+      font-size: clamp(1.7rem, 1.95vw, 1.75rem); // 27.2px here (the lower value of the clamp)
+      text-align: left;
+    }
+
+    // One line per question does not fit next to each other, so the two counters stand below each other.
+    &__counters {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    &__question-break {
+      display: none;
+    }
+
+    &__counter {
+      gap: 0.5rem; // between the question and the control
+    }
+
+    &__counter p {
+      text-align: left;
+      white-space: nowrap;
+    }
   }
 
   &__control {
@@ -115,6 +194,15 @@
     width: 510px;
     max-width: 100%;
     height: 82px;
+  }
+
+  // From 800px down to 401px the cuisine and diet blocks grow with their content (the pills wrap into more
+  // rows when the window is narrow), so they do not run into the next heading.
+  @media (min-width: #{$bp-preferences-phone + 1}) and (max-width: 800px) {
+    &__cuisine,
+    &__diet {
+      height: auto;
+    }
   }
 
   // Row of option pills under a heading, 24px below it.
