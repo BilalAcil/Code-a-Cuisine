@@ -63,7 +63,7 @@ $plate-overlap: 0.35;
     line-height: 1.2;
     text-decoration: none;
 
-    @media (min-width: #{$bp-mobile + 1}) {
+    @media (min-width: #{$bp-home-phone + 1}) {
       &:hover {
         text-decoration: underline;
       }
@@ -109,7 +109,7 @@ $plate-overlap: 0.35;
     transition: width 300ms ease-out, background-color 300ms ease-out;
 
     // No hover effects on the phone.
-    @media (min-width: #{$bp-mobile + 1}) {
+    @media (min-width: #{$bp-home-phone + 1}) {
       &:hover {
         width: 186px;
         background-color: #fae0c6;
@@ -148,7 +148,7 @@ $plate-overlap: 0.35;
     text-decoration: none;
     transition: background-color 300ms ease-out;
 
-    @media (min-width: #{$bp-mobile + 1}) {
+    @media (min-width: #{$bp-home-phone + 1}) {
       &:hover {
         background-color: #fae0c633;
       }
@@ -226,6 +226,20 @@ $plate-overlap: 0.35;
 @media (min-height: 1440px) {
   .hero {
     --plate-size: min(480px, calc(var(--hero-height) / 3.475));
+  }
+}
+
+// Up to 800px the content has a smaller distance to the edges (the logo moves with the padding, the intro
+// and the imprint link are placed absolutely and get the same value). The phone layout (up to 700px)
+// comes later in home.mobile.scss and sets its own values.
+@media (max-width: 800px) {
+  .hero__inner {
+    padding: 2.5rem 2.25rem 8rem;
+  }
+
+  .hero__intro,
+  .hero__imprint {
+    left: 2.25rem;
   }
 }
 

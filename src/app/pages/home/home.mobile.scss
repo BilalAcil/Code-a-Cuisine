@@ -1,11 +1,9 @@
-// Phone layout of the start page (up to 768px). It is loaded after home.scss and overrides its values.
+// Phone layout of the start page (up to 700px). It is loaded after home.scss and overrides its values.
 @use '../../styles/breakpoints' as *;
 
 // Mobile: plates sit on the right edge and are cropped by it.
-@media (max-width: $bp-mobile) {
+@media (max-width: $bp-home-phone) {
   .hero {
-    --plate-size: 296px; // plates are 296 x 296px on the phone
-
     &__inner {
       padding: 12px 1.5rem 2.5rem 16px; // logo: 12px from the top, 16px from the left
     }
@@ -20,9 +18,14 @@
     // sits at the top, the last one ends at the bottom of the column (and is cut off by the screen),
     // and the plates overlap evenly in between.
     &__plates {
+      // The plates keep their size when the window gets narrower. In height they grow and shrink in proportion
+      // to the window (0.3645 = 296 / 812 of the design, the plates are at most 480px, the column at most 1000px).
+      --plates-height: min(1000px, var(--hero-height));
+      --plate-size: min(480px, calc(var(--hero-height) * 0.3645));
+
       top: 23px;
       right: calc(var(--plate-size) * -0.55);
-      height: 812px;
+      height: var(--plates-height);
     }
 
     &__plate-picture {
@@ -37,7 +40,7 @@
     }
 
     &__plate-picture + &__plate-picture {
-      margin-top: calc((812px - 3 * var(--plate-size)) / 2);
+      margin-top: calc((var(--plates-height) - 3 * var(--plate-size)) / 2);
     }
 
     // Mobile keeps three plates for now.

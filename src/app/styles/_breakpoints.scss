@@ -2,3 +2,6 @@
 // the phone layout goes up to 768px.
 $bp-wide: 1440px;
 $bp-mobile: 768px;
+
+// The start page keeps its desktop look a bit longer and switches to the phone layout at 700px.
+$bp-home-phone: 700px;
