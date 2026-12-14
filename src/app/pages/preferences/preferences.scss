@@ -403,7 +403,7 @@
   &__title {
     margin: 0;
     color: #10310b;
-    font-size: clamp(1.5rem, 1.95vw, 1.75rem); // 28px at 1440px and wider
+    font-size: 1.75rem; // 28px, it does not shrink
     font-weight: 600;
     text-align: center;
   }

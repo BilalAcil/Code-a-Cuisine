@@ -46,7 +46,7 @@
   &__title {
     margin: 0;
     color: var(--color-title);
-    font-size: clamp(2.25rem, 3.75vw, 3.375rem); // 54px at 1440px and wider
+    font-size: 3.375rem; // 54px; it shrinks only up to 1000px (see below)
     font-weight: 600;
     line-height: 1.204; // 65px at 54px
     text-align: center;
@@ -643,8 +643,8 @@
     }
   }
 
-  // Line break in the subtitle before "Pop it in", only up to 770px (above, the text is on one line).
-  @media (min-width: 771px) {
+  // Line break in the subtitle before "Pop it in", only up to 1000px (above, the text is on one line).
+  @media (min-width: 1001px) {
     &__subtitle-break {
       display: none;
     }
@@ -652,9 +652,21 @@
 
   &__subtitle {
     margin: 1.5rem 0 0;
-    font-size: clamp(1.125rem, 1.67vw, 1.5rem); // 24px at 1440px and wider
+    font-size: 1.5rem; // 24px; it shrinks only up to 1000px (see below)
     font-weight: 500;
     line-height: 1;
     text-align: center;
+  }
+
+  // Up to 1000px the title and the subtitle shrink in proportion to the window width (54px = 5.4vw, 24px = 2.4vw at
+  // 1000px), but not below 32px (title, reached at 593px) and 16px (subtitle).
+  @media (max-width: 1000px) {
+    &__title {
+      font-size: clamp(2rem, 5.4vw, 3.375rem);
+    }
+
+    &__subtitle {
+      font-size: clamp(1rem, 2.4vw, 1.5rem);
+    }
   }
 }
