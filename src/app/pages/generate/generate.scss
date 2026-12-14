@@ -79,6 +79,15 @@
     }
   }
 
+  // Up to 800px the cards are closer together (1.5rem = 24px instead of 56px) and closer to the subtitle (2.5rem = 40px
+  // instead of 4rem).
+  @media (max-width: 800px) {
+    &__cards {
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+  }
+
   // Up to 1000px the cards are stacked: both in the middle and the list as wide as the input card.
   // (The longer selectors win over the card rules further down in the file.)
   @media (max-width: 1000px) {
@@ -659,14 +668,15 @@
   }
 
   // Up to 1000px the title and the subtitle shrink in proportion to the window width (54px = 5.4vw, 24px = 2.4vw at
-  // 1000px), but not below 32px (title, reached at 593px) and 16px (subtitle).
+  // 1000px), but not below 32px (title, reached at 593px) and 20px (subtitle, reached at 833px). Up to 500px the
+  // subtitle is 16px (generate.mobile.scss).
   @media (max-width: 1000px) {
     &__title {
       font-size: clamp(2rem, 5.4vw, 3.375rem);
     }
 
     &__subtitle {
-      font-size: clamp(1rem, 2.4vw, 1.5rem);
+      font-size: clamp(1.25rem, 2.4vw, 1.5rem);
     }
   }
 }

@@ -23,6 +23,10 @@
     margin-top: 2.5rem;
   }
 
+  .generate__subtitle {
+    font-size: 1rem;
+  }
+
   // Both cards have the same padding (the selector with the cards container wins over the tablet rules).
   .generate__cards .generate__card {
     padding: 25px 20px;
