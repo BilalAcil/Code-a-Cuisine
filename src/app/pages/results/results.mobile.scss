@@ -23,7 +23,7 @@
       gap: 16px;
       grid-column: 1 / -1;
       height: auto;
-      margin-top: 40px;
+      margin-top: 24px;
       margin-bottom: 32px; // with the 16px gap 48px to the cards
     }
 
@@ -145,9 +145,53 @@
   }
 }
 
+// Up to 650px the main part has less space at the left and right edge (24px instead of 40px).
+@media (max-width: 650px) {
+  .results__main {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+// Up to 600px the title, the text and the chosen preferences start at the left edge, the cards are stacked again
+// (one column) and the link is below them, in the middle.
+@media (max-width: 600px) {
+  .results__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .results__actions {
+    margin-top: 24px; // with the 16px gap 40px below the last card
+  }
+
+  .results__again {
+    padding: 16px 26px;
+  }
+
+  .results__intro {
+    align-items: flex-start;
+  }
+
+  .results__title,
+  .results__lead {
+    text-align: left;
+  }
+
+  .results__choices {
+    justify-content: flex-start;
+  }
+}
+
 // Up to 500px the logo is smaller (96 x 32px) and 12px from the top and 16px from the left, like on the other
 // pages. (The rest of the phone layout starts at 768px.)
 @media (max-width: 500px) {
+  .results__intro {
+    margin-top: 0;
+  }
+
+  .results__main {
+    padding: 2.5rem 1rem;
+  }
+
   .results__header {
     padding: 12px 16px 0;
 

@@ -99,12 +99,14 @@
 // (the rest of the phone layout starts at 400px).
 @media (max-width: 500px) {
   .preferences {
-    // Logo, then 16px below it only the back arrow (the text is hidden on the phone). The page has 24px side
-    // padding here, so the logo area is moved 8px to the left to be 16px from the edge.
+    // The page has 16px padding at the left and right edge here.
+    padding-left: 16px;
+    padding-right: 16px;
+
+    // Logo, then 16px below it only the back arrow (the text is hidden on the phone).
     &__header {
       gap: 16px;
       height: auto;
-      margin-left: -8px;
       padding: 12px 0 0;
 
       img {
@@ -136,14 +138,6 @@
       color: #faf0e6;
       font-weight: 600;
     }
-  }
-}
-
-// Up to 400px the page has no side padding any more, so the logo area has its own 16px at the left.
-@media (max-width: $bp-preferences-phone) {
-  .preferences__header {
-    margin-left: 0;
-    padding-left: 16px;
   }
 }
 
