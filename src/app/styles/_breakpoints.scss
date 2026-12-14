@@ -11,3 +11,6 @@ $bp-generate-phone: 500px;
 
 // The preferences page switches to the phone layout at 400px.
 $bp-preferences-phone: 400px;
+
+// The main part of the results page switches to the phone layout at 1000px (the logo area has its own breakpoints).
+$bp-results-phone: 1000px;

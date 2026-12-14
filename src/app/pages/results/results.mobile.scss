@@ -1,43 +1,44 @@
 @use '../../styles/breakpoints' as *;
 
-// Phone layout (up to 768px). Loaded after results.scss, so these rules win.
+// Phone layout of the main part (up to 1000px). Loaded after results.scss, so these rules win.
 // No hover effects on the phone.
-@media (max-width: $bp-mobile) {
+@media (max-width: $bp-results-phone) {
   .results {
 
-    // Logo on the same position as on the other phone pages.
-    &__header {
-      padding: 12px 16px 0;
-
-      img {
-        width: 96px;
-        height: 32px;
-      }
-    }
-
+    // The main part is a grid with two columns: the introduction over both columns, then the cards two next to each
+    // other, and the link "Generate new recipe" in the free place next to the third card.
     &__main {
-      width: 340px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); // two equal columns, even if the content is wider
+      gap: 16px;
+      align-items: stretch;
       max-width: 100%;
-      padding-bottom: 2.5rem;
+      padding: 2.5rem;
     }
 
     // Order on the phone: title, picture, text, chosen preferences.
     &__intro {
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       gap: 16px;
+      grid-column: 1 / -1;
       height: auto;
       margin-top: 40px;
+      margin-bottom: 32px; // with the 16px gap 48px to the cards
     }
 
     &__intro-text {
       display: contents;
     }
 
+    // 54px (3.375rem) at 1000px; both shrink in proportion to the window width (5.4vw) down to 32px (2rem, reached at
+    // 593px) and stay there. The heading has the same size as the text inside it, so there is no empty space above
+    // and below the text.
     &__title {
-      font-size: 2rem; // 32px
+      font-size: clamp(2rem, 5.4vw, 3.375rem);
       font-weight: 600;
       line-height: normal;
+      text-align: center;
     }
 
     &__title-wide {
@@ -46,6 +47,7 @@
 
     &__title-narrow {
       display: inline;
+      font-size: clamp(2rem, 5.4vw, 3.375rem);
     }
 
     &__visual {
@@ -60,14 +62,12 @@
       font-size: 1.125rem; // 18px
       font-weight: 500;
       line-height: normal;
-
-      br {
-        display: none;
-      }
+      text-align: center;
     }
 
     &__choices {
       order: 3;
+      justify-content: center;
     }
 
     &__choice {
@@ -76,17 +76,14 @@
       line-height: normal;
     }
 
-    // The three cards are stacked.
+    // The list disappears from the layout, so the cards are cells of the grid (two next to each other; the third
+    // one is in the second row at the left edge).
     &__cards {
-      flex-direction: column;
-      width: 100%;
-      height: auto;
-      margin-top: 48px;
-      gap: 16px;
+      display: contents;
     }
 
     &__card {
-      width: 100%;
+      width: auto;
       height: auto;
 
       &:hover {
@@ -127,19 +124,36 @@
       font-weight: 600;
     }
 
+    // The link is in the grid cell next to the third card, as big as the card, with the link in the middle of it.
     &__actions {
+      align-items: center;
       justify-content: center;
-      width: 100%;
-      margin-top: 40px;
+      width: auto;
+      margin-top: 0;
     }
 
     &__again {
       width: auto;
+      padding: 16px 0;
       font-size: 1.125rem; // 18px
+      text-align: center;
 
       &:hover {
         background-color: transparent;
       }
+    }
+  }
+}
+
+// Up to 500px the logo is smaller (96 x 32px) and 12px from the top and 16px from the left, like on the other
+// pages. (The rest of the phone layout starts at 768px.)
+@media (max-width: 500px) {
+  .results__header {
+    padding: 12px 16px 0;
+
+    img {
+      width: 96px;
+      height: 32px;
     }
   }
 }

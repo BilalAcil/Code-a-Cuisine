@@ -26,13 +26,20 @@
     display: inline-block;
   }
 
+  // Up to 800px the logo sits 2.25rem (36px) from the left, like on the other pages.
+  @media (max-width: 800px) {
+    &__header {
+      padding: 2.5rem 2.25rem 0;
+    }
+  }
+
   &__main {
     display: flex;
     flex-direction: column;
     align-items: center;
     max-width: 1440px;
     margin-inline: auto;
-    padding-bottom: 4rem;
+    padding: 0 4rem 4rem;
   }
 
   // Introduction: text on the left, picture on the right, 96px between them.
@@ -72,6 +79,28 @@
     font-size: 1.5rem; // 24px
     font-weight: 500;
     line-height: 1;
+  }
+
+  // Up to 1160px the title and the text below it shrink in proportion to the window width (the values are the ones
+  // of the 1160px wide window: 54px = 4.6552vw, 65px = 5.6034vw, 24px = 2.069vw).
+  @media (max-width: 1160px) {
+    &__title {
+      font-size: 4.6552vw;
+      line-height: 5.6034vw;
+    }
+
+    &__lead {
+      font-size: 2.069vw;
+    }
+  }
+
+  // Up to 1105px the title is 3.7vw (40.9px at 1105px) and keeps shrinking in proportion to the window width
+  // (line height 1.2037 times the font size, as above).
+  @media (max-width: 1105px) {
+    &__title {
+      font-size: 3.7vw;
+      line-height: 4.4537vw;
+    }
   }
 
   // The three recipe cards: 3 x 410px + 2 x 24px gap = 1278px, in a 1280px wide row.
@@ -121,6 +150,23 @@
     font-size: 2rem; // 32px
     font-weight: 600;
     line-height: 40px; // two lines fill the 80px: the first at the top, the second at the bottom
+
+    // More than two lines end with "..."
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  // Up to 1400px the recipe title shrinks in proportion to the window width (the values are the ones of the 1400px
+  // wide window: 32px = 2.2857vw, 40px = 2.8571vw, 80px = 5.7143vw).
+  @media (max-width: 1400px) {
+    &__recipe-title {
+      height: 5.7143vw;
+      font-size: 2.2857vw;
+      line-height: 2.8571vw;
+    }
   }
 
   // "Cooking time": clock icon (20 x 20px) and text.
@@ -197,6 +243,40 @@
     height: 222px;
     border-radius: 20px;
     object-fit: cover;
+  }
+
+  // Up to 1275px the text column keeps the width it has at 1275px (477px) and the picture gets narrower with the
+  // window. It is not scaled: it stays as it is and is cut off at the right edge.
+  @media (max-width: 1275px) {
+    &__intro-text {
+      flex: none;
+      width: 477px;
+    }
+
+    &__visual {
+      flex: 0 1 574px;
+      min-width: 0;
+      object-position: left center;
+    }
+  }
+
+  // Up to 1160px the picture does not get narrower any more (459px, as wide as it is at 1160px). The text column
+  // takes the rest of the space.
+  @media (max-width: 1160px) {
+    &__intro {
+      gap: 64px; // between the text and the picture (96px above 1160px)
+    }
+
+    &__visual {
+      flex: none;
+      width: 459px;
+    }
+
+    &__intro-text {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+    }
   }
 
   // The chosen cooking style and time.
