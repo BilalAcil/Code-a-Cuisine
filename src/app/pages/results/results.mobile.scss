@@ -82,9 +82,13 @@
       display: contents;
     }
 
+    // The whole card is a link, too: the "View" link is stretched over the card (its ::after covers the card), so a
+    // click anywhere on the card opens the same recipe.
     &__card {
+      position: relative;
       width: auto;
       height: auto;
+      cursor: pointer;
 
       &:hover {
         background-color: #dbe0db;
@@ -117,6 +121,12 @@
       font-size: 1rem; // 16px
       font-weight: 600;
       line-height: normal;
+    }
+
+    &__view::after {
+      content: "";
+      position: absolute;
+      inset: 0;
     }
 
     &__view:hover {
