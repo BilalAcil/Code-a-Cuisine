@@ -586,11 +586,15 @@
     }
   }
 
-  // From 900px down to the phone layout (769px) the two sides of the introduction are 24px apart and the title may
-  // have three lines (then it ends with "...").
+  // From 900px down to the phone layout (769px) the two sides of the introduction are 24px apart, the title may
+  // have three lines (then it ends with "...") and the two ingredient lists are 300px wide (not 330px).
   @media (min-width: 769px) and (max-width: 900px) {
     &__intro {
       gap: 24px;
+    }
+
+    &__list {
+      width: 300px;
     }
 
     // "Cooking person: n" above the chef labels, both at the left.
@@ -626,12 +630,17 @@
     }
   }
 
-  // Up to 900px the title shrinks more slowly in proportion to the window width (3.5vw), still not below 24px, and
-  // the tags (diet, time, likes) are at least 54px wide.
+  // Up to 900px the title shrinks more slowly in proportion to the window width (3.5vw), still not below 24px, the
+  // heading on the banners (Ingredients, Directions) shrinks in the same way (from 32px to 24px), and the tags
+  // (diet, time, likes) are at least 54px wide.
   @media (max-width: 900px) {
     &__title,
     &__title--smaller {
       font-size: clamp(1.5rem, 3.5vw, 3.375rem);
+    }
+
+    &__heading {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
     }
 
     &__tag {

@@ -5,15 +5,13 @@
   .recipe-detail {
 
     &__main {
-      width: 360px;
       max-width: 100%;
-      margin: 40px auto 0;
+      margin: 40px 8px 0;
       gap: 40px;
       padding: 0 0 2.5rem;
     }
 
     &__recipe {
-      width: 360px;
       max-width: 100%;
       padding: 12px 8px;
       border-width: 3px;
@@ -34,6 +32,11 @@
     &__intro-right {
       width: 100%;
       gap: 8px;
+    }
+
+    // As high as the content (no fixed 196px of the desktop).
+    &__intro-left {
+      height: auto;
     }
 
     &__time {
@@ -70,31 +73,36 @@
       margin: 16px 8px 4px 0;
     }
 
-    // The banners of the phone are 320 x 88px. The title is part of the picture, so the heading text is
-    // only kept for screen readers.
+    // The two blocks (banner, lists / steps) are as wide as the window multiplied by 0.8533 (320px at 375px, 655px at
+    // 768px) and grow and shrink with it. The banners are as wide as their block, as high as their picture needs. The
+    // pictures have no text, the heading is written on the colored band.
     &__ingredients,
     &__directions {
-      width: 320px;
-      height: 88px;
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+      height: auto;
       background-position: center;
-      background-size: contain;
+      background-size: 100% 100%;
     }
 
     &__ingredients {
+      aspect-ratio: 641 / 175;
       background-image: url('/images/banner-ingredients-mobile.webp');
     }
 
     &__directions {
+      aspect-ratio: 684 / 182;
       background-image: url('/images/banner-directions-mobile.webp');
     }
 
+    // The heading on the banners shrinks like the title (see recipe-detail.scss, up to 900px: 3.5vw, 24px at least).
     &__heading {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+
+      &--directions {
+        padding-top: 0; // the colored band of this picture is in the middle
+      }
     }
 
     // Nutrition: the name (Energy, ...) and the value (630 kcal, ...) have the same font.
@@ -134,15 +142,16 @@
       width: 100%;
     }
 
+    // From 768px down to 501px the list headings are 20px and the list items 18px; up to 500px 18px and 16px (see below).
     &__list-title {
       margin: 0 0 16px;
-      font-size: 1.125rem; // 18px
+      font-size: 1.25rem; // 20px
       font-weight: 600;
       line-height: normal;
     }
 
     &__item {
-      font-size: 1rem; // 16px
+      font-size: 1.125rem; // 18px
       font-weight: 500;
       line-height: 20px;
     }
@@ -190,7 +199,9 @@
 
     &__ingredients-block,
     &__directions-block {
+      width: 85.3333vw;
       max-width: 100%;
+      margin-inline: auto;
     }
 
     &__step-title {
@@ -227,7 +238,7 @@
     // The steps stand below each other (one per row) instead of two next to each other.
     &__steps-row {
       flex-direction: column;
-      width: 320px;
+      width: 100%;
       gap: 32px;
     }
 
@@ -245,6 +256,7 @@
 
     &__steps {
       gap: 32px;
+      margin-right: 0; // the area is as wide as the card now, so it does not stick out by the 24px of the desktop
       margin-bottom: 24px;
     }
 
@@ -259,7 +271,6 @@
       grid-template-columns: 1fr auto;
       align-items: start;
       column-gap: 0;
-      width: 320px;
       max-width: 100%;
       row-gap: 4px;
       margin: 0 0 20px;
@@ -287,7 +298,7 @@
     }
 
     &__cta {
-      gap: 16px;
+      gap: 14px;
       height: auto;
       padding: 20px;
     }
@@ -315,6 +326,50 @@
     &__actions {
       display: none;
     }
+  }
+}
+
+// From 768px down to 601px the two ingredient lists stand next to each other again (not below each other) and start
+// at the left edge of their block.
+@media (min-width: 601px) and (max-width: 768px) {
+  .recipe-detail__lists-row {
+    justify-content: flex-start;
+  }
+
+  .recipe-detail__lists {
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px;
+    width: 764px;
+  }
+
+  // Each list is as wide as its content and gets narrower when the block is narrower.
+  .recipe-detail__list {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+// From 600px down to 451px the lists area is as wide as the block (not 312px) and the list headings are centered.
+@media (min-width: 451px) and (max-width: 600px) {
+  .recipe-detail__lists {
+    width: auto;
+  }
+
+  .recipe-detail__list-title {
+    text-align: center;
+  }
+}
+
+// Up to 500px the list headings are 18px and the list items 16px.
+@media (max-width: 500px) {
+  .recipe-detail__list-title {
+    font-size: 1.125rem;
+  }
+
+  .recipe-detail__item {
+    font-size: 1rem;
   }
 }
 
