@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NewRecipeLink } from '../../components/new-recipe-link/new-recipe-link';
 import { AutoHideScrollbar } from '../../directives/auto-hide-scrollbar';
+import { FitTitle } from '../../directives/fit-title';
 import { DIET_OPTIONS, TIME_OPTIONS } from '../../data/preference-options';
 import { Recipe, RecipeStep } from '../../models/recipe.models';
 import { RecipeResults } from '../../services/recipe-results';
@@ -31,7 +32,7 @@ const CHEFS: Chef[] = [
  */
 @Component({
   selector: 'app-recipe-detail',
-  imports: [RouterLink, AutoHideScrollbar, NewRecipeLink],
+  imports: [RouterLink, AutoHideScrollbar, FitTitle, NewRecipeLink],
   templateUrl: './recipe-detail.html',
   styleUrls: ['./recipe-detail.scss', './recipe-detail.mobile.scss'],
 })

@@ -18,14 +18,14 @@
             <img src="images/icon-clock-green.png" alt="" width="20" height="20" />
             Cooking time: {{ recipe.totalMinutes }}min
           </p>
-          <h1 class="recipe-detail__title">{{ recipe.title }}</h1>
+          <h1 class="recipe-detail__title" appFitTitle>{{ recipe.title }}</h1>
           <div class="recipe-detail__persons">
             <p>Cooking person: {{ chefs().length }}</p>
             <ul class="recipe-detail__chefs">
               @for (chef of chefs(); track chef.name) {
                 <li class="recipe-detail__chef" [style.background-color]="chef.color">
                   <img [src]="chef.icon" alt="" [style.width.px]="chef.iconWidth" height="22" />
-                  {{ chef.name }}
+                  <span class="recipe-detail__chef-text">{{ chef.name }}</span>
                 </li>
               }
             </ul>

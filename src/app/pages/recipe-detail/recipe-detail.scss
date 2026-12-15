@@ -68,6 +68,13 @@
     display: inline-block;
   }
 
+  // Up to 800px the logo sits 2.25rem (36px) from the left, like on the other pages.
+  @media (max-width: 800px) {
+    &__header {
+      padding-left: 2.25rem;
+    }
+  }
+
   &__header &__back {
     display: flex;
     align-items: center;
@@ -92,7 +99,7 @@
     gap: 56px;
     max-width: 1440px;
     margin: 4rem auto 0;
-    padding-bottom: 4rem;
+    padding: 0 2rem 4rem;
   }
 
   &__recipe {
@@ -138,7 +145,7 @@
   // Scrolls like the steps: 740px content, scrollbar outside with 16px space, fixed height 168px.
   &__lists {
     display: flex;
-    gap: 80px;
+    justify-content: space-between;
     width: 764px;
     max-width: 100%;
     height: 168px;
@@ -269,6 +276,35 @@
     margin: 0 0 0 auto;
   }
 
+  // From 1065px down to the phone layout (769px) the steps stand below each other (one per row, 24px apart), the text
+  // is closer to the title and the chef label is 16px from the title, not at the right edge.
+  @media (min-width: 769px) and (max-width: 1065px) {
+    &__steps {
+      gap: 24px;
+      width: auto; // as wide as the card allows
+      padding-right: 24px;
+    }
+
+    &__steps-row {
+      flex-direction: column;
+      gap: 24px;
+      width: auto; // as wide as the area (864px at most, because of the area itself)
+    }
+
+    &__step {
+      flex: none;
+      width: 100%;
+    }
+
+    &__step-text {
+      margin: 8px 0 0; // 8px below the title (32px above this range)
+    }
+
+    &__step-head &__chef {
+      margin: 0 0 0 16px;
+    }
+  }
+
   // "Just finished this meal?" with the heart on the right.
   &__like {
     display: flex;
@@ -308,6 +344,20 @@
 
     &:hover {
       background-color: #d7dfd799;
+    }
+  }
+
+  // From 900px down to the phone layout (769px) "Just finished this meal?", the text and the heart icon stand below
+  // each other.
+  @media (min-width: 769px) and (max-width: 900px) {
+    &__like {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__like-button {
+      margin-left: 0;
     }
   }
 
@@ -351,7 +401,6 @@
     display: flex;
     flex-direction: column;
     width: 340px;
-    height: 144px;
   }
 
   // Tags: chosen diet and time, and the likes.
@@ -408,6 +457,23 @@
       font-size: 1.25rem; // 20px
       font-weight: 500;
       line-height: 20px;
+    }
+  }
+
+  // From 1100px down to the phone layout (769px) the nutrition values stand below each other: the name at the
+  // left (Energy, Protein, Fat, Carbs) and the amount opposite, at the right.
+  @media (min-width: 769px) and (max-width: 1100px) {
+    &__nutrition {
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    &__nutrient {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
     }
   }
 
@@ -490,12 +556,87 @@
     }
   }
 
+  // The title has at most two lines: when it needs more, the font gets smaller (the class comes from the directive
+  // appFitTitle), and if it is still too long it ends with "..." after the second line.
   &__title {
     margin: 0;
     color: #1e5515;
     font-size: 3.375rem; // 54px
     font-weight: 600;
     line-height: 64px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__title--smaller {
+    font-size: 3rem;
+    line-height: 60px;
+  }
+
+  // Up to 1100px the title shrinks in proportion to the window width (54px = 4.9091vw at 1100px) down to 24px, and
+  // stays at 24px. The smaller font of the long titles is not needed any more here (it is the same size).
+  @media (max-width: 1100px) {
+    &__title,
+    &__title--smaller {
+      font-size: clamp(1.5rem, 4.9091vw, 3.375rem);
+      line-height: 1.2;
+    }
+  }
+
+  // From 900px down to the phone layout (769px) the two sides of the introduction are 24px apart and the title may
+  // have three lines (then it ends with "...").
+  @media (min-width: 769px) and (max-width: 900px) {
+    &__intro {
+      gap: 24px;
+    }
+
+    // "Cooking person: n" above the chef labels, both at the left.
+    &__persons {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__title,
+    &__title--smaller {
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+  }
+
+  // From 1015px down to the phone layout (769px) the right side (tags and nutrition) is at least 276px wide.
+  @media (min-width: 769px) and (max-width: 1015px) {
+    &__intro-right {
+      min-width: 276px;
+    }
+  }
+
+  // From 1150px down to the phone layout (769px) the chef labels in the introduction only show the icon (the text
+  // "Chef 1" stays for screen readers).
+  @media (min-width: 769px) and (max-width: 1150px) {
+    &__chef-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  // Up to 900px the title shrinks more slowly in proportion to the window width (3.5vw), still not below 24px, and
+  // the tags (diet, time, likes) are at least 54px wide.
+  @media (max-width: 900px) {
+    &__title,
+    &__title--smaller {
+      font-size: clamp(1.5rem, 3.5vw, 3.375rem);
+    }
+
+    &__tag {
+      min-width: 54px;
+    }
   }
 
   // Message while the recipe loads, or when it cannot be shown.
@@ -544,6 +685,21 @@
     font-size: 1.5rem; // 24px
     font-weight: 600;
     line-height: 1;
+  }
+
+  // From 900px down to the phone layout (769px) the cookbook box is a column: the text on top, the button below it,
+  // and the link "Generate new recipe" under the box is in the middle.
+  @media (min-width: 769px) and (max-width: 900px) {
+    &__cta {
+      flex-direction: column;
+      gap: 16px;
+      height: auto;
+      padding: 24px 0;
+    }
+
+    &__actions {
+      justify-content: center;
+    }
   }
 
   // Same look as the "Generate a recipe" button on the preferences page, width follows the text.

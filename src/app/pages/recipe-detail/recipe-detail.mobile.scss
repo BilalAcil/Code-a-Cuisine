@@ -4,28 +4,12 @@
 @media (max-width: $bp-mobile) {
   .recipe-detail {
 
-    // Logo, then 16px below it only the back arrow (like on the preferences page).
-    &__header {
-      gap: 16px;
-      padding: 12px 0 0 16px;
-
-      >a:first-child img {
-        width: 96px;
-        height: 32px;
-      }
-    }
-
-    &__header &__back {
-      gap: 0;
-      font-size: 0; // the text stays for screen readers, only the arrow is visible
-    }
-
     &__main {
       width: 360px;
       max-width: 100%;
       margin: 40px auto 0;
       gap: 40px;
-      padding-bottom: 2.5rem;
+      padding: 0 0 2.5rem;
     }
 
     &__recipe {
@@ -49,7 +33,6 @@
     &__intro-left,
     &__intro-right {
       width: 100%;
-      height: auto;
       gap: 8px;
     }
 
@@ -58,9 +41,7 @@
     }
 
     &__title {
-      font-size: 1.5rem; // 24px
       font-weight: 600;
-      line-height: normal;
     }
 
     // No "Cooking person: n" text on the phone, only the chef labels.
@@ -334,5 +315,24 @@
     &__actions {
       display: none;
     }
+  }
+}
+
+// Up to 500px: logo smaller (96 x 32px) and 12px from the top and 16px from the left, then 16px below it only the back
+// arrow (like on the other pages). The rest of the phone layout starts at 768px.
+@media (max-width: 500px) {
+  .recipe-detail__header {
+    gap: 16px;
+    padding: 12px 0 0 16px;
+
+    >a:first-child img {
+      width: 96px;
+      height: 32px;
+    }
+  }
+
+  .recipe-detail__header .recipe-detail__back {
+    gap: 0;
+    font-size: 0; // the text stays for screen readers, only the arrow is visible
   }
 }
