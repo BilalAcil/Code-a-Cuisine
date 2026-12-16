@@ -4,34 +4,8 @@
 @media (max-width: $bp-mobile) {
   .cookbook {
 
-    // Logo, then 16px below it only the back arrow.
-    &__header {
-      gap: 16px;
-      padding: 12px 0 0 16px;
-
-      >a:first-child img {
-        width: 96px;
-        height: 32px;
-      }
-    }
-
-    &__header &__back {
-      gap: 0;
-      font-size: 0; // the text stays for screen readers, only the arrow is visible
-    }
-
     &__main {
       padding-bottom: 2.5rem;
-    }
-
-    // Introduction and most liked recipes are stacked.
-    &__top {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 24px;
-      width: 340px;
-      height: 360px;
-      padding: 16px 10px;
     }
 
     &__intro,
@@ -123,11 +97,6 @@
       background-color: #dbe0dbb2;
     }
 
-    &__cuisine-title,
-    &__cuisine:hover &__cuisine-title {
-      margin: 0 0 0 8px;
-    }
-
     &__cuisine:hover &__cuisine-image {
       border-radius: 20px;
       transform: none;
@@ -137,5 +106,101 @@
       transform: none;
       animation: none;
     }
+  }
+}
+
+// Up to 500px: logo smaller (96 x 32px) and 12px from the top and 16px from the left, then 16px below it only the back
+// arrow (like on the other pages).
+@media (max-width: 500px) {
+  // Introduction and most liked recipes are stacked in a smaller box (above 500px the tablet layout applies).
+  .cookbook__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    height: 360px;
+    padding: 16px 10px;
+  }
+
+  .cookbook__main {
+    padding: 0 1rem 2.5rem 1rem;
+  }
+
+  .cookbook__header {
+    gap: 16px;
+    padding: 12px 0 0 16px;
+
+    >a:first-child img {
+      width: 96px;
+      height: 32px;
+    }
+  }
+
+  // Title of a category: 8px from the left (above 500px it is centered).
+  .cookbook__cuisine-title,
+  .cookbook__cuisine:hover .cookbook__cuisine-title {
+    margin: 0 0 0 8px;
+  }
+
+  .cookbook__header .cookbook__back {
+    gap: 0;
+    font-size: 0; // the text stays for screen readers, only the arrow is visible
+  }
+}
+
+// 601 to 860px: two categories per row fill the whole width, 16px apart. The pictures are square and grow and shrink
+// with the window. In this file because below 768px the fixed phone sizes above would win.
+@media (min-width: 601px) and (max-width: 860px) {
+  .cookbook__cuisines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+
+  .cookbook__cuisine {
+    width: auto;
+    height: auto;
+  }
+
+  .cookbook__cuisine-frame,
+  .cookbook__cuisine-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+// 451 to 600px: one category per row. The picture is as wide as the whole row and half as high, so it shrinks in
+// proportion to the window.
+@media (min-width: 451px) and (max-width: 600px) {
+  .cookbook__cuisines {
+    width: 100%;
+  }
+
+  .cookbook__cuisine {
+    width: 100%;
+    height: auto;
+  }
+
+  .cookbook__cuisine-frame,
+  .cookbook__cuisine-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2;
+  }
+}
+
+// 375 to 450px: the pictures shrink in proportion to the window down to 320 x 260px at 375px (85.3333vw x 69.3333vw).
+@media (min-width: 375px) and (max-width: 450px) {
+  .cookbook__cuisines,
+  .cookbook__cuisine,
+  .cookbook__cuisine-frame,
+  .cookbook__cuisine-image {
+    width: 85.3333vw;
+  }
+
+  .cookbook__cuisine-frame,
+  .cookbook__cuisine-image {
+    height: 69.3333vw;
   }
 }

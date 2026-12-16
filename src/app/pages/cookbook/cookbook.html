@@ -24,7 +24,7 @@
           <img src="images/icon-heart-big.png" alt="" width="28" height="26" />
         </div>
 
-        <div class="cookbook__most-liked-list" appDragScroll>
+        <div class="cookbook__most-liked-list" appDragScroll [appScrollHint]="status() === 'ready'">
           @for (recipe of mostLiked(); track recipe.id) {
             <a
               class="cookbook__card"

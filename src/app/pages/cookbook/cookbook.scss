@@ -18,6 +18,13 @@
     display: inline-block;
   }
 
+  // Up to 800px the logo sits 2.25rem (36px) from the left, like on the other pages.
+  @media (max-width: 800px) {
+    &__header {
+      padding-left: 2.25rem;
+    }
+  }
+
   &__header &__back {
     display: flex;
     align-items: center;
@@ -41,6 +48,20 @@
     max-width: 1440px;
     margin: 4rem auto 0;
     padding-bottom: 4rem;
+  }
+
+  // 501 to 768px: 1rem space at the sides.
+  @media (min-width: 501px) and (max-width: 768px) {
+    &__main {
+      margin: 4rem 1rem 0;
+    }
+  }
+
+  // 769 to 1400px: 2rem space at the sides.
+  @media (min-width: 769px) and (max-width: 1400px) {
+    &__main {
+      margin: 4rem 2rem 0;
+    }
   }
 
   // Upper part: introduction on the left, most liked recipes on the right.
@@ -89,6 +110,35 @@
     flex: none;
     width: 824px;
     height: 170px;
+  }
+
+  // 1001 to 1400px: the most liked box takes the space that is left next to the introduction (inside the padding of the
+  // grey box), at most 824px wide.
+  @media (min-width: 1001px) and (max-width: 1400px) {
+    &__most-liked {
+      flex: 0 1 824px;
+      min-width: 0;
+      width: auto;
+    }
+  }
+
+  // 501 to 1000px: introduction above the most liked recipes.
+  @media (min-width: 501px) and (max-width: 1000px) {
+    &__top {
+      flex-direction: column;
+      width: auto;
+      height: auto;
+    }
+
+    &__intro {
+      width: auto;
+      align-items: center;
+    }
+
+    &__most-liked {
+      width: auto;
+      align-self: stretch;
+    }
   }
 
   &__most-liked-head {
@@ -276,6 +326,60 @@
     object-fit: cover;
     border-radius: 20px;
     transition: transform 300ms ease-out, border-radius 300ms ease-out;
+  }
+
+  // 769 to 1330px: the pictures shrink in proportion to the window (400px at 1330px), the gap between the rows is 16px.
+  @media (min-width: 769px) and (max-width: 1330px) {
+    &__cuisines {
+      gap: 16px 0;
+    }
+
+    &__cuisine {
+      width: 30.0752vw;
+      height: calc(30.0752vw + 43px);
+    }
+
+    &__cuisine-frame,
+    &__cuisine-image {
+      width: 30.0752vw;
+      height: 30.0752vw;
+    }
+  }
+
+  // 769 to 1200px: smaller pictures (27vw), they keep shrinking in proportion to the window.
+  @media (min-width: 769px) and (max-width: 1200px) {
+    &__cuisine {
+      width: 27vw;
+      height: calc(27vw + 43px);
+    }
+
+    &__cuisine-frame,
+    &__cuisine-image {
+      width: 27vw;
+      height: 27vw;
+    }
+  }
+
+  // 501 to 1200px: the heading of a category is centered above the picture.
+  @media (min-width: 501px) and (max-width: 1200px) {
+    &__cuisine-title {
+      margin: 0;
+      justify-content: center;
+    }
+  }
+
+  // 861 to 1000px: smaller heading of a category.
+  @media (min-width: 861px) and (max-width: 1000px) {
+    &__cuisine-title {
+      font-size: 1.5rem; // 24px
+    }
+  }
+
+  // 769 to 1000px: 40px above the categories (below 769px the phone styles set the same).
+  @media (min-width: 769px) and (max-width: 1000px) {
+    &__cuisines {
+      margin-top: 40px;
+    }
   }
 
   // On hover the corners become square.

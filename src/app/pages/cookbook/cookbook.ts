@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NewRecipeLink } from '../../components/new-recipe-link/new-recipe-link';
 import { DragScroll } from '../../directives/drag-scroll';
+import { ScrollHint } from '../../directives/scroll-hint';
 import { RecipeListItem } from '../../models/recipe.models';
 import { RecipeStore } from '../../services/recipe-store';
 
@@ -48,7 +49,7 @@ const CUISINES: { name: string; emoji: string; image: string; mobileImage?: stri
 /** Recipe library (cookbook): public recipes with an introduction, the most liked recipes and categories. */
 @Component({
   selector: 'app-cookbook',
-  imports: [RouterLink, DragScroll, NewRecipeLink],
+  imports: [RouterLink, DragScroll, ScrollHint, NewRecipeLink],
   templateUrl: './cookbook.html',
   styleUrls: ['./cookbook.scss', './cookbook.mobile.scss'],
 })
