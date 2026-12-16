@@ -96,7 +96,7 @@ export class Cuisine {
 
   /**
    * The header pictures and their sizes as CSS variables, so the colored band is at the same place for every
-   * cuisine. The variables ending with "-m" are for the phone (see cuisine.mobile.scss).
+   * cuisine. The variables ending with "-m" are for the phone (see cuisine.mobile.scss); they are numbers without a unit (px at a banner width of 340px), so the banner can grow in proportion.
    */
   protected readonly headerStyle = this.header
     ? {
@@ -105,9 +105,9 @@ export class Cuisine {
         '--band-top': `${this.header.bandTop}px`,
         '--band-bottom': `${this.header.bandBottom}px`,
         '--header-image-m': `url('${this.header.mobileImage}')`,
-        '--header-height-m': `${this.header.mobile.height}px`,
-        '--band-top-m': `${this.header.mobile.bandTop}px`,
-        '--band-bottom-m': `${this.header.mobile.bandBottom}px`,
+        '--header-height-m': `${this.header.mobile.height}`,
+        '--band-top-m': `${this.header.mobile.bandTop}`,
+        '--band-bottom-m': `${this.header.mobile.bandBottom}`,
       }
     : {};
 

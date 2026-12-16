@@ -20,16 +20,20 @@
       font-size: 0; // the text stays for screen readers, only the arrow is visible
     }
 
-    // The area around banner and list, as wide as the banner.
-    &__dishes {
-      width: 340px;
+    // Banner with the phone picture: as wide as the main area, at least 340px. The sizes of the band (numbers in px at 340px
+    // width) are multiplied by the scale, so the banner grows and shrinks in proportion (340 x 94px at the smallest).
+    &__main {
+      container-type: inline-size;
     }
 
-    // Banner with the phone picture (340px wide); the band sizes come from the page as variables.
     &__banner {
-      width: 340px;
-      height: var(--header-height-m);
-      margin: calc(32.5px - var(--band-top-m)) auto calc(32px - var(--header-height-m) + var(--band-bottom-m));
+      --banner-width: max(340px, 100cqw);
+      --scale: calc(var(--banner-width) / 340);
+      width: var(--banner-width);
+      height: calc(var(--header-height-m) * var(--scale));
+      margin: calc(32.5px - var(--band-top-m) * var(--scale)) 0
+        calc(32px - var(--header-height-m) * var(--scale) + var(--band-bottom-m) * var(--scale))
+        calc((100% - var(--banner-width)) / 2);
       background-image: var(--header-image-m, none);
     }
 
@@ -39,11 +43,9 @@
       margin: 40px auto 0;
     }
 
-    // Every recipe: the text on top, below it the tags and likes.
+    // Every recipe: the text on the left, the tags and likes on the right.
     &__recipe {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
+      justify-content: space-between;
       height: auto;
       padding: 6px 10px;
     }
@@ -65,7 +67,6 @@
 
     &__recipe-right {
       justify-content: flex-start;
-      margin-top: 16px;
     }
 
     // The number circle sits left of the cooking time, the name is below the time.
@@ -95,8 +96,8 @@
     &__name {
       grid-area: 2 / 1 / 2 / -1; // starts at the left edge, below the number circle
       margin: 0;
-      font-size: 1.125rem; // 18px
-      font-weight: 600;
+      font-size: clamp(1.125rem, calc(1.5267vw + 12.275px), 1.5rem); // 24px at 768px shrinking to 18px at 375px
+      font-weight: 500;
       line-height: normal;
       white-space: normal; // long names wrap to the next line
     }
@@ -111,24 +112,71 @@
     }
 
     &__title {
-      font-size: 1.125rem; // 18px
+      font-size: clamp(1.125rem, calc(5.598vw - 3px), 2.5rem); // 40px at 768px shrinking to 18px at 375px
       font-weight: 600;
       line-height: normal;
-      top: var(--band-top-m);
-      height: calc(var(--band-bottom-m) - var(--band-top-m));
+      top: calc(var(--band-top-m) * var(--scale));
+      height: calc((var(--band-bottom-m) - var(--band-top-m)) * var(--scale));
     }
 
     // The button moves from the top to the bottom of the page.
-    &__bar &__generate {
+    &__actions {
       display: none;
+    }
+
+    &__main {
+      margin-top: 40px;
+      padding: 0 1rem 4rem 1rem;
     }
 
     &__generate--bottom {
       display: flex;
       margin: 40px auto 0;
-      padding: 4px 16px;
-      font-size: 1rem; // 16px
+      // 260 x 62px and 24px at 768px, shrinking to 156 x 52px and 16px at 375px
+      width: clamp(156px, calc(26.463vw + 56.76px), 260px);
+      height: clamp(52px, calc(2.5445vw + 42.46px), 62px);
+      padding: 0;
+      font-size: clamp(1rem, calc(2.0356vw + 8.367px), 1.5rem);
       line-height: normal;
     }
+  }
+}
+
+// Up to 600px the recipe names are bold.
+@media (max-width: 600px) {
+  .cuisine__name {
+    font-weight: 600;
+  }
+}
+
+// Up to 500px: a little less space at the sides, and every recipe has the text on top and below it the tags and likes.
+@media (max-width: 500px) {
+  .cuisine__main {
+    margin-top: 40px;
+    padding: 0 0.6rem 4rem 0.6rem;
+  }
+
+  .cuisine__recipe {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cuisine__recipe-right {
+    margin-top: 16px;
+  }
+}
+
+// 501 to 700px: the tags and likes are stacked on the right, so the recipe is taller.
+@media (min-width: 501px) and (max-width: 700px) {
+  .cuisine__recipe {
+    height: 120px;
+  }
+
+  .cuisine__recipe-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
   }
 }

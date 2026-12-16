@@ -9,11 +9,14 @@
         <img src="images/icon-arrow.png" alt="" width="20" height="14" />
         Cookbook
       </a>
-      <a class="cuisine__generate" routerLink="/generate">Generate a recipe</a>
     </div>
   </header>
 
   <main class="cuisine__main">
+    <div class="cuisine__actions">
+      <a class="cuisine__generate" routerLink="/generate">Generate a recipe</a>
+    </div>
+
     <section class="cuisine__dishes" aria-labelledby="cuisine-title">
       <header class="cuisine__banner" [style]="headerStyle">
         <h1 class="cuisine__title" id="cuisine-title">{{ title }}</h1>
