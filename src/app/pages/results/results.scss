@@ -42,6 +42,13 @@
     padding: 0 4rem 4rem;
   }
 
+  // 1000 to 1440px: 2rem space at the sides.
+  @media (min-width: 1000px) and (max-width: 1440px) {
+    &__main {
+      padding: 0 2rem 4rem;
+    }
+  }
+
   // Introduction: text on the left, picture on the right, 96px between them.
   &__intro {
     display: flex;
