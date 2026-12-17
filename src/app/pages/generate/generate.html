@@ -38,7 +38,7 @@
               aria-autocomplete="both"
               aria-controls="ingredient-suggestions"
               [(ngModel)]="name"
-              (input)="removeDigits($event)"
+              (input)="cleanName($event)"
               (focus)="focused.set(true)"
               (blur)="focused.set(false)"
               (keydown.tab)="acceptCompletion($event)"

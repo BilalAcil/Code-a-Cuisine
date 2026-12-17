@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { InfoDialog } from '../../components/info-dialog/info-dialog';
 import { ApiError, RecipeApi } from '../../services/recipe-api';
@@ -36,21 +36,29 @@ export class Loading {
   /** The message of the error pop-up, or null while everything is fine. */
   protected readonly error = signal<ErrorMessage | null>(null);
 
+  /** True after the user left the page: a late answer must not move the user to the results then. */
+  private left = false;
+
   constructor() {
+    inject(DestroyRef).onDestroy(() => (this.left = true));
     void this.generate();
   }
 
-  /** Sends the request and shows the results, or the error pop-up. */
+  /**
+   * Sends the request and shows the results, or the error pop-up. The loading page is replaced by the results page in
+   * the browser history, so "Back" on the results does not return here and does not start a second request.
+   */
   private async generate(): Promise<void> {
     try {
       const [response] = await Promise.all([
         this.api.generate(this.recipeForm.toRequest()),
         new Promise((resolve) => setTimeout(resolve, ANIMATION_MS)),
       ]);
+      if (this.left) return;
       this.results.set(response.recipes, response.quota);
-      await this.router.navigate(['/results']);
+      await this.router.navigate(['/results'], { replaceUrl: true });
     } catch (error) {
-      this.error.set(this.toMessage(error));
+      if (!this.left) this.error.set(this.toMessage(error));
     }
   }
 

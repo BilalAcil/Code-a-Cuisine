@@ -346,8 +346,9 @@
       font-weight: 500;
       line-height: 20px;
 
-      &:focus {
-        outline: none;
+      &:focus-visible {
+        outline: 2px solid #396039; // a thin green ring, so keyboard users see which field is active
+        outline-offset: 2px;
       }
     }
 
@@ -407,8 +408,9 @@
       font-weight: 500;
       line-height: 20px;
 
-      &:focus {
-        outline: none;
+      &:focus-visible {
+        outline: 2px solid #396039; // a thin green ring, so keyboard users see which field is active
+        outline-offset: 2px;
       }
 
       // Lowercase text sits below the center of its line box, so the arrow moves down a little.
@@ -577,8 +579,9 @@
         appearance: none;
       }
 
-      &:focus {
-        outline: none;
+      &:focus-visible {
+        outline: 2px solid #396039; // a thin green ring, so keyboard users see which field is active
+        outline-offset: 2px;
       }
     }
 

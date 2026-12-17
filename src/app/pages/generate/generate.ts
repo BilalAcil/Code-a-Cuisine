@@ -12,6 +12,12 @@ const DEFAULT_AMOUNT = 100;
 /** An ingredient name needs at least this many characters before it can be added. */
 const MIN_NAME_LENGTH = 3;
 
+/**
+ * Characters that are not allowed in an ingredient name: everything except letters, spaces and - ' . , ( ) & % /
+ * (the n8n workflow checks the same characters; it also accepts numbers, but the app does not).
+ */
+const FORBIDDEN_NAME_CHARS = /[^\p{L} \-'.,()&%/]/gu;
+
 /** Duration (ms) of the slide when an ingredient switches between normal and edit mode. */
 const SLIDE_MS = 600;
 
@@ -114,17 +120,18 @@ export class Generate {
   }
 
   /**
-   * Removes digits from the ingredient name as soon as they are typed or pasted and shows the pop-up that
-   * explains that names cannot contain numbers.
+   * Removes characters that the ingredient name must not contain as soon as they are typed or pasted, so the
+   * workflow never has to refuse a name. For numbers the pop-up explains that names cannot contain them.
    * @param event The input event of the name field.
    */
-  protected removeDigits(event: Event): void {
+  protected cleanName(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (!/\d/.test(input.value)) return;
-    const cleaned = input.value.replace(/\d/g, '');
+    const cleaned = input.value.replace(FORBIDDEN_NAME_CHARS, '');
+    if (cleaned === input.value) return;
+    const hadNumber = /\p{N}/u.test(input.value);
     input.value = cleaned;
     this.name.set(cleaned);
-    this.numbersHint.set(true);
+    if (hadNumber) this.numbersHint.set(true);
   }
 
   /**

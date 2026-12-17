@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CUISINE_OPTIONS, DIET_OPTIONS, TIME_OPTIONS } from '../../data/preference-options';
 import { Cuisine as CuisineKey, RecipeListItem } from '../../models/recipe.models';
 import { RecipeStore } from '../../services/recipe-store';
@@ -91,8 +91,11 @@ export class Cuisine {
   /** Heading of the page, for example "Italian cuisine". */
   protected readonly title = `${this.slug.charAt(0).toUpperCase()}${this.slug.slice(1)} cuisine`;
 
-  /** The header picture of this cuisine, if there is one. */
-  private readonly header = HEADERS[this.slug];
+  /** The cuisine of the page, or undefined when the address names a cuisine that does not exist. */
+  private readonly cuisineKey: CuisineKey | undefined = CUISINE_OPTIONS.find((option) => option.value === this.slug)?.value;
+
+  /** The header picture of this cuisine (only looked up with a known cuisine, never with the raw address). */
+  private readonly header = this.cuisineKey ? HEADERS[this.cuisineKey] : undefined;
 
   /**
    * The header pictures and their sizes as CSS variables, so the colored band is at the same place for every
@@ -112,9 +115,10 @@ export class Cuisine {
     : {};
 
   private readonly store = inject(RecipeStore);
+  private readonly router = inject(Router);
 
-  /** The cuisine of the page, or undefined when the address names a cuisine that does not exist. */
-  private readonly cuisineKey: CuisineKey | undefined = CUISINE_OPTIONS.find((option) => option.value === this.slug)?.value;
+  /** Counts the requests for a page. Only the newest one may fill the list, so a slow old answer cannot overwrite it. */
+  private loadCount = 0;
 
   /** The recipes of the open page, as the database sent them. */
   private readonly items = signal<RecipeListItem[]>([]);
@@ -164,6 +168,10 @@ export class Cuisine {
   });
 
   constructor() {
+    if (!this.cuisineKey) {
+      void this.router.navigate(['/cookbook'], { replaceUrl: true }); // an address with an unknown cuisine
+      return;
+    }
     void this.load(1);
   }
 
@@ -181,14 +189,16 @@ export class Cuisine {
       this.status.set('ready');
       return;
     }
+    const request = ++this.loadCount;
     try {
       const result = await this.store.getByCuisine(this.cuisineKey, page, PAGE_SIZE);
+      if (request !== this.loadCount) return; // a newer page was asked for in the meantime
       this.items.set(result.items);
       this.total.set(result.total);
       this.shownPage.set(page);
       this.status.set('ready');
     } catch {
-      this.status.set('error');
+      if (request === this.loadCount) this.status.set('error');
     }
   }
 }
