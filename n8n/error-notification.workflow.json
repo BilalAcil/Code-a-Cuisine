@@ -10,7 +10,9 @@
         0,
         0
       ],
-      "id": "error-trigger"
+      "id": "error-trigger",
+      "notes": "Starts when the main workflow fails. Set this workflow as \"Error workflow\" in the settings of generate-recipes.",
+      "notesInFlow": false
     },
     {
       "parameters": {
@@ -23,7 +25,9 @@
         240,
         0
       ],
-      "id": "build-email-text"
+      "id": "build-email-text",
+      "notes": "Writes subject and text of the email: name of the workflow, the node that failed, the error message and a link to the execution.",
+      "notesInFlow": false
     },
     {
       "parameters": {
@@ -47,7 +51,9 @@
           "id": "",
           "name": "SMTP for error emails"
         }
-      }
+      },
+      "notes": "Sends the email over SMTP (credentials in n8n). Replace the sender and receiver addresses before use.",
+      "notesInFlow": false
     }
   ],
   "connections": {
