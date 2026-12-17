@@ -65,6 +65,7 @@ export class ScrollHint implements OnDestroy {
     cancelAnimationFrame(this.frame);
   }
 
+  /** Stops a hint that is still running when the page is left. */
   ngOnDestroy(): void {
     this.cancel();
   }

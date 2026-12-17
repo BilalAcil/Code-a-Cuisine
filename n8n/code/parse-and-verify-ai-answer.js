@@ -4,10 +4,19 @@ const request = ctx.request;
 const attempt = ctx.attempt ?? 1;
 const UNITS = ['g', 'kg', 'ml', 'l', 'pcs', 'tbsp', 'tsp', 'pinch'];
 
+/**
+ * Marks the AI answer as invalid. The first time the AI is asked again with the reason, after that the error stays.
+ * @param {string} error What is wrong with the answer.
+ * @returns {Object} The item for the next node, with retry = true when there is another try.
+ */
 function fail(error) {
   const retry = attempt < 2;
   return { json: { ...ctx, ok: false, retry, attempt: retry ? attempt + 1 : attempt, error } };
 }
+/**
+ * Creates the id of a recipe.
+ * @returns {string} A random UUID (with a fallback when crypto is not available).
+ */
 function newId() {
   try {
     return require('crypto').randomUUID();
@@ -18,6 +27,11 @@ function newId() {
     });
   }
 }
+/**
+ * Writes a text in lower case without special characters, so ingredient names can be compared.
+ * @param {string} text The text to clean.
+ * @returns {string} The cleaned text.
+ */
 const normalize = (text) => String(text).toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').trim();
 
 // 1. Read the answer of Gemini.
@@ -81,6 +95,11 @@ for (const [index, raw] of list.entries()) {
   const proteinPct = Math.round((protein * 4 / kcalParts) * 100);
   const fatPct = Math.round((fat * 9 / kcalParts) * 100);
   const carbsPct = 100 - proteinPct - fatPct;
+  /**
+   * Calculates the nutrition values for a number of portions.
+   * @param {number} factor How many portions (1 for one portion, the portion count for the whole recipe).
+   * @returns {Object} Calories, grams and percentages of protein, carbohydrates and fat.
+   */
   const values = (factor) => ({
     calories: Math.round(raw.caloriesPerPortion * factor),
     proteinG: Math.round(protein * factor),

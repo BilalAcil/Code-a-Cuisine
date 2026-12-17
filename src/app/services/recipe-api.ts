@@ -59,6 +59,12 @@ export class RecipeApi {
     }
   }
 
+  /**
+   * Turns an error of the HTTP request into an ApiError. The error answer of n8n keeps its code and message,
+   * everything else (no connection, server down) becomes NETWORK_ERROR.
+   * @param error The error thrown by the request.
+   * @returns The error with a code and a message for the user.
+   */
   private toApiError(error: unknown): ApiError {
     if (error instanceof HttpErrorResponse) {
       const body = error.error as Partial<ApiErrorResponse> | null;

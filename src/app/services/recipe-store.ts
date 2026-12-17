@@ -120,6 +120,10 @@ export class RecipeStore {
     }
   }
 
+  /**
+   * Reads the ids of the recipes this browser has liked from the local storage.
+   * @returns The ids, or an empty list when nothing is stored or the storage cannot be read.
+   */
   private readLiked(): string[] {
     try {
       const stored = JSON.parse(localStorage.getItem(LIKED_KEY) ?? '[]');
