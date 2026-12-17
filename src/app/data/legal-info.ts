@@ -1,9 +1,9 @@
-/** Contact details shown in the imprint. Replace the entries in square brackets with the real data. */
+/** Contact details shown on the imprint page. */
 export const LEGAL_INFO = {
   name: 'Bilal Acil',
-  street: '[Straße und Hausnummer]',
-  city: '[PLZ und Ort]',
+  street: 'Äußerer Buxheimer Weg 24',
+  city: '85057 Ingolstadt',
   country: 'Deutschland',
   email: 'bilal-acil@web.de',
-  phone: '[Telefonnummer]',
+  phone: '017621925475',
 };

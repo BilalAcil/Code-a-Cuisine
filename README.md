@@ -121,8 +121,7 @@ All functions are documented with JSDoc, including the scripts of the n8n Code n
 
 ## Imprint data
 
-The data shown on the imprint page is in `src/app/data/legal-info.ts`. Enter your own address and phone number
-before you publish the app.
+The data shown on the imprint page (name, address, email, phone) is in `src/app/data/legal-info.ts`.
 
 ## License
 
