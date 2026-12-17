@@ -4,8 +4,6 @@ A smart web app that turns the ingredients you already have into three matching 
 It helps hobby cooks and shared flats reduce food waste while cooking varied and healthy meals.
 Every generated recipe is saved to a public library that anyone can browse.
 
-> Status: work in progress.
-
 ## Features
 
 - Ingredient input with amounts and units (autocomplete)
@@ -15,13 +13,14 @@ Every generated recipe is saved to a public library that anyone can browse.
 - Nutrition analysis (calories and macros, per portion and total)
 - IP-based daily quota (3 recipes per IP, 12 system-wide) with clear error messages
 - Public recipe library with filtering by cooking style and pagination
-- Responsive, touch-friendly design
+- Responsive, touch-friendly design for desktop, tablet and smartphone
+- Imprint page (Impressum)
 
 ## Tech stack
 
 | Part | Technology |
 |---|---|
-| Frontend | Angular 21, SCSS |
+| Frontend | Angular 21 (standalone components, signals), SCSS |
 | Automation | n8n Cloud |
 | AI | Google Gemini |
 | Database | Supabase (PostgreSQL) |
@@ -74,13 +73,56 @@ Open http://localhost:4200.
 ng build
 ```
 
+## Pages
+
+| Route | Page |
+|---|---|
+| `/` | Start page with the idea of the app |
+| `/generate` | Enter the ingredients (name, amount, unit) |
+| `/generate/preferences` | Portions, time, cooking style, diet and number of helpers |
+| `/loading` | Waiting animation while the recipes are generated |
+| `/results` | The three generated recipes |
+| `/recipe/:id` | Full recipe: ingredients, steps per helper, nutrition, likes |
+| `/cookbook` | Library: most liked recipes and the cooking styles |
+| `/cookbook/:cuisine` | All recipes of one cooking style, paginated |
+| `/imprint` | Imprint (Impressum) |
+
+## Responsive design
+
+The layout is built for three ranges: desktop (content up to 1440px wide, centered on wider screens),
+tablet (769 to 1439px) and smartphone (up to 768px, checked down to 375px). Every page has two style files:
+`page.scss` for desktop and tablet, and `page.mobile.scss` for the phone layout, which is loaded after it.
+The breakpoints that are shared by several pages are in `src/app/styles/_breakpoints.scss`.
+Text is at least 16px, small print (the back links) is 14px.
+
 ## Project structure
 
 ```
-src/app/models/   TypeScript models for the API contract
-docs/             Documentation (API contract)
-n8n/              Exported n8n workflows (planned)
+src/app/pages/        One folder per page (template, SCSS, phone SCSS, component)
+src/app/components/   Shared components (info dialog, "generate a recipe" link)
+src/app/directives/   Small helpers: drag to scroll, scroll hint, shrinking recipe title, blinking arrow, scrollbar
+src/app/services/     Requests to n8n, Supabase access, form state, results state
+src/app/guards/       Route guards (the preferences and results pages need the previous steps)
+src/app/models/       TypeScript models for the API contract
+src/app/data/         Options, ingredient suggestions and imprint data
+docs/                 Documentation (API contract)
+n8n/                  Exported n8n workflows and the scripts of their Code nodes
 ```
+
+## Tests
+
+```bash
+ng test
+```
+
+## Documentation in the code
+
+All functions are documented with JSDoc, including the scripts of the n8n Code nodes in `n8n/code/`.
+
+## Imprint data
+
+The data shown on the imprint page is in `src/app/data/legal-info.ts`. Enter your own address and phone number
+before you publish the app.
 
 ## License
 
