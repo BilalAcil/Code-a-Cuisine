@@ -455,6 +455,13 @@
         background-color: #faf0e6;
       }
 
+      // The pictures never take the mouse events: the plus is swapped for the green one while the button is pressed, and
+      // Firefox does not send a click when the element under the pressed mouse disappears.
+      svg,
+      .ingredient-form__add-pressed {
+        pointer-events: none;
+      }
+
       // While the button is pressed, the plus is replaced by the green one.
       .ingredient-form__add-pressed {
         display: none;
@@ -615,6 +622,7 @@
       img {
         width: 12.5px;
         height: 13.5px;
+        pointer-events: none; // the check is swapped while pressed; the button itself must stay the click target (Firefox)
         transition: filter 300ms ease-out;
       }
 
