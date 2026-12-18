@@ -1,0 +1,246 @@
+<div class="generate">
+  <header class="generate__header">
+    <a routerLink="/" aria-label="Code à Cuisine, home">
+      <img src="images/logo-green.png" alt="Code à Cuisine" width="142" height="48" />
+    </a>
+  </header>
+
+  <main class="generate__main">
+    <h1 class="generate__title">Generate recipe</h1>
+    <p class="generate__subtitle">
+      Got random stuff in your kitchen?
+      <br class="generate__subtitle-break" />
+      Pop it in—we've got the perfect recipe waiting.
+    </p>
+
+    <div class="generate__cards">
+      <section
+        class="generate__card generate__card--input"
+        [class.generate__card--open]="showSuggestions() || unitOpen()"
+        aria-label="Add ingredient"
+      >
+        <form
+          class="ingredient-form"
+          [class.ingredient-form--filled]="name().trim().length > 0"
+          (ngSubmit)="addIngredient()"
+        >
+          <div class="ingredient-form__field ingredient-form__field--name">
+            <label for="ingredient-name">Ingredient</label>
+            <span class="ingredient-form__ghost" aria-hidden="true"
+              ><span class="ingredient-form__ghost-typed">{{ name() }}</span>{{ completion() }}</span
+            >
+            <input
+              id="ingredient-name"
+              name="name"
+              type="text"
+              autocomplete="off"
+              maxlength="60"
+              aria-autocomplete="both"
+              aria-controls="ingredient-suggestions"
+              [(ngModel)]="name"
+              (input)="cleanName($event)"
+              (focus)="focused.set(true)"
+              (blur)="focused.set(false)"
+              (keydown.tab)="acceptCompletion($event)"
+              (keydown.arrowright)="acceptCompletion($event)"
+            />
+            @if (showSuggestions()) {
+              <ul class="ingredient-form__suggestions" id="ingredient-suggestions">
+                @for (suggestion of matches(); track suggestion) {
+                  <li>
+                    <button type="button" (mousedown)="$event.preventDefault()" (click)="selectSuggestion(suggestion)">
+                      {{ suggestion }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+
+          <div class="ingredient-form__field">
+            <label for="ingredient-amount">Serving size</label>
+            <div class="ingredient-form__amount">
+              <input
+                id="ingredient-amount"
+                name="amount"
+                type="number"
+                min="1"
+                max="100000"
+                inputmode="decimal"
+                [(ngModel)]="amount"
+                [class.ingredient-form__amount-input--idle]="name().trim().length === 0"
+                (keydown)="blockInvalidKeys($event)"
+              />
+              <button
+                id="ingredient-unit"
+                class="ingredient-form__unit"
+                [class.ingredient-form__unit--open]="unitOpen()"
+                type="button"
+                aria-haspopup="true"
+                [attr.aria-expanded]="unitOpen()"
+                [attr.aria-label]="'Unit: ' + unitLabel()"
+                (click)="toggleUnits()"
+                (blur)="closeUnits()"
+                (keydown.escape)="closeUnits()"
+              >
+                <span>{{ unitLabel() }}</span>
+                <svg viewBox="0 0 10 5" width="10" height="5" aria-hidden="true" focusable="false">
+                  <path d="M0 0h10L5 5z" fill="currentColor" />
+                </svg>
+              </button>
+              <button class="ingredient-form__add" type="submit" aria-label="Add ingredient" [disabled]="!canAdd()">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M12 2.6v18.8M2.6 12h18.8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <img
+                  class="ingredient-form__add-pressed"
+                  src="images/icon-add-green.png"
+                  alt=""
+                  width="24"
+                  height="24"
+                />
+              </button>
+            </div>
+            @if (unitOpen()) {
+              <ul class="ingredient-form__suggestions ingredient-form__suggestions--units">
+                @for (option of unitOptions; track option.value) {
+                  <li>
+                    <button type="button" (mousedown)="$event.preventDefault()" (click)="selectUnit(option.value)">
+                      {{ option.label }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        </form>
+      </section>
+
+      <section class="generate__card generate__card--list" aria-labelledby="ingredient-list-title">
+        <h2 class="generate__card-title" id="ingredient-list-title">List of your Ingredients</h2>
+        <ul class="ingredient-list">
+          @for (item of recipeForm.ingredients(); track $index) {
+            <li
+              class="ingredient-list__item"
+              [class.ingredient-list__item--editing]="editingIndex() === $index"
+            >
+              @if (editingIndex() === $index) {
+                <span class="ingredient-list__amount ingredient-list__amount--edit">
+                  <span class="ingredient-list__edit-row">
+                    <input
+                      class="ingredient-list__input"
+                      type="number"
+                      min="1"
+                      max="100000"
+                      inputmode="decimal"
+                      [attr.aria-label]="'Amount of ' + item.name"
+                      [(ngModel)]="editAmount"
+                      (keydown)="onEditKeydown($event)"
+                    />
+                    <button
+                      class="ingredient-form__unit ingredient-list__unit"
+                      [class.ingredient-form__unit--open]="editUnitOpen()"
+                      type="button"
+                      aria-haspopup="true"
+                      [attr.aria-expanded]="editUnitOpen()"
+                      [attr.aria-label]="'Unit: ' + editUnitLabel()"
+                      (click)="toggleEditUnits()"
+                      (blur)="closeEditUnits()"
+                      (keydown.escape)="closeEditUnits()"
+                    >
+                      <span>{{ editUnitLabel() }}</span>
+                      <svg viewBox="0 0 10 5" width="10" height="5" aria-hidden="true" focusable="false">
+                        <path d="M0 0h10L5 5z" fill="currentColor" />
+                      </svg>
+                    </button>
+                  </span>
+                  @if (editUnitOpen()) {
+                    <ul class="ingredient-form__suggestions ingredient-form__suggestions--units ingredient-list__menu">
+                      @for (option of unitOptions; track option.value) {
+                        <li>
+                          <button
+                            type="button"
+                            (mousedown)="$event.preventDefault()"
+                            (click)="selectEditUnit(option.value)"
+                          >
+                            {{ option.label }}
+                          </button>
+                        </li>
+                      }
+                    </ul>
+                  }
+                </span>
+              } @else {
+                <span class="ingredient-list__amount">{{ formatAmount(item) }}</span>
+              }
+              <span class="ingredient-list__name">{{ item.name }}</span>
+              @if (editingIndex() === $index) {
+                <button
+                  class="ingredient-list__action ingredient-list__action--save"
+                  type="button"
+                  [attr.aria-label]="'Save changes to ' + item.name"
+                  [disabled]="!canSaveEdit()"
+                  (click)="saveEdit()"
+                >
+                  <img class="ingredient-list__check" src="images/icon-check.png" alt="" width="14" height="10" />
+                  <img
+                    class="ingredient-list__check ingredient-list__check--pressed"
+                    src="images/icon-check-green.png"
+                    alt=""
+                    width="14"
+                    height="10"
+                  />
+                </button>
+              } @else {
+                <button
+                  class="ingredient-list__action"
+                  type="button"
+                  [attr.aria-label]="'Edit ' + item.name"
+                  (click)="startEditing($index)"
+                >
+                  <img src="images/icon-pen.png" alt="" width="16" height="18" />
+                </button>
+              }
+              <button
+                class="ingredient-list__action"
+                type="button"
+                [attr.aria-label]="'Remove ' + item.name"
+                (click)="removeIngredient($index)"
+              >
+                <img src="images/icon-delete.png" alt="" width="16" height="18" />
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    @if (recipeForm.ingredients().length > 0) {
+      <div class="generate__actions">
+        <a class="generate__next" routerLink="/generate/preferences">Next step</a>
+      </div>
+    }
+  </main>
+
+  <app-info-dialog
+    [open]="numbersHint()"
+    heading="Ups! No numbers..."
+    message="Ingredient names can only contain letters. Please enter the amount in the field next to it."
+    actionLabel="Got it"
+    (closed)="numbersHint.set(false)"
+  />
+
+  <app-info-dialog
+    [open]="unitConflictName() !== null"
+    heading="Ups! Different units..."
+    [message]="unitConflictName() + ' is already in your list with a different unit. Please use the same unit or remove the entry from the list first.'"
+    actionLabel="Got it"
+    (closed)="unitConflictName.set(null)"
+  />
+</div>

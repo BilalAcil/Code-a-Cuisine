@@ -1,0 +1,393 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after recipe-detail.scss, so these rules win.
+@media (max-width: $bp-mobile) {
+  .recipe-detail {
+
+    &__main {
+      max-width: 100%;
+      margin: 40px 8px 0;
+      gap: 40px;
+      padding: 0 0 2.5rem;
+    }
+
+    &__recipe {
+      max-width: 100%;
+      padding: 12px 8px;
+      border-width: 3px;
+    }
+
+    // The intro block is stacked on the phone: time, title and chefs, then tags and nutrition.
+    &__intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      width: 100%;
+      height: auto;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    &__intro-left,
+    &__intro-right {
+      width: 100%;
+      gap: 8px;
+    }
+
+    // As high as the content (no fixed 196px of the desktop).
+    &__intro-left {
+      height: auto;
+    }
+
+    &__time {
+      font-size: 1.125rem; // 18px
+    }
+
+    &__title {
+      font-weight: 600;
+    }
+
+    // No "Cooking person: n" text on the phone, only the chef labels.
+    &__persons p {
+      display: none;
+    }
+
+    // Four chef labels do not fit into one line.
+    &__chefs {
+      flex-wrap: wrap;
+      height: 68px;
+      align-items: flex-start; // the labels keep their own height
+      align-content: flex-start;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    // Order on the phone: nutrition first, the tags below it.
+    &__tags {
+      order: 1;
+      margin-top: 16px;
+      gap: 8px;
+    }
+
+    &__nutrition-title {
+      margin: 16px 8px 4px 0;
+    }
+
+    // The two blocks (banner, lists / steps) are as wide as the window multiplied by 0.8533 (320px at 375px, 655px at
+    // 768px) and grow and shrink with it. The banners are as wide as their block, as high as their picture needs. The
+    // pictures have no text, the heading is written on the colored band.
+    &__ingredients,
+    &__directions {
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+      height: auto;
+      background-position: center;
+      background-size: 100% 100%;
+    }
+
+    &__ingredients {
+      aspect-ratio: 641 / 175;
+      background-image: url('/images/banner-ingredients-mobile.webp');
+    }
+
+    &__directions {
+      aspect-ratio: 684 / 182;
+      background-image: url('/images/banner-directions-mobile.webp');
+    }
+
+    // The heading on the banners shrinks like the title (see recipe-detail.scss, up to 900px: 3.5vw, 24px at least).
+    &__heading {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+
+      &--directions {
+        padding-top: 0; // the colored band of this picture is in the middle
+      }
+    }
+
+    // Nutrition: the name (Energy, ...) and the value (630 kcal, ...) have the same font.
+    &__nutrient dt,
+    &__nutrient dd {
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    // Nutrition values stand left-aligned next to each other.
+    &__nutrition {
+      justify-content: flex-start;
+      gap: 24px;
+      margin: 0;
+      text-align: left;
+    }
+
+    // The number of likes is dark green (the heart is a green picture, see the template).
+    &__likes {
+      color: #396039;
+    }
+
+    // "Your ingredients" and "Extra ingredients" stand below each other (side by side they did not
+    // fit into the card, the second list was cut off).
+    &__lists {
+      flex-direction: column;
+      gap: 24px;
+      width: 312px;
+      max-width: 100%;
+      height: auto;
+      margin: 33px 0 24px;
+      overflow: visible;
+    }
+
+    &__list {
+      width: 100%;
+    }
+
+    // From 768px down to 501px the list headings are 20px and the list items 18px; up to 500px 18px and 16px (see below).
+    &__list-title {
+      margin: 0 0 16px;
+      font-size: 1.25rem; // 20px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__item {
+      font-size: 1.125rem; // 18px
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    // Closed: the lists are hidden, only the button stays.
+    &__lists-row--closed {
+      display: none;
+    }
+
+    // "Hide ingredients" / "Show ingredients" with an arrow. The border is there all the time
+    // (transparent), so the button does not move on hover.
+    &__toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 176px;
+      height: 34px;
+      margin-bottom: 40px;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      background: none;
+      color: #396039;
+      font-family: inherit;
+      font-size: 1rem; // 16px
+      font-weight: 500;
+      line-height: 20px;
+      white-space: nowrap;
+      transition: border-color 300ms ease-out;
+
+      &:hover {
+        border-color: #39603980;
+      }
+    }
+
+    // The picture points up ("Hide"); closed it points down ("Show").
+    &__toggle-arrow {
+      transition: transform 200ms ease-out;
+
+      &--down {
+        transform: rotate(180deg);
+      }
+    }
+
+    &__ingredients-block,
+    &__directions-block {
+      width: 85.3333vw;
+      max-width: 100%;
+      margin-inline: auto;
+    }
+
+    &__step-title {
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    // Number circle, title and chef label start at the top. The first line of the title (and the
+    // chef label) is centered next to the circle, also when the title needs two lines.
+    &__step-head {
+      align-items: flex-start;
+    }
+
+    &__step-text {
+      margin: 16px 0 0;
+    }
+
+    &__step-number {
+      line-height: normal;
+    }
+
+    &__step-title {
+      margin-top: calc((32px - 1lh) / 2);
+    }
+
+    // The chef label sits at the right edge of the step.
+    &__step-head &__chef {
+      flex: none; // the label keeps its size, a long title wraps instead
+      margin: 3px 0 0 auto; // 3px: the label (26px) is centered next to the 32px circle
+      white-space: nowrap;
+    }
+
+    // The steps stand below each other (one per row) instead of two next to each other.
+    &__steps-row {
+      flex-direction: column;
+      width: 100%;
+      gap: 32px;
+    }
+
+    &__step {
+      flex: none;
+      width: 100%;
+    }
+
+    // No inner scrollbar on the phone: the steps are as tall as their content and the page scrolls on.
+    &__steps,
+    &__steps.scrollbar-needed {
+      height: auto;
+      overflow: visible;
+    }
+
+    &__steps {
+      gap: 32px;
+      margin-right: 0; // the area is as wide as the card now, so it does not stick out by the 24px of the desktop
+      margin-bottom: 24px;
+    }
+
+    // Closed: the steps are hidden, only the button stays.
+    &__steps--closed {
+      display: none;
+    }
+
+    // Title and text stand below each other on the left, the heart is on the right.
+    &__like {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      column-gap: 0;
+      max-width: 100%;
+      row-gap: 4px;
+      margin: 0 0 20px;
+      font-family: inherit; // Quicksand (the desktop uses Mulish here)
+    }
+
+    &__like-title {
+      grid-column: 1;
+      font-size: 1.125rem; // 18px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__like-text {
+      grid-column: 1;
+      font-size: 1rem; // 16px
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    &__like-button {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-left: 0;
+    }
+
+    &__cta {
+      gap: 14px;
+      height: auto;
+      padding: 20px;
+    }
+
+    &__cta-text {
+      font-size: 1rem; // 16px
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    &__cta-button {
+      padding: 4px 16px;
+      font-size: 1rem; // 16px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__cta-button:hover {
+      background-color: #396039;
+      color: #faf0e6;
+      font-weight: 600;
+    }
+
+    // No "Generate new recipe" link under the cookbook box on the phone.
+    &__actions {
+      display: none;
+    }
+  }
+}
+
+// From 768px down to 601px the two ingredient lists stand next to each other again (not below each other) and start
+// at the left edge of their block.
+@media (min-width: 601px) and (max-width: 768px) {
+  .recipe-detail__lists-row {
+    justify-content: flex-start;
+  }
+
+  .recipe-detail__lists {
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px;
+    width: 764px;
+  }
+
+  // Each list is as wide as its content and gets narrower when the block is narrower.
+  .recipe-detail__list {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+// From 600px down to 451px the lists area is as wide as the block (not 312px) and the list headings are centered.
+@media (min-width: 451px) and (max-width: 600px) {
+  .recipe-detail__lists {
+    width: auto;
+  }
+
+  .recipe-detail__list-title {
+    text-align: center;
+  }
+}
+
+// Up to 500px the list headings are 18px and the list items 16px.
+@media (max-width: 500px) {
+  .recipe-detail__list-title {
+    font-size: 1.125rem;
+  }
+
+  .recipe-detail__item {
+    font-size: 1rem;
+  }
+}
+
+// Up to 500px: logo smaller (96 x 32px) and 12px from the top and 16px from the left, then 16px below it only the back
+// arrow (like on the other pages). The rest of the phone layout starts at 768px.
+@media (max-width: 500px) {
+  .recipe-detail__header {
+    gap: 16px;
+    padding: 12px 0 0 16px;
+
+    >a:first-child img {
+      width: 96px;
+      height: 32px;
+    }
+  }
+
+  .recipe-detail__header .recipe-detail__back {
+    gap: 0;
+    font-size: 0; // the text stays for screen readers, only the arrow is visible
+  }
+}

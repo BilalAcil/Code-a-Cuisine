@@ -1,0 +1,736 @@
+// Scrollable area with a top shadow and an own scrollbar. The shadow only shows after scrolling,
+// because the "local" cover (same color as the card, about #fefbf8) hides it while the content is
+// at the top. The scrollbar has no arrows and is only visible while the AutoHideScrollbar
+// directive sets the class "scrollbar-visible" (mouse over the area or scrolling).
+@mixin scroll-area {
+  overflow-x: hidden;
+  overflow-y: hidden; // scrolls only when the directive finds that the content needs it
+
+  &.scrollbar-needed {
+    overflow-y: auto;
+  }
+
+  background:
+    linear-gradient(#fefbf8 30%, rgb(254 251 248 / 0%)) 0 0 / 100% 40px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgb(16 49 11 / 25%), rgb(16 49 11 / 0%)) 0 0 / 100% 14px no-repeat scroll;
+
+  // Own scrollbar without arrows (Chrome, Edge, Safari).
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: transparent;
+    transition: background-color 700ms ease-in-out;
+  }
+
+  &.scrollbar-visible::-webkit-scrollbar-thumb {
+    background-color: #faf0e6;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  // Firefox
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    &.scrollbar-visible {
+      scrollbar-color: #faf0e6 transparent;
+    }
+  }
+}
+
+.recipe-detail {
+  min-height: 100svh;
+  background-color: #fff;
+
+  // Logo and back link, at the same place as on the preferences page.
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-top: 2.5rem;
+    padding-left: 4.25rem;
+  }
+
+  &__header a {
+    display: inline-block;
+  }
+
+  // Up to 800px the logo sits 2.25rem (36px) from the left, like on the other pages.
+  @media (max-width: 800px) {
+    &__header {
+      padding-left: 2.25rem;
+    }
+  }
+
+  &__header &__back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1e5515;
+    font-size: 0.875rem; // 14px
+    font-weight: 500;
+    line-height: 10px;
+    text-decoration: none;
+
+    img {
+      width: 20px;
+      height: auto;
+    }
+  }
+
+  // Whole content: the recipe card and the cookbook box below it.
+  &__main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    max-width: 1440px;
+    margin: 4rem auto 0;
+    padding: 0 2rem 4rem;
+  }
+
+  &__recipe {
+    display: flex;
+    flex-direction: column;
+    width: 1250px;
+    max-width: 100%;
+    padding: 40px 48px;
+    border: 4px solid #faf0e6;
+    border-radius: 20px;
+    background-color: #faf0e64d;
+  }
+
+  // Banner and lists together, so there is no space between them (the card has a 48px gap).
+  &__ingredients-block,
+  &__directions-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  // Row that centers the two lists.
+  &__lists-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  // Button that opens and closes the ingredient lists. Only the phone shows it (recipe-detail.mobile.scss).
+  &__toggle {
+    display: none;
+  }
+
+  // Ingredients of the recipe.
+  &__ingredients {
+    width: 1146px;
+    max-width: 100%;
+    height: 148px;
+    background: url('/images/banner-ingredients.webp') center / 100% 100% no-repeat;
+  }
+
+  // "Your ingredients" and "Extra ingredients", side by side and centered in the card.
+  // Scrolls like the steps: 740px content, scrollbar outside with 16px space, fixed height 168px.
+  &__lists {
+    display: flex;
+    justify-content: space-between;
+    width: 764px;
+    max-width: 100%;
+    height: 168px;
+    margin-right: -24px;
+    @include scroll-area;
+  }
+
+  &__list {
+    flex: none;
+    width: 330px;
+  }
+
+  &__list-title {
+    margin: 0 0 24px;
+    color: #008000;
+    font-size: 1.5rem; // 24px
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  // Bullet points: bullet, amount and name in shared columns.
+  &__items {
+    display: grid;
+    grid-template-columns: max-content max-content 1fr;
+    column-gap: 16px;
+    margin: 0;
+    padding: 0 0 0 8px; // bullets start a bit to the right of the heading
+    list-style: none;
+    color: #10310b;
+    font-size: 1.5rem; // 24px
+    font-weight: 500;
+    line-height: normal; // Figma shows "100%", which is the font's own line height
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: baseline;
+
+    &::before {
+      content: '•';
+    }
+
+    // An item without amount: the name starts in the amount column.
+    span:empty {
+      display: none;
+    }
+
+    span:empty+span {
+      grid-column: 2 / -1;
+    }
+  }
+
+  // Directions of the recipe (the banner picture is 4573 x 536px, so 1146 x 134px).
+  &__directions {
+    width: 1146px;
+    max-width: 100%;
+    height: 134px;
+    background: url('/images/banner-directions.webp') center / 100% 100% no-repeat;
+  }
+
+  // Text of the steps: scrolls when the text gets longer than the box. The scrollbar (8px) sits
+  // outside of the 864px of content with 16px space; the negative margin keeps the content centered.
+  &__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 888px;
+    max-width: 100%;
+    height: 376px;
+    margin: 24px -24px 0 0;
+    @include scroll-area;
+  }
+
+  // Two steps next to each other.
+  &__steps-row {
+    display: flex;
+    flex: none;
+    gap: 64px;
+    width: 864px;
+  }
+
+  // Each step is exactly half of the row, also when it stands alone in the last row.
+  &__step {
+    flex: 0 0 calc((100% - 64px) / 2);
+  }
+
+  // Number circle, title and (on the far right) the chef label.
+  &__step-head {
+    display: flex;
+    align-items: center;
+  }
+
+  &__step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background-color: #faf0e6;
+    color: #10310b;
+    font-size: 1.125rem; // 18px
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  &__step-title {
+    margin: 0;
+    color: #10310b;
+    font-size: 1.5rem; // 24px
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  &__step-text {
+    margin: 32px 0 0;
+    color: #10310b;
+    font-size: 1.125rem; // 18px
+    font-weight: 500;
+    line-height: normal; // Figma shows "100%", which is the font's own line height (about 1.25)
+  }
+
+  &__step-head &__chef {
+    margin: 0 0 0 auto;
+  }
+
+  // From 1065px down to the phone layout (769px) the steps stand below each other (one per row, 24px apart), the text
+  // is closer to the title and the chef label is 16px from the title, not at the right edge.
+  @media (min-width: 769px) and (max-width: 1065px) {
+    &__steps {
+      gap: 24px;
+      width: auto; // as wide as the card allows
+      padding-right: 24px;
+    }
+
+    &__steps-row {
+      flex-direction: column;
+      gap: 24px;
+      width: auto; // as wide as the area (864px at most, because of the area itself)
+    }
+
+    &__step {
+      flex: none;
+      width: 100%;
+    }
+
+    &__step-text {
+      margin: 8px 0 0; // 8px below the title (32px above this range)
+    }
+
+    &__step-head &__chef {
+      margin: 0 0 0 16px;
+    }
+  }
+
+  // "Just finished this meal?" with the heart on the right.
+  &__like {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 48px 0 40px;
+    color: #10310b;
+    font-family: Mulish, sans-serif;
+    line-height: 1;
+  }
+
+  &__like-title,
+  &__like-text {
+    margin: 0;
+  }
+
+  &__like-title {
+    font-size: 1.25rem; // 20px
+    font-weight: 700;
+  }
+
+  &__like-text {
+    font-size: 1rem; // 16px
+    font-weight: 400;
+  }
+
+  // Heart icon (40 x 36px) with 6px padding, 24px away from the text.
+  &__like-button {
+    margin-left: 16px; // 8px gap + 16px = 24px
+    padding: 6px;
+    border: 0;
+    border-radius: 5px;
+    background: none;
+    line-height: 0;
+    transition: background-color 300ms ease-out;
+
+    &:hover {
+      background-color: #d7dfd799;
+    }
+  }
+
+  // From 900px down to the phone layout (769px) "Just finished this meal?", the text and the heart icon stand below
+  // each other.
+  @media (min-width: 769px) and (max-width: 900px) {
+    &__like {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__like-button {
+      margin-left: 0;
+    }
+  }
+
+  // Section heading, centered in the banner.
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin: 0;
+    color: #1e5515;
+    font-size: 2rem; // 32px
+    font-weight: 600;
+    line-height: 1;
+
+    // In the directions banner the colored band lies lower than the middle of the picture.
+    &--directions {
+      padding-top: 25px;
+    }
+  }
+
+  // Name, cooking time, tags and nutrition of the recipe.
+  &__intro {
+    width: 1146px;
+    max-width: 100%;
+    height: 246px;
+    padding: 24px;
+    border-radius: 20px;
+    background-color: #faf0e6;
+  }
+
+  // Left side: cooking time, name and chefs. Right side: tags and nutrition values.
+  &__intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  &__intro-right {
+    display: flex;
+    flex-direction: column;
+    width: 340px;
+  }
+
+  // Tags: chosen diet and time, and the likes.
+  &__tags {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__tag {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background-color: #39603933;
+    color: #10310b;
+    font-size: 1.125rem; // 18px
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  &__nutrition-title {
+    margin: 24px 8px 8px;
+    color: #10310b;
+    font-size: 1.125rem; // 18px
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  // Four values: heading on top, amount below, both centered.
+  &__nutrition {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 0 8px;
+    color: #10310b;
+    text-align: center;
+  }
+
+  &__nutrient {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    dt {
+      font-size: 1.375rem; // 22px
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 1.25rem; // 20px
+      font-weight: 500;
+      line-height: 20px;
+    }
+  }
+
+  // From 1100px down to the phone layout (769px) the nutrition values stand below each other: the name at the
+  // left (Energy, Protein, Fat, Carbs) and the amount opposite, at the right.
+  @media (min-width: 769px) and (max-width: 1100px) {
+    &__nutrition {
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    &__nutrient {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+  }
+
+  // Number of likes next to the heart.
+  &__likes {
+    font-family: Mulish, sans-serif;
+    font-size: 1rem; // 16px
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  // Heart icon (16 x 14px) with 3px 2px padding.
+  &__heart {
+    display: flex;
+    padding: 3px 2px;
+  }
+
+  &__intro-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; // time at the top, chefs at the bottom
+    width: 620px;
+    height: 196px;
+  }
+
+  // Clock icon (20 x 20px) and text, 4px apart.
+  &__time {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    color: #396039;
+    font-size: 1.25rem; // 20px
+    font-weight: 500;
+    line-height: 20px;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  // "Cooking person: 2" followed by the chef labels.
+  &__persons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #396039;
+    font-size: 1.25rem; // 20px
+    font-weight: 500;
+    line-height: 20px;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__chefs {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Chef label: icon (22px high) and name, 4px apart.
+  &__chef {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    color: #10310b;
+    font-size: 1.125rem; // 18px
+    font-weight: 500;
+    line-height: 1;
+
+    img {
+      height: 22px;
+    }
+  }
+
+  // The title has at most two lines: when it needs more, the font gets smaller (the class comes from the directive
+  // appFitTitle), and if it is still too long it ends with "..." after the second line.
+  &__title {
+    margin: 0;
+    color: #1e5515;
+    font-size: 3.375rem; // 54px
+    font-weight: 600;
+    line-height: 64px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__title--smaller {
+    font-size: 3rem;
+    line-height: 60px;
+  }
+
+  // Up to 1100px the title shrinks in proportion to the window width (54px = 4.9091vw at 1100px) down to 24px, and
+  // stays at 24px. The smaller font of the long titles is not needed any more here (it is the same size).
+  @media (max-width: 1100px) {
+    &__title,
+    &__title--smaller {
+      font-size: clamp(1.5rem, 4.9091vw, 3.375rem);
+      line-height: 1.2;
+    }
+  }
+
+  // From 900px down to the phone layout (769px) the two sides of the introduction are 24px apart, the title may
+  // have three lines (then it ends with "...") and the two ingredient lists are 300px wide (not 330px).
+  @media (min-width: 769px) and (max-width: 900px) {
+    &__intro {
+      gap: 24px;
+    }
+
+    &__list {
+      width: 300px;
+    }
+
+    // "Cooking person: n" above the chef labels, both at the left.
+    &__persons {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__title,
+    &__title--smaller {
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+  }
+
+  // From 1015px down to the phone layout (769px) the right side (tags and nutrition) is at least 276px wide.
+  @media (min-width: 769px) and (max-width: 1015px) {
+    &__intro-right {
+      min-width: 276px;
+    }
+  }
+
+  // From 1150px down to the phone layout (769px) the chef labels in the introduction only show the icon (the text
+  // "Chef 1" stays for screen readers).
+  @media (min-width: 769px) and (max-width: 1150px) {
+    &__chef-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  // Up to 900px the title shrinks more slowly in proportion to the window width (3.5vw), still not below 24px, the
+  // heading on the banners (Ingredients, Directions) shrinks in the same way (from 32px to 24px), and the tags
+  // (diet, time, likes) are at least 54px wide.
+  @media (max-width: 900px) {
+    &__title,
+    &__title--smaller {
+      font-size: clamp(1.5rem, 3.5vw, 3.375rem);
+    }
+
+    &__heading {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+    }
+
+    &__tag {
+      min-width: 54px;
+    }
+  }
+
+  // Message while the recipe loads, or when it cannot be shown.
+  &__status {
+    margin: 4rem 0;
+    color: #1e5515;
+    font-size: 1.5rem; // 24px
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  // Cookbook box and "Generate new recipe" below it, 64px apart.
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    width: 1250px;
+    max-width: 100%;
+    margin-top: 64px;
+  }
+
+  // "Find inspiration..." box with the cookbook button.
+  &__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: 1250px;
+    max-width: 100%;
+    height: 140px;
+    padding: 40px 0;
+    border-radius: 20px;
+    background-color: #3960391a;
+  }
+
+  &__cta-text {
+    margin: 0;
+    color: #10310b;
+    font-size: 1.5rem; // 24px
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  // From 900px down to the phone layout (769px) the cookbook box is a column: the text on top, the button below it,
+  // and the link "Generate new recipe" under the box is in the middle.
+  @media (min-width: 769px) and (max-width: 900px) {
+    &__cta {
+      flex-direction: column;
+      gap: 16px;
+      height: auto;
+      padding: 24px 0;
+    }
+
+    &__actions {
+      justify-content: center;
+    }
+  }
+
+  // Same look as the "Generate a recipe" button on the preferences page, width follows the text.
+  &__cta-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 62px;
+    padding: 16px 26px;
+    background-color: #396039;
+    color: #faf0e6;
+    font-size: 1.5rem; // 24px
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 300ms ease-out, color 300ms ease-out;
+
+    &:hover {
+      background-color: #055e05;
+      color: #fff;
+      font-weight: 700;
+    }
+  }
+}

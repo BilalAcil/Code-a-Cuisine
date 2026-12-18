@@ -1,0 +1,221 @@
+<div class="recipe-detail">
+  <header class="recipe-detail__header">
+    <a routerLink="/" aria-label="Code à Cuisine, home">
+      <img src="images/logo-green.png" alt="Code à Cuisine" width="142" height="48" />
+    </a>
+    <a class="recipe-detail__back" [routerLink]="back().link">
+      <img src="images/icon-arrow.png" alt="" width="20" height="14" />
+      {{ back().label }}
+    </a>
+  </header>
+
+  <main class="recipe-detail__main">
+    @if (recipe(); as recipe) {
+    <article class="recipe-detail__recipe">
+      <header class="recipe-detail__intro">
+        <div class="recipe-detail__intro-left">
+          <p class="recipe-detail__time">
+            <img src="images/icon-clock-green.png" alt="" width="20" height="20" />
+            Cooking time: {{ recipe.totalMinutes }}min
+          </p>
+          <h1 class="recipe-detail__title" appFitTitle>{{ recipe.title }}</h1>
+          <div class="recipe-detail__persons">
+            <p>Cooking person: {{ chefs().length }}</p>
+            <ul class="recipe-detail__chefs">
+              @for (chef of chefs(); track chef.name) {
+                <li class="recipe-detail__chef" [style.background-color]="chef.color">
+                  <img [src]="chef.icon" alt="" [style.width.px]="chef.iconWidth" height="22" />
+                  <span class="recipe-detail__chef-text">{{ chef.name }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="recipe-detail__intro-right">
+          <ul class="recipe-detail__tags">
+            @for (tag of tags(); track tag) {
+              <li class="recipe-detail__tag">{{ tag }}</li>
+            }
+            <li class="recipe-detail__tag">
+              <span class="recipe-detail__heart">
+                <picture>
+                  <source media="(max-width: 768px)" srcset="images/icon-heart-green.png" />
+                  <img src="images/icon-heart.png" alt="Likes" width="16" height="14" />
+                </picture>
+              </span>
+              <span class="recipe-detail__likes">{{ likes() }}</span>
+            </li>
+          </ul>
+
+          <p class="recipe-detail__nutrition-title">Nutritional information</p>
+
+          <dl class="recipe-detail__nutrition">
+            @for (value of nutrition(); track value.name) {
+              <div class="recipe-detail__nutrient">
+                <dt>{{ value.name }}</dt>
+                <dd>{{ value.amount }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      </header>
+
+      <div class="recipe-detail__ingredients-block">
+        <section class="recipe-detail__ingredients" aria-labelledby="ingredients-title">
+          <h2 class="recipe-detail__heading" id="ingredients-title">Ingredients</h2>
+        </section>
+
+        <div class="recipe-detail__lists-row" id="ingredient-lists" [class.recipe-detail__lists-row--closed]="!ingredientsOpen()">
+          <div
+            class="recipe-detail__lists"
+            appAutoHideScrollbar
+            tabindex="0"
+            role="region"
+            aria-label="Ingredients"
+          >
+            <div class="recipe-detail__list">
+              <h3 class="recipe-detail__list-title">Your ingredients</h3>
+              <ul class="recipe-detail__items">
+                @for (item of yourIngredients(); track $index) {
+                  <li class="recipe-detail__item">
+                    <span>{{ item.amount }}</span>
+                    <span>{{ item.name }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="recipe-detail__list">
+              <h3 class="recipe-detail__list-title">Extra ingredients</h3>
+              <ul class="recipe-detail__items">
+                @for (item of extraIngredients(); track $index) {
+                  <li class="recipe-detail__item">
+                    <span>{{ item.amount }}</span>
+                    <span>{{ item.name }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="recipe-detail__toggle"
+          type="button"
+          aria-controls="ingredient-lists"
+          [attr.aria-expanded]="ingredientsOpen()"
+          (click)="toggleIngredients()"
+        >
+          {{ ingredientsOpen() ? 'Hide' : 'Show' }} ingredients
+          <img
+            class="recipe-detail__toggle-arrow"
+            [class.recipe-detail__toggle-arrow--down]="!ingredientsOpen()"
+            src="images/icon-arrow-drop.png"
+            alt=""
+            width="16"
+            height="9"
+          />
+        </button>
+      </div>
+
+      <div class="recipe-detail__directions-block">
+        <section class="recipe-detail__directions" aria-labelledby="directions-title">
+          <h2 class="recipe-detail__heading recipe-detail__heading--directions" id="directions-title">Directions</h2>
+        </section>
+
+        <div
+          class="recipe-detail__steps"
+          id="direction-steps"
+          [class.recipe-detail__steps--closed]="!directionsOpen()"
+          appAutoHideScrollbar
+          tabindex="0"
+          role="region"
+          aria-label="Cooking steps"
+        >
+          @for (row of stepRows(); track $index) {
+            <div class="recipe-detail__steps-row">
+              @for (step of row; track step.order) {
+                <div class="recipe-detail__step">
+                  <div class="recipe-detail__step-head">
+                    <span class="recipe-detail__step-number">{{ step.order }}.</span>
+                    <h3 class="recipe-detail__step-title">{{ titleOf(step) }}</h3>
+                    <p class="recipe-detail__chef" [style.background-color]="chefOf(step).color">
+                      <img [src]="chefOf(step).icon" alt="" [style.width.px]="chefOf(step).iconWidth" height="22" />
+                      {{ chefOf(step).name }}
+                    </p>
+                  </div>
+
+                  <p class="recipe-detail__step-text">{{ step.text }}</p>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <button
+          class="recipe-detail__toggle"
+          type="button"
+          aria-controls="direction-steps"
+          [attr.aria-expanded]="directionsOpen()"
+          (click)="toggleDirections()"
+        >
+          {{ directionsOpen() ? 'Hide' : 'Show' }} directions
+          <img
+            class="recipe-detail__toggle-arrow"
+            [class.recipe-detail__toggle-arrow--down]="!directionsOpen()"
+            src="images/icon-arrow-drop.png"
+            alt=""
+            width="16"
+            height="9"
+          />
+        </button>
+
+        <div class="recipe-detail__like">
+          <p class="recipe-detail__like-title">Just finished this meal?</p>
+          <p class="recipe-detail__like-text">Give it a heart, so that the others know this is delicious.</p>
+          <button
+            class="recipe-detail__like-button"
+            type="button"
+            aria-label="Give this recipe a heart"
+            [attr.aria-pressed]="liked()"
+            (click)="toggleLike()"
+          >
+            <img
+              [src]="liked() ? 'images/icon-heart-big-filled.png' : 'images/icon-heart-big.png'"
+              alt=""
+              width="40"
+              height="36"
+            />
+          </button>
+        </div>
+      </div>
+    </article>
+    } @else {
+      <p class="recipe-detail__status" role="status">
+        @switch (status()) {
+          @case ('missing') {
+            This recipe could not be found. It may have been removed.
+          }
+          @case ('error') {
+            The recipe cannot be loaded right now. Please try again later.
+          }
+          @default {
+            Loading the recipe...
+          }
+        }
+      </p>
+    }
+
+    <div class="recipe-detail__bottom">
+      <section class="recipe-detail__cta" aria-label="Cookbook">
+        <p class="recipe-detail__cta-text">Find inspiration for your next culinary adventure!</p>
+        <a class="recipe-detail__cta-button" routerLink="/cookbook">Cookbook</a>
+      </section>
+
+      <div class="recipe-detail__actions">
+        <app-new-recipe-link />
+      </div>
+    </div>
+  </main>
+</div>

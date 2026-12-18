@@ -1,0 +1,206 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after cookbook.scss, so these rules win.
+@media (max-width: $bp-mobile) {
+  .cookbook {
+
+    &__main {
+      padding-bottom: 2.5rem;
+    }
+
+    &__intro,
+    &__most-liked {
+      width: auto;
+      height: auto;
+    }
+
+    &__title {
+      font-size: 2.5rem; // 40px
+      line-height: normal;
+    }
+
+    &__lead {
+      font-size: 1.125rem; // 18px
+    }
+
+    &__card {
+      gap: 0;
+      justify-content: space-between;
+      width: 286px;
+      height: 106px;
+    }
+
+    &__card-top {
+      width: 196px;
+    }
+
+    &__card-title {
+      font-size: 1.125rem; // 18px
+      line-height: 1.2;
+
+      // At most two lines, longer names end with "..."
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    // Clock icon in front of the cooking time.
+    &__card-left img {
+      margin: 2px 6px 2px 0;
+    }
+
+    // The likes pill is as big as its content.
+    &__card-right {
+      gap: 0;
+      width: auto;
+      height: auto;
+      padding: 2px 6px;
+    }
+
+    &__cuisines {
+      gap: 24px 0;
+      width: 320px;
+      margin-top: 40px;
+    }
+
+    &__cuisine {
+      width: 320px;
+      height: auto;
+    }
+
+    // The picture is cropped at the bottom: centered sideways, top edge stays.
+    &__cuisine-frame,
+    &__cuisine-image {
+      width: 320px;
+      height: 260px;
+    }
+
+    &__cuisine-image {
+      object-position: center top;
+    }
+
+    &__actions {
+      width: auto;
+      margin-top: 40px;
+    }
+
+    // Heart next to "Most liked recipes".
+    &__most-liked-head img {
+      width: 22px;
+      height: 20px;
+    }
+
+    // No hover effects on the phone.
+    &__card:hover {
+      background-color: #dbe0dbb2;
+    }
+
+    &__cuisine:hover &__cuisine-image {
+      border-radius: 20px;
+      transform: none;
+    }
+
+    &__cuisine:hover &__cuisine-icon {
+      transform: none;
+      animation: none;
+    }
+  }
+}
+
+// Up to 500px: logo smaller (96 x 32px) and 12px from the top and 16px from the left, then 16px below it only the back
+// arrow (like on the other pages).
+@media (max-width: 500px) {
+  // Introduction and most liked recipes are stacked in a smaller box (above 500px the tablet layout applies).
+  .cookbook__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    height: 360px;
+    padding: 16px 10px;
+  }
+
+  .cookbook__main {
+    padding: 0 1rem 2.5rem 1rem;
+  }
+
+  .cookbook__header {
+    gap: 16px;
+    padding: 12px 0 0 16px;
+
+    >a:first-child img {
+      width: 96px;
+      height: 32px;
+    }
+  }
+
+  // Title of a category: 8px from the left (above 500px it is centered).
+  .cookbook__cuisine-title,
+  .cookbook__cuisine:hover .cookbook__cuisine-title {
+    margin: 0 0 0 8px;
+  }
+
+  .cookbook__header .cookbook__back {
+    gap: 0;
+    font-size: 0; // the text stays for screen readers, only the arrow is visible
+  }
+}
+
+// 601 to 860px: two categories per row fill the whole width, 16px apart. The pictures are square and grow and shrink
+// with the window. In this file because below 768px the fixed phone sizes above would win.
+@media (min-width: 601px) and (max-width: 860px) {
+  .cookbook__cuisines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+
+  .cookbook__cuisine {
+    width: auto;
+    height: auto;
+  }
+
+  .cookbook__cuisine-frame,
+  .cookbook__cuisine-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+// 451 to 600px: one category per row. The picture is as wide as the whole row and half as high, so it shrinks in
+// proportion to the window.
+@media (min-width: 451px) and (max-width: 600px) {
+  .cookbook__cuisines {
+    width: 100%;
+  }
+
+  .cookbook__cuisine {
+    width: 100%;
+    height: auto;
+  }
+
+  .cookbook__cuisine-frame,
+  .cookbook__cuisine-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2;
+  }
+}
+
+// 375 to 450px: the pictures shrink in proportion to the window down to 320 x 260px at 375px (85.3333vw x 69.3333vw).
+@media (min-width: 375px) and (max-width: 450px) {
+  .cookbook__cuisines,
+  .cookbook__cuisine,
+  .cookbook__cuisine-frame,
+  .cookbook__cuisine-image {
+    width: 85.3333vw;
+  }
+
+  .cookbook__cuisine-frame,
+  .cookbook__cuisine-image {
+    height: 69.3333vw;
+  }
+}

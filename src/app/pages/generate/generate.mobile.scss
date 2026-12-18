@@ -1,0 +1,34 @@
+@use '../../styles/breakpoints' as *;
+
+// Up to 500px only the logo changes: it is smaller (96 x 32px) and 12px from the top and 16px from the
+// left. Everything else keeps the layout of the larger windows. Loaded after generate.scss, so these rules win.
+@media (max-width: $bp-generate-phone) {
+  // 16px at the left and right edge (the logo is 16px from the left because of that).
+  .generate {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .generate__header {
+    margin: -28px 0 0; // the page has 40px padding at the top, so this puts the logo 12px from the top
+    padding-left: 0;
+
+    img {
+      width: 96px;
+      height: 32px;
+    }
+  }
+
+  .generate__main {
+    margin-top: 2.5rem;
+  }
+
+  .generate__subtitle {
+    font-size: 1rem;
+  }
+
+  // Both cards have the same padding (the selector with the cards container wins over the tablet rules).
+  .generate__cards .generate__card {
+    padding: 25px 20px;
+  }
+}

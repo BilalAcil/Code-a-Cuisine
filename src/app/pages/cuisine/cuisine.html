@@ -1,0 +1,111 @@
+<div class="cuisine">
+  <header class="cuisine__header">
+    <a routerLink="/" aria-label="Code à Cuisine, home">
+      <img src="images/logo-green.png" alt="Code à Cuisine" width="142" height="48" />
+    </a>
+
+    <div class="cuisine__bar">
+      <a class="cuisine__back" routerLink="/cookbook">
+        <img src="images/icon-arrow.png" alt="" width="20" height="14" />
+        Cookbook
+      </a>
+    </div>
+  </header>
+
+  <main class="cuisine__main">
+    <div class="cuisine__actions">
+      <a class="cuisine__generate" routerLink="/generate">Generate a recipe</a>
+    </div>
+
+    <section class="cuisine__dishes" aria-labelledby="cuisine-title">
+      <header class="cuisine__banner" [style]="headerStyle">
+        <h1 class="cuisine__title" id="cuisine-title">{{ title }}</h1>
+      </header>
+
+      <div class="cuisine__list">
+        @for (recipe of recipes(); track recipe.id) {
+          <a
+            class="cuisine__recipe"
+            [routerLink]="['/recipe', recipe.id]"
+            [queryParams]="{ from: 'cookbook' }"
+            [attr.aria-label]="recipe.title"
+          >
+            <div class="cuisine__recipe-left">
+              <p class="cuisine__time">
+                <img src="images/icon-clock-card.png" alt="" width="16" height="16" />
+                Cooking time: {{ recipe.minutes }}min
+              </p>
+
+              <div class="cuisine__line">
+                <span class="cuisine__number-badge">{{ recipe.number }}.</span>
+                <h2 class="cuisine__name">{{ recipe.title }}</h2>
+              </div>
+            </div>
+            <div class="cuisine__recipe-right">
+              @for (tag of recipe.tags; track tag) {
+                <span class="cuisine__tag">{{ tag }}</span>
+              }
+              <span class="cuisine__tag">
+                <span class="cuisine__heart">
+                  <picture>
+                    <source media="(max-width: 768px)" srcset="images/icon-heart-green.png" />
+                    <img src="images/icon-heart.png" alt="Likes" width="16" height="14" />
+                  </picture>
+                </span>
+                <span class="cuisine__likes">{{ recipe.likes }}</span>
+              </span>
+            </div>
+          </a>
+        } @empty {
+          <p class="cuisine__empty" role="status">
+            @switch (status()) {
+              @case ('error') {
+                The recipes cannot be loaded right now. Please try again later.
+              }
+              @case ('loading') {
+                Loading recipes...
+              }
+              @default {
+                There are no recipes in this cuisine yet. Generate one and it will show up here!
+              }
+            }
+          </p>
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+      <nav class="cuisine__pages" aria-label="Pages">
+        <button class="cuisine__arrow" type="button" aria-label="Previous page" (click)="goTo(currentPage() - 1)">
+          <img src="images/icon-page-prev.png" alt="" width="10" height="10" />
+        </button>
+
+        <ol class="cuisine__numbers">
+          @for (page of pages(); track $index) {
+            <li>
+              @if (page === '...') {
+                <span class="cuisine__number cuisine__number--gap">{{ page }}</span>
+              } @else {
+                <button
+                  class="cuisine__number"
+                  type="button"
+                  [attr.aria-current]="page === currentPage() ? 'page' : null"
+                  (click)="goTo(page)"
+                >
+                  {{ page }}
+                </button>
+              }
+            </li>
+          }
+        </ol>
+
+        <button class="cuisine__arrow" type="button" aria-label="Next page" (click)="goTo(currentPage() + 1)">
+          <img src="images/icon-page-next.png" alt="" width="10" height="10" />
+        </button>
+      </nav>
+      }
+    </section>
+
+    <!-- Same link as in the bar at the top; shown instead of it at the bottom on the phone. -->
+    <a class="cuisine__generate cuisine__generate--bottom" routerLink="/generate">Generate a recipe</a>
+  </main>
+</div>

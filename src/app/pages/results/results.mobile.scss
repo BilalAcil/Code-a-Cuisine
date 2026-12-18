@@ -1,0 +1,213 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout of the main part (up to 1000px). Loaded after results.scss, so these rules win.
+// No hover effects on the phone.
+@media (max-width: $bp-results-phone) {
+  .results {
+
+    // The main part is a grid with two columns: the introduction over both columns, then the cards two next to each
+    // other, and the link "Generate new recipe" in the free place next to the third card.
+    &__main {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); // two equal columns, even if the content is wider
+      gap: 16px;
+      align-items: stretch;
+      max-width: 100%;
+      padding: 2.5rem;
+    }
+
+    // Order on the phone: title, picture, text, chosen preferences.
+    &__intro {
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      grid-column: 1 / -1;
+      height: auto;
+      margin-top: 24px;
+      margin-bottom: 32px; // with the 16px gap 48px to the cards
+    }
+
+    &__intro-text {
+      display: contents;
+    }
+
+    // 54px (3.375rem) at 1000px; both shrink in proportion to the window width (5.4vw) down to 32px (2rem, reached at
+    // 593px) and stay there. The heading has the same size as the text inside it, so there is no empty space above
+    // and below the text.
+    &__title {
+      font-size: clamp(2rem, 5.4vw, 3.375rem);
+      font-weight: 600;
+      line-height: normal;
+      text-align: center;
+    }
+
+    &__title-wide {
+      display: none;
+    }
+
+    &__title-narrow {
+      display: inline;
+      font-size: clamp(2rem, 5.4vw, 3.375rem);
+    }
+
+    &__visual {
+      order: 1;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 574 / 222;
+    }
+
+    &__lead {
+      order: 2;
+      font-size: 1.125rem; // 18px
+      font-weight: 500;
+      line-height: normal;
+      text-align: center;
+    }
+
+    &__choices {
+      order: 3;
+      justify-content: center;
+    }
+
+    &__choice {
+      font-size: 1.125rem; // 18px
+      font-weight: 500;
+      line-height: normal;
+    }
+
+    // The list disappears from the layout, so the cards are cells of the grid (two next to each other; the third
+    // one is in the second row at the left edge).
+    &__cards {
+      display: contents;
+    }
+
+    // The whole card is a link, too: the "View" link is stretched over the card (its ::after covers the card), so a
+    // click anywhere on the card opens the same recipe.
+    &__card {
+      position: relative;
+      width: auto;
+      height: auto;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #dbe0db;
+      }
+    }
+
+    &__label {
+      font-size: 1.5rem; // 24px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__recipe-title {
+      height: auto;
+      font-size: 1.5rem; // 24px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__time {
+      font-size: 1.125rem; // 18px
+      font-weight: 500;
+      line-height: normal;
+    }
+
+    &__view {
+      width: 68px;
+      height: 52px;
+      margin-top: 32px;
+      font-size: 1rem; // 16px
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    &__view::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &__view:hover {
+      background-color: #faf0e6;
+      font-weight: 600;
+    }
+
+    // The link is in the grid cell next to the third card, as big as the card, with the link in the middle of it.
+    &__actions {
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      margin-top: 0;
+    }
+
+    &__again {
+      width: auto;
+      padding: 16px 0;
+      font-size: 1.125rem; // 18px
+      text-align: center;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+}
+
+// Up to 650px the main part has less space at the left and right edge (24px instead of 40px).
+@media (max-width: 650px) {
+  .results__main {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+// Up to 600px the title, the text and the chosen preferences start at the left edge, the cards are stacked again
+// (one column) and the link is below them, in the middle.
+@media (max-width: 600px) {
+  .results__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .results__actions {
+    margin-top: 24px; // with the 16px gap 40px below the last card
+  }
+
+  .results__again {
+    padding: 16px 26px;
+  }
+
+  .results__intro {
+    align-items: flex-start;
+  }
+
+  .results__title,
+  .results__lead {
+    text-align: left;
+  }
+
+  .results__choices {
+    justify-content: flex-start;
+  }
+}
+
+// Up to 500px the logo is smaller (96 x 32px) and 12px from the top and 16px from the left, like on the other
+// pages. (The rest of the phone layout starts at 768px.)
+@media (max-width: 500px) {
+  .results__intro {
+    margin-top: 0;
+  }
+
+  .results__main {
+    padding: 2.5rem 1rem;
+  }
+
+  .results__header {
+    padding: 12px 16px 0;
+
+    img {
+      width: 96px;
+      height: 32px;
+    }
+  }
+}

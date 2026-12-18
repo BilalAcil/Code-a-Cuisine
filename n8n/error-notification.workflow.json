@@ -1,0 +1,89 @@
+{
+  "name": "Code a Cuisine - Error notification",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "error-trigger",
+      "notes": "Starts when the main workflow fails. Set this workflow as \"Error workflow\" in the settings of generate-recipes.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const e = $input.first().json;\nconst lines = [\n  'The workflow \"' + (e.workflow?.name ?? 'unknown') + '\" failed.',\n  '',\n  'Time: ' + new Date().toISOString(),\n  'Failed node: ' + (e.execution?.lastNodeExecuted ?? 'unknown'),\n  'Error: ' + (e.execution?.error?.message ?? 'unknown'),\n  'Execution: ' + (e.execution?.url ?? 'unknown'),\n];\nreturn [{ json: { subject: 'Code a Cuisine: workflow error', text: lines.join('\\n') } }];\n"
+      },
+      "name": "Build email text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "build-email-text",
+      "notes": "Writes subject and text of the email: name of the workflow, the node that failed, the error message and a link to the execution.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "fromEmail": "YOUR_SENDER@example.com",
+        "toEmail": "YOUR_EMAIL@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {}
+      },
+      "name": "Send error email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "id": "send-error-email",
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP for error emails"
+        }
+      },
+      "notes": "Sends the email over SMTP (credentials in n8n). Replace the sender and receiver addresses before use.",
+      "notesInFlow": false
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Build email text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build email text": {
+      "main": [
+        [
+          {
+            "node": "Send error email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}

@@ -1,0 +1,21 @@
+@use '../../styles/breakpoints' as *;
+
+// Phone layout (up to 768px). Loaded after loading.scss, so these rules win.
+@media (max-width: $bp-mobile) {
+  .loading {
+    // Logo on the same position as on the other phone pages.
+    &__header {
+      padding: 12px 16px 0;
+
+      img {
+        width: 96px;
+        height: 32px;
+      }
+    }
+
+    // Card and text sit in the middle of the screen (the page itself centers __main).
+    &__text {
+      font-size: 2.25rem; // 36px
+    }
+  }
+}

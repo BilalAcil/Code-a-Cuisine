@@ -1,0 +1,258 @@
+@use '../../styles/breakpoints' as *;
+
+// Overlap between stacked plates, as a share of the plate size.
+$plate-overlap: 0.35;
+
+// The page behind the hero is green as well and the hero sits at the top, at most 1440px high. The
+// plates are not cut off at the bottom of the hero; only the host clips them at the window edges.
+:host {
+  display: flex;
+  align-items: flex-start; // the page sits at the top of the window, not in the middle
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: var(--color-green);
+}
+
+.hero {
+  width: 100%;
+  --hero-height: min(max(100svh, 640px), 1440px); // window height, at least 640px and at most 1440px
+  // Plates are always 480px, they do not get smaller on smaller windows. The column of 5 plates runs
+  // down as far as it needs to; the host clips it at the edges of the window.
+  --plate-size: 480px;
+
+  position: relative;
+  height: var(--hero-height);
+  overflow: hidden; // on windows higher than 1440px the plates end at the bottom of the hero, 1440px
+  background-color: var(--color-green);
+  color: var(--color-cream);
+
+  &__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: $bp-wide;
+    height: 100%;
+    margin-inline: auto;
+    padding: 2.5rem clamp(1.5rem, 8.9vw, 8rem) 3rem;
+    padding: 2.5rem 4.25rem;
+    padding-bottom: 8rem;
+  }
+
+  &__header,
+  &__intro,
+  &__cookbook {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__header a {
+    display: inline-block;
+  }
+
+  // Link to the imprint at the bottom left of the content (inside the 1440px area, in line with the
+  // logo and the title), in small print (14px).
+  &__imprint {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 4.25rem; // same as the left padding of .hero__inner, so it is in line with the logo
+    z-index: 1;
+    color: var(--color-cream);
+    font-size: 0.875rem; // 14px
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+
+    @media (min-width: #{$bp-home-phone + 1}) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // The intro sits 240px (15rem) from the top of the hero, independent of the header height.
+  &__intro {
+    position: absolute;
+    top: 15rem;
+    left: 4.25rem; // same as the left padding of .hero__inner
+  }
+
+  &__eyebrow {
+    margin: 0 0 0.25rem;
+    font-size: clamp(1.5rem, 3.34vw, 3rem); // 48px at 1440px and wider
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__title {
+    margin: 0 0 2.5rem;
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 7.23vw, 6.5rem); // 104px at 1440px and wider
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 182px;
+    height: 60px;
+    padding: 16px 26px;
+    background-color: var(--color-cream);
+    color: var(--color-green-text);
+    font-size: 1.5rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: width 300ms ease-out, background-color 300ms ease-out;
+
+    // No hover effects on the phone.
+    @media (min-width: #{$bp-home-phone + 1}) {
+      &:hover {
+        width: 186px;
+        background-color: #fae0c6;
+        font-weight: 700;
+        line-height: 1;
+      }
+    }
+  }
+
+  &__cookbook {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 10px;
+  }
+
+  &__cookbook-text {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2.23vw, 2rem); // 32px at 1440px and wider
+    font-weight: 500;
+    line-height: 1.04;
+  }
+
+  &__cookbook-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+    width: 244px;
+    height: 52px;
+    padding: 16px 26px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 20px;
+    text-decoration: none;
+    transition: background-color 300ms ease-out;
+
+    @media (min-width: #{$bp-home-phone + 1}) {
+      &:hover {
+        background-color: #fae0c633;
+      }
+
+      // The arrow disappears for a moment and then fades back in, on hover and when the pointer leaves.
+      // Two identical animations with different names let the browser restart it on every change.
+      .arrow-blink-odd {
+        animation: arrow-reappear-odd 800ms ease-out;
+      }
+
+      .arrow-blink-even {
+        animation: arrow-reappear-even 800ms ease-out;
+      }
+    }
+  }
+
+  &__plates {
+    position: absolute;
+    top: calc(var(--plate-size) * -0.0625); // -30px at 480px
+    // 43.2px (3% of 1440px) on windows from 1440px up. Below that the distance gets smaller in proportion to the window
+    // width (50vw is how fast the title shrinks) and goes below 0: the plates move out at the right edge and keep
+    // their distance to the title.
+    right: min(43.2px, calc(50vw - 676.8px));
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: var(--plate-size);
+    pointer-events: none;
+  }
+
+  &__plate {
+    width: var(--plate-size);
+    height: auto;
+    aspect-ratio: 1; // the shadow is part of the image file
+
+  }
+
+  &__plate-picture {
+    display: block;
+
+    // Every plate after the first one overlaps the plate above it.
+    &+& {
+      margin-top: calc(var(--plate-size) * -#{$plate-overlap});
+    }
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--color-cream);
+    outline-offset: 4px;
+  }
+}
+
+// On windows up to 1024px high (design: 1440 x 1024px) only the first three plates are shown, cut off at the
+// top and at the bottom. Plates 4 and 5 only appear on higher windows, where there is room for them.
+@media (max-height: 1024px) {
+  .hero__plate-picture--4,
+  .hero__plate-picture--5 {
+    display: none;
+  }
+}
+
+// Lower than 1024px the three plates are centered in the window: they are cut off at the top and at the
+// bottom by the same amount, so the middle plate is always in the middle of the screen. The three plates
+// are 2.3 plate sizes high together (1104px at 480px).
+@media (max-height: 1023px) {
+  .hero__plates {
+    top: calc((var(--hero-height) - var(--plate-size) * 2.3) / 2);
+  }
+}
+
+// On windows 1440px high (the highest the hero gets) all five plates are shown. The plates get smaller
+// (5 plates are 3.5375 plate sizes high, shifted up by 0.0625), so the fifth plate is cut off at the bottom just as much as the
+// first one at the top.
+@media (min-height: 1440px) {
+  .hero {
+    --plate-size: min(480px, calc(var(--hero-height) / 3.475));
+  }
+}
+
+// Up to 800px the content has a smaller distance to the edges (the logo moves with the padding, the intro
+// and the imprint link are placed absolutely and get the same value). The phone layout (up to 700px)
+// comes later in home.mobile.scss and sets its own values.
+@media (max-width: 800px) {
+  .hero__inner {
+    padding: 2.5rem 2.25rem 8rem;
+  }
+
+  .hero__intro,
+  .hero__imprint {
+    left: 2.25rem;
+  }
+}
+
+@each $name in odd, even {
+  @keyframes arrow-reappear-#{$name} {
+
+    0%,
+    30% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+}

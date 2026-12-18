@@ -1,0 +1,210 @@
+// Phone layout of the start page (up to 700px). It is loaded after home.scss and overrides its values.
+@use '../../styles/breakpoints' as *;
+
+// Mobile: plates sit on the right edge and are cropped by it.
+@media (max-width: $bp-home-phone) {
+  .hero {
+    &__inner {
+      padding: 1rem 1rem 2.5rem;
+    }
+
+    // Logo on the phone: 96 x 32px.
+    &__header img {
+      width: 96px;
+      height: 32px;
+    }
+
+    // The three plates fill a column that is 812px high, starting 23px from the top: the first plate
+    // sits at the top, the last one ends at the bottom of the column (and is cut off by the screen),
+    // and the plates overlap evenly in between.
+    &__plates {
+      // The plates keep their size when the window gets narrower. In height they grow and shrink in proportion
+      // to the window (0.3645 = 296 / 812 of the design, the plates are at most 480px, the column at most 1000px).
+      --plates-height: min(1000px, var(--hero-height));
+      --plate-size: min(480px, calc(var(--hero-height) * 0.3645));
+
+      top: 23px;
+      right: calc(var(--plate-size) * -0.55);
+      height: var(--plates-height);
+    }
+
+    &__plate-picture {
+      flex: none;
+    }
+
+    // The plates have their shadow from the style (-6px 2px 4px, 25% black). The pictures for the phone are
+    // already turned (the second one 45 degrees to the right, the third one 35 degrees to the left from
+    // the -90 degrees the design starts with) and flipped vertically, and have no shadow of their own.
+    &__plate {
+      filter: drop-shadow(-6px 2px 2px rgb(0 0 0 / 25%));
+    }
+
+    &__plate-picture + &__plate-picture {
+      margin-top: calc((var(--plates-height) - 3 * var(--plate-size)) / 2);
+    }
+
+    // Mobile keeps three plates for now.
+    &__plate-picture--4,
+    &__plate-picture--5 {
+      display: none;
+    }
+
+    &__intro {
+      max-width: 64%;
+    }
+
+    // Imprint link: at the bottom left, below the cookbook block.
+    &__imprint {
+      bottom: 10px;
+      left: 16px;
+    }
+
+    // "Hungry for inspiration?" and "Go to cookbook" on the phone: 16px from the left, the text and the link
+    // 16px apart, at most 8rem (128px) from the bottom, so there is room for the imprint link below it.
+    &__cookbook {
+      position: absolute;
+      bottom: clamp(2.5rem, 18.2857vw, 8rem); // 8rem (128px) at 700px, gets smaller with the window width, at least 2.5rem
+      left: 16px;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 16px;
+      width: auto; // as wide as the text, so that it stays on one line
+      min-width: 200px;
+    }
+
+    // The text and the link are indented by 16px, so they start in the same column. The text is on one line.
+    &__cookbook-text {
+      padding-left: 16px;
+      white-space: nowrap;
+      font-size: 1.5rem; // 24px
+      font-weight: 500;
+      line-height: 120%;
+    }
+
+    &__cookbook-link {
+      justify-content: flex-start;
+      gap: 10px; // between the text and the arrow
+      width: 200px;
+      height: 52px;
+      padding: 4px 16px;
+      font-size: 1.125rem; // 18px
+      line-height: 1;
+
+      svg {
+        width: 20px;
+        height: auto;
+      }
+    }
+
+    &__intro {
+      top: clamp(6rem, 34.2857vw, 15rem); // 15rem (240px) at 700px, gets smaller with the window width, at least 6rem
+      left: 16px; // in line with the logo
+    }
+
+    // "AI-Powered recipe generator": 200 x 60px, two lines of 30px (Figma's "100%" is the font's own line height).
+    // From here on the texts and the button shrink in proportion to the window width (vw = width / 100). The
+    // values are the ones of the 700px wide window: 24px = 3.4286vw, 64px = 9.1429vw, and so on.
+    &__eyebrow {
+      font-size: 3.4286vw; // 24px at 700px
+      font-weight: 600;
+      line-height: normal;
+      margin-bottom: 1.1429vw; // distance to the title, 8px at 700px
+    }
+
+    // "Get started" on the phone: 120 x 50px.
+    &__button {
+      width: 120px; // fixed size, it does not shrink with the window
+      height: 50px;
+      padding: 4px 16px;
+      font-size: 1rem; // 16px
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    // "Code à Cuisine" on the phone: 222 x 144px, two lines, 40px above the button.
+    &__title {
+      width: 64vw; // two lines on the phone, one line on wider windows
+      margin-bottom: 5.7143vw; // 40px at 700px
+      font-size: 9.1429vw; // 64px at 700px
+      line-height: 10vw; // 70px at 700px
+    }
+  }
+}
+
+// Up to 600px the heading texts do not shrink any more: the size of the phone design, on two lines each.
+@media (max-width: 600px) {
+  .hero {
+    &__eyebrow {
+      width: 200px;
+      font-size: 1.5rem; // 24px
+      margin-bottom: 8px;
+    }
+
+    &__title {
+      width: 222px;
+      margin-bottom: 40px;
+      font-size: 4rem; // 64px
+      line-height: 70px;
+    }
+  }
+}
+
+// Up to 500px the cookbook text is on two lines, like in the phone design (164px wide).
+@media (max-width: 500px) {
+  .hero__cookbook-text {
+    width: 164px;
+    padding-left: 0;
+    white-space: normal;
+  }
+
+  .hero__cookbook {
+    align-items: center;
+    width: 200px;
+  }
+}
+
+// Up to 450px the heading texts shrink in proportion to the window width again (the values are the ones of the
+// 450px wide window: 24px = 5.3333vw, 64px = 14.2222vw, and so on), still on two lines each.
+@media (max-width: 450px) {
+  .hero {
+    &__eyebrow {
+      width: 44.4444vw; // 200px at 450px
+      font-size: 5.3333vw; // 24px at 450px
+      margin-bottom: 1.7778vw; // 8px at 450px
+    }
+
+    &__title {
+      width: 49.3333vw; // 222px at 450px
+      margin-bottom: 8.8889vw; // 40px at 450px
+      font-size: 14.2222vw; // 64px at 450px
+      line-height: 15.5556vw; // 70px at 450px
+    }
+  }
+}
+
+// Up to 350px the cookbook text and the link start at the same left edge: the block is aligned to the left and
+// the link has no padding at the sides.
+@media (max-width: 350px) {
+  .hero__cookbook {
+    align-items: flex-start;
+  }
+
+  .hero__cookbook-link {
+    padding: 4px 0;
+  }
+}
+
+// Up to 600px the intro moves up faster when the window gets narrower, at least 6rem from the top.
+@media (max-width: 600px) {
+  .hero__intro {
+    top: clamp(6rem, 22vw, 15rem);
+  }
+}
+
+// Up to 500px the logo is closer to the top edge (12px, like in the phone design).
+@media (max-width: 500px) {
+  .hero__inner {
+    padding: 12px 1rem 2.5rem;
+  }
+}
