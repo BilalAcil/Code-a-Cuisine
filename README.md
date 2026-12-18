@@ -73,6 +73,14 @@ Open http://localhost:4200.
 ng build
 ```
 
+### Deploy to a web server
+
+`ng build` creates the finished website in `dist/code-a-cuisine/browser`. Upload everything in that folder
+(including the hidden file `.htaccess`) to the web folder of your domain, for example with FTP.
+The `.htaccess` file (from `public/.htaccess`) makes direct links such as `/cookbook/italian` work on Apache servers.
+For another kind of server, send every address that is not a real file to `index.html`.
+The app expects to be at the root of the domain; for a sub folder build with `ng build --base-href /folder/`.
+
 ## Pages
 
 | Route | Page |
