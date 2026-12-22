@@ -391,3 +391,13 @@
     font-size: 0; // the text stays for screen readers, only the arrow is visible
   }
 }
+
+// Up to 400px the nutrition texts (name and value) are 14px.
+@media (max-width: 400px) {
+  .recipe-detail__nutrient dt,
+  .recipe-detail__nutrient dd {
+    font-size: 0.875rem; // 14px
+    font-weight: 600;
+    line-height: normal;
+  }
+}

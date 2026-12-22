@@ -1,10 +1,10 @@
 import { Cuisine, Diet, TimeCategory } from '../models/recipe.models';
 
-/** Time categories with their label and the hint shown below it. */
-export const TIME_OPTIONS: readonly { value: TimeCategory; label: string; hint: string }[] = [
-  { value: 'quick', label: 'Quick', hint: 'up to 20min' },
-  { value: 'medium', label: 'Medium', hint: '20-45min' },
-  { value: 'elaborate', label: 'Complex', hint: 'over 45min' },
+/** Time categories with their label and the hint shown below it (hintShort is used on small phones). */
+export const TIME_OPTIONS: readonly { value: TimeCategory; label: string; hint: string; hintShort: string }[] = [
+  { value: 'quick', label: 'Quick', hint: 'up to 20min', hintShort: '- 20min' },
+  { value: 'medium', label: 'Medium', hint: '20-45min', hintShort: '20-45min' },
+  { value: 'elaborate', label: 'Complex', hint: 'over 45min', hintShort: 'over 45min' },
 ];
 
 /** Cooking styles with their label. */

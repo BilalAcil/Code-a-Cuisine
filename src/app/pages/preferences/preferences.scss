@@ -229,6 +229,11 @@
     font-weight: 500;
     line-height: 10px;
     white-space: nowrap;
+
+    // The short text is only shown on small phones (see preferences.mobile.scss).
+    &--short {
+      display: none;
+    }
   }
 
   // Cuisine and diet: pills have the width of their text and wrap if needed.

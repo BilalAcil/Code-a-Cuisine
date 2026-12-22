@@ -190,8 +190,9 @@
   }
 }
 
-// 375 to 450px: the pictures shrink in proportion to the window down to 320 x 260px at 375px (85.3333vw x 69.3333vw).
-@media (min-width: 375px) and (max-width: 450px) {
+// Up to 450px: the pictures shrink in proportion to the window (85.3333vw x 69.3333vw): 320 x 260px at 375px, 273 x 222px
+// at 320px. They stand in the middle, so the space on the right is as big as on the left.
+@media (max-width: 450px) {
   .cookbook__cuisines,
   .cookbook__cuisine,
   .cookbook__cuisine-frame,
@@ -202,5 +203,13 @@
   .cookbook__cuisine-frame,
   .cookbook__cuisine-image {
     height: 69.3333vw;
+  }
+}
+
+// Up to 400px the "Generate new recipe" button stands in the middle.
+@media (max-width: 400px) {
+  .cookbook__actions {
+    justify-content: center;
+    width: 100%;
   }
 }
