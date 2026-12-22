@@ -54,7 +54,7 @@
       height: 544px;
       min-height: 0;
       margin-top: 32px;
-      padding: 32px 0;
+      padding: 32px 16px;
       align-items: center;
       gap: 40px;
       border-radius: 20px;
@@ -70,19 +70,35 @@
     }
 
     &__time {
-      width: 310px;
+      /* width: 310px; */
       max-width: none;
     }
 
     &__cuisine,
     &__diet {
-      width: 300px;
+      /* width: 300px; */
       max-width: none;
     }
 
     // ---- no hover effects on the phone ----
     &__step:hover:not(:disabled) {
       background-color: transparent;
+    }
+
+    // Shorter hint under the time pills ("- 20min" instead of "up to 20min").
+    &__hint--long {
+      display: none;
+    }
+
+    &__hint--short {
+      display: inline;
+    }
+
+    // Pills have the width of their text, 6px padding, 16px text.
+    &__pill {
+      width: auto;
+      padding: 6px;
+      font-size: 1rem;
     }
 
     &__pill:hover {
