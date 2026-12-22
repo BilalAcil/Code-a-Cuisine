@@ -131,7 +131,7 @@ Every error uses the same shape. HTTP status is shown in the table.
 | `VALIDATION_ERROR` | 400 | Request body failed validation (`details` lists the fields) |
 | `IP_QUOTA_EXCEEDED` | 429 | Daily limit for this IP reached |
 | `GLOBAL_QUOTA_EXCEEDED` | 429 | System-wide daily limit reached |
-| `RATE_LIMITED` | 429 | Too many requests in a short time (throttling cost airbag) |
+| `RATE_LIMITED` | 429 | Reserved for throttling; the current workflow does not send it (the daily quota limits the requests) |
 | `AI_ERROR` | 502 | Gemini failed or returned an invalid recipe structure |
 | `INTERNAL_ERROR` | 500 | Anything else; also triggers the n8n error email |
 

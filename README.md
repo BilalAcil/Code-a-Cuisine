@@ -114,7 +114,7 @@ src/app/guards/       Route guards (the preferences and results pages need the p
 src/app/models/       TypeScript models for the API contract
 src/app/data/         Options, ingredient suggestions and imprint data
 docs/                 Documentation (API contract)
-n8n/                  Exported n8n workflows and the scripts of their Code nodes
+n8n/                  Exported n8n workflows (ready-made nodes only) and their setup guide
 ```
 
 ## Tests
@@ -125,7 +125,7 @@ ng test
 
 ## Documentation in the code
 
-All functions are documented with JSDoc, including the scripts of the n8n Code nodes in `n8n/code/`.
+All functions are documented with JSDoc. The n8n workflows have no scripts: every node has a descriptive name and a note (see [`n8n/README.md`](n8n/README.md)).
 
 ## Imprint data
 
