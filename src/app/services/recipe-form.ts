@@ -13,8 +13,8 @@ const GRAMS_PER_UNIT: Record<Unit, number> = {
   pinch: 1,
 };
 
-/** Largest allowed amount of one ingredient. */
-const MAX_AMOUNT = 100000;
+/** Largest allowed amount of one ingredient (4 digits, so the number fits into the input fields). */
+export const MAX_AMOUNT = 9999;
 
 /** Minimum total amount of ingredients per portion, in grams. */
 const MIN_GRAMS_PER_PORTION = 100;

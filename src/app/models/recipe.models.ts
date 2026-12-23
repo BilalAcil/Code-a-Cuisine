@@ -123,12 +123,6 @@ export interface GenerateSuccessResponse {
   recipes: Recipe[];
 }
 
-/** Response of the `quota` webhook. */
-export interface QuotaResponse {
-  status: 'ok';
-  quota: QuotaInfo;
-}
-
 /** Machine-readable error codes returned by n8n. */
 export type ApiErrorCode =
   | 'VALIDATION_ERROR'

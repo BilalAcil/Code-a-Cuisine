@@ -8,7 +8,6 @@ import {
   GenerateRequest,
   GenerateSuccessResponse,
   QuotaInfo,
-  QuotaResponse,
 } from '../models/recipe.models';
 
 /** An error of the n8n workflow, or `NETWORK_ERROR` when the workflow could not be reached. */
@@ -39,15 +38,6 @@ export class RecipeApi {
    */
   async generate(request: GenerateRequest): Promise<GenerateSuccessResponse> {
     return this.call(this.http.post<GenerateSuccessResponse>(`${environment.n8nUrl}/generate-recipes`, request));
-  }
-
-  /**
-   * Reads how many recipe generations are left for the caller's IP address and for the whole app today.
-   * @throws ApiError when the workflow answers with an error or cannot be reached.
-   */
-  async getQuota(): Promise<QuotaInfo> {
-    const response = await this.call(this.http.get<QuotaResponse>(`${environment.n8nUrl}/quota`));
-    return response.quota;
   }
 
   /** Waits for a request and turns every failure into an ApiError. */

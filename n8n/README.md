@@ -4,7 +4,7 @@ Two workflows are exported here. Import them into n8n Cloud (**Workflows → Imp
 
 | File | Purpose |
 |---|---|
-| `generate-recipes.workflow.json` | `POST /webhook/generate-recipes` creates 3 recipes, `GET /webhook/quota` returns the remaining quota |
+| `generate-recipes.workflow.json` | `POST /webhook/generate-recipes` checks the daily quota and creates 3 recipes |
 | `error-notification.workflow.json` | Sends an email when the main workflow fails (set as its error workflow) |
 
 The JSON contract of both endpoints is in [`docs/api-contract.md`](../docs/api-contract.md).
@@ -32,7 +32,7 @@ Webhook -> Prepare request -> Request valid? -> Get today's usage (Supabase) -> 
 | Answers | **Respond to Webhook** (one per case: success, invalid request, quota exceeded, AI error, internal error) |
 
 - **Settings:** the node `Prepare request` holds the limits (`limitPerIp` 3, `limitGlobal` 12), the Gemini model name
-  and the Supabase address. The node `Prepare quota request` of the `quota` route has the same two limits (keep them equal).
+  and the Supabase address.
 - **Validation:** same rules as the frontend (1 to 30 ingredients, units, 1 to 12 portions, 1 to 3 helpers, ...).
   Ingredient names only allow letters, numbers and simple punctuation, so they cannot carry instructions to the AI.
 - **Model:** `models/gemini-3.1-flash-lite`. Google retires models over time: a 404 "no longer available" means the name
@@ -54,13 +54,13 @@ Webhook -> Prepare request -> Request valid? -> Get today's usage (Supabase) -> 
      (`https://<project>.supabase.co`), **Service Role Secret** = the `service_role` / secret key.
    - **Google Gemini API key**: type *Google Gemini(PaLM) Api*, **API Key** = the key from Google AI Studio.
    - **SMTP for error emails**: type *SMTP* (for example your mail provider's SMTP settings).
-3. **Import** both workflows. Open the nodes `Get today's usage`, `Get usage for quota`, `Save recipe` and
+3. **Import** both workflows. Open the nodes `Get today's usage`, `Save recipe` and
    `Count generation` and select *Supabase service key*; open `Gemini model` and select *Google Gemini API key*;
    open `Send error email` in the error workflow and select the SMTP credential and set the two addresses.
    In `Prepare request` check the Supabase address.
 4. In the main workflow: **Settings → Error workflow** → choose *Code a Cuisine - Error notification*.
 5. **Publish** the main workflow. The production URLs are
-   `https://<your-instance>.app.n8n.cloud/webhook/generate-recipes` and `.../webhook/quota`.
+   `https://<your-instance>.app.n8n.cloud/webhook/generate-recipes`.
 
 ## Test
 
@@ -68,6 +68,4 @@ Webhook -> Prepare request -> Request valid? -> Get today's usage (Supabase) -> 
 curl -X POST "https://<your-instance>.app.n8n.cloud/webhook/generate-recipes" \
   -H "Content-Type: application/json" \
   -d '{"ingredients":[{"name":"Tomato","amount":400,"unit":"g"},{"name":"Egg","amount":4,"unit":"pcs"}],"portions":2,"timeCategory":"quick","cuisine":"italian","diet":"none","helpers":1}'
-
-curl "https://<your-instance>.app.n8n.cloud/webhook/quota"
 ```
