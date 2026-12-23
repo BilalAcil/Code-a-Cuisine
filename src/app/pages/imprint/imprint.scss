@@ -1,3 +1,4 @@
+@use '../../styles/header-align' as *;
 // Like the other light pages: logo and back link on top, white page.
 :host {
   display: block;
@@ -27,6 +28,11 @@
     &__header {
       padding-left: 2.25rem;
     }
+  }
+
+  // From 769px the logo is in line with the content (like on the generate page).
+  &__header {
+    @include logo-aligned-to-main(1112px, clamp(1.5rem, 4.45vw, 4rem));
   }
 
   &__header &__back {

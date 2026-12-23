@@ -84,6 +84,12 @@
       height: auto;
       background-position: center;
       background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    &__ingredients::before,
+    &__directions::before {
+      display: none; // the phone uses its own pictures as background
     }
 
     &__ingredients {
@@ -139,6 +145,7 @@
     }
 
     &__list {
+      flex: none; // the lists stand below each other: no flex size
       width: 100%;
     }
 

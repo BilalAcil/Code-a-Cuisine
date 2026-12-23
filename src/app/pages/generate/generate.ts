@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { InfoDialog } from '../../components/info-dialog/info-dialog';
 import { INGREDIENT_SUGGESTIONS, UNIT_OPTIONS } from '../../data/ingredient-suggestions';
 import { IngredientInput, Unit } from '../../models/recipe.models';
-import { RecipeFormService } from '../../services/recipe-form';
+import { MAX_AMOUNT, RecipeFormService } from '../../services/recipe-form';
 
 /** Amount that is preselected for every new ingredient. */
 const DEFAULT_AMOUNT = 100;
@@ -39,12 +39,18 @@ export class Generate {
   protected readonly amount = signal<number | null>(DEFAULT_AMOUNT);
   protected readonly unit = signal<Unit>('g');
 
-  /** True when the current input is a valid ingredient (name 3-60 chars, amount 0-100000). */
+  /** True when the current input is a valid ingredient (name 3-60 chars, amount 1-MAX_AMOUNT). */
   protected readonly canAdd = computed(() => {
     const amount = this.amount();
     const name = this.name().trim();
-    return name.length >= MIN_NAME_LENGTH && name.length <= 60 && amount !== null && amount > 0 && amount <= 100000;
+    return name.length >= MIN_NAME_LENGTH && name.length <= 60 && amount !== null && amount > 0 && amount <= MAX_AMOUNT;
   });
+
+  /** Largest amount, shown in the hints of the amount fields. */
+  protected readonly maxAmount = MAX_AMOUNT;
+
+  /** True while the amount of the new ingredient is above the limit. */
+  protected readonly amountTooHigh = computed(() => (this.amount() ?? 0) > MAX_AMOUNT);
 
   /** True while the unit list is open. */
   protected readonly unitOpen = signal(false);
@@ -188,11 +194,14 @@ export class Generate {
     () => this.unitOptions.find((option) => option.value === this.editUnit())?.label ?? '',
   );
 
-  /** True when the edited amount is valid (0-100000). */
+  /** True when the edited amount is valid (1-MAX_AMOUNT). */
   protected readonly canSaveEdit = computed(() => {
     const amount = this.editAmount();
-    return amount !== null && amount > 0 && amount <= 100000;
+    return amount !== null && amount > 0 && amount <= MAX_AMOUNT;
   });
+
+  /** True while the edited amount is above the limit. */
+  protected readonly editAmountTooHigh = computed(() => (this.editAmount() ?? 0) > MAX_AMOUNT);
 
   /**
    * Switches a list entry to edit mode and copies its amount and unit into the edit fields.

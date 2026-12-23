@@ -8,7 +8,6 @@ TypeScript counterparts live in `src/app/models/`.
 | Direction | Endpoint | Purpose |
 |---|---|---|
 | Angular -> n8n | `POST {N8N_WEBHOOK_URL}/generate-recipes` | Generate 3 recipes |
-| Angular -> n8n | `GET  {N8N_WEBHOOK_URL}/quota` | Read remaining quota for the caller's IP |
 | Angular -> Supabase | `select` on `recipes` (anon key, read-only via RLS) | Recipe library |
 | n8n -> Supabase | `insert` on `recipes`, `upsert` on `quota_usage` (service key) | Persistence |
 
@@ -37,7 +36,7 @@ The client IP is **never sent by the frontend**. n8n reads it from the webhook r
 |---|---|---|
 | `ingredients` | array | 1 to 30 items |
 | `ingredients[].name` | string | 1 to 60 chars, trimmed |
-| `ingredients[].amount` | number | > 0 and <= 100000 |
+| `ingredients[].amount` | number | > 0 and <= 9999 (the workflow itself accepts up to 100000) |
 | `ingredients[].unit` | enum | `g`, `kg`, `ml`, `l`, `pcs`, `tbsp`, `tsp`, `pinch` |
 | `portions` | integer | 1 to 12, default 2 |
 | `timeCategory` | enum | `quick` (up to 20 min), `medium` (20-45 min), `elaborate` (45+ min) |
@@ -107,13 +106,10 @@ Recipe rules (enforced in the AI prompt and re-checked in n8n):
 - `isWaiting` marks passive time (oven, simmering) that other steps can overlap.
 - Macro percentages sum to 100 (+/- 1 for rounding).
 
-## Quota request
+## Quota
 
-`GET /quota` returns:
-
-```json
-{ "status": "ok", "quota": { "remainingForIp": 3, "remainingGlobal": 12, "resetsAt": "2026-11-13T00:00:00Z" } }
-```
+Every response of `generate-recipes` (success and the 429 errors) contains the `quota` object (`remainingForIp`, `remainingGlobal`, `resetsAt`).
+The quota is checked in the same request as the generation, there is no separate quota endpoint.
 
 Limits: 3 recipe generations per IP per day, 12 system-wide per day (UTC date).
 Shared IPs (office network) share the 3 generations.

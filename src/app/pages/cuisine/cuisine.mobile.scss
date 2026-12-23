@@ -34,7 +34,11 @@
       margin: calc(32.5px - var(--band-top-m) * var(--scale)) 0
         calc(32px - var(--header-height-m) * var(--scale) + var(--band-bottom-m) * var(--scale))
         calc((100% - var(--banner-width)) / 2);
-      background-image: var(--header-image-m, none);
+      background: var(--header-image-m, none) center / 100% 100% no-repeat;
+    }
+
+    &__banner::before {
+      display: none; // the phone uses its own picture as background
     }
 
     &__list {
@@ -186,5 +190,20 @@
   .cuisine__tag {
     padding: 6px;
     font-size: 1rem;
+  }
+}
+
+// From 701px up the logo is large on every page (small only up to 700px).
+@media (min-width: 701px) and (max-width: $bp-mobile) {
+  .cuisine__header > a:first-child img {
+    width: 142px;
+    height: 48px;
+  }
+}
+
+// ... and then it sits where it does on the other pages (36px from the left, 40px from the top).
+@media (min-width: 701px) and (max-width: $bp-mobile) {
+  .cuisine__header {
+    padding: 2.5rem 0 0 2.25rem;
   }
 }

@@ -1,3 +1,4 @@
+@use '../../styles/header-align' as *;
 // The animation plays once and then stays in its final picture (animation-fill-mode: both).
 // Timeline of the 8s animation:
 //   1. bowl slides in from the left (0% - 12%)
@@ -36,6 +37,9 @@ $duration: 8s;
     max-width: 1440px;
     margin-inline: auto;
     padding: 2.5rem 4.25rem 0;
+
+    // From 769px the logo is at the same place as on the generate page.
+    @include logo-aligned-to-main(1112px, clamp(1.5rem, 4.45vw, 4rem));
   }
 
   &__header a {

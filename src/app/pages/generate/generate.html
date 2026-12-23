@@ -65,12 +65,17 @@
                 name="amount"
                 type="number"
                 min="1"
-                max="100000"
+                [max]="maxAmount"
                 inputmode="decimal"
                 [(ngModel)]="amount"
                 [class.ingredient-form__amount-input--idle]="name().trim().length === 0"
+                [class.ingredient-form__amount-input--invalid]="amountTooHigh()"
+                [attr.aria-invalid]="amountTooHigh()"
                 (keydown)="blockInvalidKeys($event)"
               />
+              @if (amountTooHigh()) {
+                <span class="ingredient-form__limit" role="alert">max. {{ maxAmount }}</span>
+              }
               <button
                 id="ingredient-unit"
                 class="ingredient-form__unit"
@@ -137,12 +142,17 @@
                       class="ingredient-list__input"
                       type="number"
                       min="1"
-                      max="100000"
+                      [max]="maxAmount"
+                      [class.ingredient-list__input--invalid]="editAmountTooHigh()"
+                      [attr.aria-invalid]="editAmountTooHigh()"
                       inputmode="decimal"
                       [attr.aria-label]="'Amount of ' + item.name"
                       [(ngModel)]="editAmount"
                       (keydown)="onEditKeydown($event)"
                     />
+                    @if (editAmountTooHigh()) {
+                      <span class="ingredient-form__limit ingredient-list__limit" role="alert">max. {{ maxAmount }}</span>
+                    }
                     <button
                       class="ingredient-form__unit ingredient-list__unit"
                       [class.ingredient-form__unit--open]="editUnitOpen()"
