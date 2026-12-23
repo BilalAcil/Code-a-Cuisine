@@ -1,3 +1,4 @@
+@use '../../styles/header-align' as *;
 .cuisine {
   min-height: 100svh;
   background-color: #fff;
@@ -10,6 +11,13 @@
     max-width: 1440px;
     margin-inline: auto;
     padding: 2.5rem 4.25rem 0;
+
+    // From 769px the logo is in line with the list (1142px wide, 32px from the side, from 1001px 40px).
+    @include logo-aligned-to-main(1142px, 32px, true);
+
+    @media (min-width: 1001px) {
+      @include logo-aligned-to-main(1142px, 40px, true);
+    }
   }
 
   &__header>a {
@@ -73,6 +81,7 @@
     flex-direction: column;
     align-items: center;
     max-width: 1440px;
+    margin-inline: auto; // centered on windows wider than 1440px, like the header and the other pages
     padding: 0 2.5rem 4rem 2.5rem;
   }
 
@@ -107,7 +116,20 @@
     height: var(--header-height, 143.5px);
     margin: calc(32.5px - var(--band-top, 32.5px)) 0
       calc(32px - var(--header-height, 143.5px) + var(--band-bottom, 110.5px));
-    background: var(--header-image, none) center / 100% 100% no-repeat;
+  }
+
+  // The picture is cut into 3 parts: the decorations on the left and on the right (210px wide) keep their
+  // proportions, only the plain band in the middle is stretched. So nothing is squeezed on narrower windows.
+  // (the pseudo element carries the picture, so the heading is not moved by the border)
+  &__banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-style: solid;
+    border-color: transparent;
+    border-width: 0 210px; // half of the 420px slices: the pictures are twice as big as shown
+    border-image: var(--header-image, none) 0 420 fill / 0 210px / 0 stretch;
+    pointer-events: none;
   }
 
   // The heading fills exactly the colored band and is centered in it.

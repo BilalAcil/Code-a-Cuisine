@@ -1,0 +1,18 @@
+// Logo and main content are in line on the left, at every window width from 769px up (the phone layout keeps
+// its own distances). The main content is a block of the width $width, centered, with at least $gutter space at
+// the sides. The header gets the same distance as padding, so the logo stays above the left edge of the content
+// when the window gets narrower or wider. The percentage is the width of the page, as for the content.
+//
+// $uncapped: for pages whose page element is wider than 1440px (the header must then not be limited to 1440px and
+// centered, otherwise the centering would be counted twice); the right side gets the same distance.
+@mixin logo-aligned-to-main($width, $gutter: 0px, $uncapped: false) {
+  @media (min-width: 769px) {
+    @if $uncapped {
+      max-width: none;
+      margin-inline: 0;
+      padding-inline: max(#{$gutter}, calc((100% - #{$width}) / 2));
+    } @else {
+      padding-left: max(#{$gutter}, calc((100% - #{$width}) / 2));
+    }
+  }
+}

@@ -1,3 +1,4 @@
+@use '../../styles/header-align' as *;
 @use '../../styles/breakpoints' as *;
 
 // On widescreens the page is limited to 1440px in width and height and sits at the top of the
@@ -40,6 +41,11 @@
     &__header {
       padding-left: calc(2.25rem - clamp(1.5rem, 4.45vw, 4rem));
     }
+  }
+
+  // From 769px the logo is in line with the content (1112px wide; the page padding already gives the side space).
+  &__header {
+    @include logo-aligned-to-main(1112px, 0px);
   }
 
   // Back link: arrow (20px wide) + text, no underline.

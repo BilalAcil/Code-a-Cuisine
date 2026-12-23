@@ -95,3 +95,31 @@ a {
     margin-left: 4px;
   }
 }
+
+/* The logo has two sizes on every page: large (142 x 48px) from 701px up, small (96 x 32px) up to 700px.
+   Up to 500px the pages set the small size themselves (with the other phone rules); this rule covers 501px to 700px. */
+@media (min-width: 501px) and (max-width: 700px) {
+  img[alt='Code à Cuisine'] {
+    width: 96px;
+    height: 32px;
+  }
+
+  /* The small logo sits 16px from the left and 12px from the top on every page (up to 500px the pages do that
+     themselves). These pages have the large-logo position (36px, 40px) here, so the logo is moved without moving
+     the content. The start page, the loading page and the cuisine page are already at 16px / 12px. */
+  .generate__header img,
+  .preferences__header img,
+  .results__header img,
+  .recipe-detail__header img,
+  .cookbook__header img,
+  .imprint__header img {
+    position: relative;
+    top: -28px;
+    left: -20px;
+  }
+
+  .hero__header img {
+    position: relative;
+    top: -4px;
+  }
+}

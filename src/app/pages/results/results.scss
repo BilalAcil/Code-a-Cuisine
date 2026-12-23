@@ -1,3 +1,4 @@
+@use '../../styles/header-align' as *;
 // On widescreens the page is limited to 1440px in width and height and sits at the top of the
 // window. The area around it is green as well.
 :host {
@@ -30,6 +31,15 @@
   @media (max-width: 800px) {
     &__header {
       padding: 2.5rem 2.25rem 0;
+    }
+  }
+
+  // From 769px the logo is in line with the content (cards 1280px wide, 40px from the side, from 1000px 32px).
+  &__header {
+    @include logo-aligned-to-main(1280px, 40px);
+
+    @media (min-width: 1001px) {
+      @include logo-aligned-to-main(1280px, 32px);
     }
   }
 

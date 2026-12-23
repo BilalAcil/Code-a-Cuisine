@@ -1,3 +1,4 @@
+@use '../../styles/header-align' as *;
 @use '../../styles/breakpoints' as *;
 
 // On widescreens the page is limited to 1440px in width and height and sits at the top of the
@@ -34,6 +35,11 @@
     &__header {
       padding-left: calc(2.25rem - clamp(1.5rem, 4.45vw, 4rem));
     }
+  }
+
+  // From 769px the logo is in line with the content (1112px wide; the page padding already gives the side space).
+  &__header {
+    @include logo-aligned-to-main(1112px, 0px);
   }
 
   &__main {
@@ -208,6 +214,8 @@
       max-width: 578px;
       align-self: flex-start;
       height: 176px;
+      interpolate-size: allow-keywords; // lets the height animate to and from auto (browsers without it just jump)
+      transition: height 300ms ease-out;
 
       // While the suggestion list is open the card is as tall as needed: 176px minimum, 210px maximum.
       &.generate__card--open {
@@ -300,7 +308,7 @@
       grid-column: 1;
       max-height: 84px;
       margin: -0.75rem 0 0; // pulls the list closer so 3 suggestions fit into 210px
-      padding: 0 0 0 22px; // 22px + 8px button padding keeps the text 30px from the left edge
+      padding: 0 0 0 8px; // 8px + 8px button padding = 16px: the text starts where the text in the input starts
       overflow: hidden;
       list-style: none;
 
@@ -364,6 +372,7 @@
     }
 
     &__amount {
+      position: relative;
       display: flex;
       gap: 0.5rem;
 
@@ -375,6 +384,10 @@
         transition: color 300ms ease-out;
 
         // As long as no ingredient name is typed, the number is shown light (like a placeholder).
+        &.ingredient-form__amount-input--invalid {
+          color: #a12a1a;
+        }
+
         &.ingredient-form__amount-input--idle {
           color: #10310b4d;
         }
@@ -388,6 +401,21 @@
           appearance: none;
         }
       }
+    }
+
+    // Hint under an amount field that is above the limit; it does not move the layout.
+    &__limit {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 60px;
+      margin-top: 6px;
+      color: #a12a1a;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
     }
 
     // Custom dropdown button that replaces the native select.
@@ -555,8 +583,18 @@
     }
 
     &__edit-row {
+      position: relative;
       display: flex;
       align-items: center;
+    }
+
+    // The hint sits under the input; the 12px bullet comes first.
+    &__limit {
+      left: 12px;
+    }
+
+    &__input.ingredient-list__input--invalid {
+      color: #a12a1a;
     }
 
     &__input {
@@ -598,6 +636,7 @@
 
     // A long name stays on one line and ends with "..." (min-width 0 lets the grid column get narrower than the text).
     &__name {
+      height: 19px;
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;

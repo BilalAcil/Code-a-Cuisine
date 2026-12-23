@@ -1,3 +1,4 @@
+@use '../../styles/header-align' as *;
 .cookbook {
   min-height: 100svh;
   background-color: #fff;
@@ -23,6 +24,11 @@
     &__header {
       padding-left: 2.25rem;
     }
+  }
+
+  // From 769px the logo is in line with the content (top box 1330px wide, 32px from the side).
+  &__header {
+    @include logo-aligned-to-main(1330px, 32px, true);
   }
 
   &__header &__back {
